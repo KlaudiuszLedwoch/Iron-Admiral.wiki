@@ -2,7 +2,7 @@
 stable 1.2.68 / beta 1.2.69-beta.26
 
 - [Home](Home)
-- [Installation (EN)](Installation-EN) / [PL](Installation-PL)
+- [Installation](Installation)
 - [In-game help](In-game-help)
 - [Campaign guide](Campaign-guide)
 - [Feature overview](Feature-overview)
