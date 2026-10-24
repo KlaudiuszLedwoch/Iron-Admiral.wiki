@@ -1,6 +1,6 @@
 # Changes compared to DIP, with sources
 
-_Mirror of `DIP_CHANGES.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 October 2026. Stable: 1.2.68, beta: 1.2.69-beta.40. The repository file is the source of truth._
+_Mirror of `DIP_CHANGES.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 October 2026. Stable: 1.2.68, beta: 1.2.69-beta.41. The repository file is the source of truth._
 
 
 Iron Admiral is built on DIP GG Extended 1.3.5. DIP brings a lot of content (hulls, parts, playable nations, the map, technologies) that I keep. Many of its combat numbers, however, were changed without a stated source, and some of them contradict physics or history. This page lists the values I change: the value in DIP, in the unmodded game (vanilla) where I know it, the value I use, and where the reasoning comes from.
