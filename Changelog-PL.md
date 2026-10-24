@@ -1,0 +1,3726 @@
+# Changelog (polski)
+
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 October 2026. Stable: 1.2.68, beta: 1.2.69-beta.10. The repository file is the source of truth._
+
+```text
+==========================================================================
+ZMIANY WPROWADZONE WZGLĘDEM ORYGINALNEGO MODA DIP (Dreadnought Improvement Project)
+==========================================================================
+Ten plik jest aktualizowany na bieżąco przy każdej kolejnej zmianie danych.
+Ostatnia aktualizacja: patrz data na końcu pliku.
+
+Cel: udokumentować KAŻDĄ zmianę względem oryginalnego (vanilla) moda DIP,
+wraz z uzasadnieniem — głównie historycznym, czasem czysto rozgrywkowym
+(balans/QoL). Każda podmieniona tabela ma zachowaną kopię oryginału
+w tym samym folderze pod nazwą "<nazwa>_backup_..._.csv".
+
+--------------------------------------------------------------------------
+1. ARTYLERIA — PRZEBIJALNOŚĆ PANCERZA (guns.csv, penetration.csv)
+--------------------------------------------------------------------------
+CO: Przebudowano od podstaw krzywe przebijalności pancerza dla wszystkich
+21 kalibrów (1"-21") i wszystkich 5 generacji ("grade") każdego kalibru.
+
+DLACZEGO: Oryginalne wartości w vanilla DIP rosły w przybliżeniu LINIOWO
+z kalibrem (np. +58 mm na każdy dodatkowy cal), co nie odzwierciedla
+rzeczywistej fizyki penetracji pancerza. W realnym świecie przebijalność
+zależy przede wszystkim od prędkości wylotowej i masy pocisku (przez
+klasyczny wzór De Marre'a), a nie samego kalibru.
+
+METODA: Zastosowano wzór De Marre'a:
+    T/D = K(D) x D^1,07144 x (W/D^3)^0,71429 x V^1,42857
+(T = grubość przebitego pancerza, D = kaliber, W = masa pocisku,
+V = prędkość uderzenia w calach/funtach/ft-s)
+
+Stała K(D) została skalibrowana na 6 REALNYCH, udokumentowanych tabelach
+przebijalności z navweaps.com (USA 8"/55 Mk12/15, Niemcy 28cm SK C/34,
+USA 12"/50 Mk8, UK 13.5"/45 Mk V, UK 15"/42 Mk I, USA 16"/50 Mk7) —
+błąd względem realnych danych wynosi 0,5-13% w całym zakresie.
+(Pierwsza wersja kalibracji, oparta tylko na 2 punktach 15"/16", dawała
+błędy rzędu 2-35x dla kalibrów odległych od tego zakresu — została
+poprawiona po zauważeniu tego błędu.)
+
+Dla każdego kalibru i generacji dobrano realne historyczne działo jako
+podstawę danych (masa pocisku, prędkość wylotowa) — pełna lista źródeł
+w pliku gun_sources_reference.csv. Kalibry 1"-3" (nigdy nie używane
+przeciw pancerzowi burtowemu) oraz 17", 19", 21" (nigdy niezbudowane)
+są ekstrapolacją wzoru, nie realnymi tabelami bojowymi.
+
+DODATKOWA POPRAWKA: Krzywa bazowa (grade 5) między kalibrami została
+wygładzona (regresja izotoniczna), by usunąć niehistoryczne "doły"
+(np. kaliber 13-15" słabszy od kalibru 12" tylko dlatego, że akurat
+wybrane realne działo tej generacji miało niższą prędkość). Podobnie
+mnożniki generacji (grade 1-5) w obrębie jednego kalibru zostały
+wymuszone jako rosnące (G1 <= G2 <= ... <= G5), bo różne realne działa
+użyte jako podstawa nie zawsze poprawiały się monotonicznie.
+
+EFEKT: małe kalibry (1-5") są słabsze niż w oryginale (bo historycznie
+faktycznie nie przebijały grubego pancerza), średnie 7-9" wypadają
+podobnie lub nieco mocniej niż oryginał, duże 13"+ są słabsze niż
+oryginał (bo oryginał skalował je liniowo bez fizycznego uzasadnienia).
+
+--------------------------------------------------------------------------
+2. WAGA LUF I WIEŻ (guns.csv: baseWeight, barrelW_1-5)
+--------------------------------------------------------------------------
+CO: Wagi luf i wież przeliczone na prawa potęgowe skalibrowane na
+3 realnych, potwierdzonych wagach (USA 16"/50 Mk7, UK 15"/42 Mk I,
+Japonia 46cm/45 Type 94 z Yamato).
+
+Waga lufy: W = 0,05564 x D^2,7732 (tony), błąd ekstrapolacji ~4%.
+
+POPRAWKA (cofnięta zmiana wagi wieży): Pierwotnie waga struktury wieży
+(baseWeight) także została przeliczona na prawo potęgowe: W = 1,528x10^-6
+x D^7,04. Okazało się, że przy tak stromym wykładniku, skalibrowanym
+tylko na 3 bardzo dużych działach (16", 15", 46cm), wzór ekstrapolowany
+w dół do małych kalibrów (1"-8") zapadał się niemal do zera (np. kaliber
+1" = 0,0 tony zamiast 0,48 t w vanilla DIP, kaliber 5" = 0,127 t zamiast
+7,9 t). Skutek w grze: wieże małych kalibrów nie miały żadnego budżetu
+wagowego na pancerz, przez co gracz w ogóle nie mógł ustawić grubości
+opancerzenia takich wież. NAPRAWA: kolumna baseWeight w guns.csv
+przywrócona do oryginalnych wartości vanilla DIP dla wszystkich 21
+kalibrów (formuła potęgowa okazała się niewiarygodna poza wąskim
+zakresem kalibracji także dla dużych kalibrów — np. przy kalibrze 21"
+dawała ok. 6,5x WIĘCEJ niż vanilla, więc cały przelicznik wagi wieży
+został wycofany, a nie tylko załatany dla małych kalibrów). Waga lufy
+(barrelW_1-5) pozostaje bez zmian — to osobna kolumna, nie dotyczyło jej
+to ograniczenie. Kopia zapasowa: guns_backup_przed_baseweight_fix.csv.
+
+--------------------------------------------------------------------------
+3. CELNOŚĆ DZIAŁ (guns.csv: accuracy_1-5)
+--------------------------------------------------------------------------
+Próbowano przeliczyć celność na podstawie udokumentowanego spadku
+rozrzutu artylerii US Navy o 66% w latach 1920-1945 (navweaps.com /
+W.J. Jurens) — wynik okazał się zbyt drastyczny (0,21-1,62) względem
+wąskiego oryginalnego zakresu (0,63-0,75), pod który dostrojona jest
+reszta silnika trafień gry. COFNIĘTE do
+oryginalnych, płaskich wartości moda dla wszystkich kalibrów.
+
+--------------------------------------------------------------------------
+4. LIMITY TONAŻU OKRĘTÓW (technologies.csv)
+--------------------------------------------------------------------------
+CO: Dodano brakujące ograniczenia tonażu, których nie było w oryginalnym
+modzie (pancerniki mogły być budowane bez żadnego górnego limitu wagi
+przez całą grę).
+
+DLACZEGO — Traktat Waszyngtoński (1922) i Traktat Londyński II (1936):
+- hull_strength_12 (rok 1919): tonnage(bb;35000) — limit 35 000 ton,
+  zgodny z Traktatem Waszyngtońskim z 1922 r. (5:5:3 dla USA/UK/Japonii,
+  pułap 35 000 długich ton na pancernik).
+- hull_strength_15 (rok 1936): tonnage(bb;45000) — tzw. "escalator
+  clause" II Traktatu Londyńskiego z 1936-38, podniesiony pułap do
+  45 000 ton po tym jak Japonia odmówiła podpisania traktatu.
+- hull_strength_end (rok 1940): tonnage(bb;-1) — od 1940 r. traktaty
+  faktycznie przestały obowiązywać (wybuch wojny), limit zniesiony.
+
+KRYTYCZNA NAPRAWA (uszkodzony wiersz CSV — brak dostępu do nowoczesnych
+pancerników mimo zbadania technologii): Edycja hull_strength_15 opisana
+wyżej (dodanie "tonnage(bb;45000), " przed istniejącym już tekstem
+"unlock(...)") została pierwotnie wykonana niepoprawnie — pole "effect"
+w pliku CSV nie było otoczone cudzysłowem, a dodany przecinek rozbił je
+na DWIE osobne kolumny zamiast jednej. Skutek: wiersz hull_strength_15
+miał 15 kolumn zamiast poprawnych 14, a cała lista "unlock(bb_6_kgeorge;
+bb_6_russia;bb_7_russia;bb_6_china;bb_6_littorio;bb_7_littorio;
+bb_7_kgeorge;bb_7_austria;bb_7_china;bb_7_spain;bb_6_soyuz;bb_7_soyuz;
+bb_8_china;bb_7_china_exp)" — czyli odblokowanie WSZYSTKICH kadłubów
+nowoczesnych pancerników (King George V, Littorio, Sowiecki Sojuz,
+chińskie, austriackie, hiszpańskie) — trafiła poza właściwą kolumnę
+"effect" i nigdy nie była faktycznie stosowana przez grę, mimo że
+technologia pokazywała się jako zbadana. NAPRAWA: scalono z powrotem
+pole effect w jeden poprawny ciąg "tonnage(bb;45000), unlock(...)" —
+zweryfikowano, że żaden inny wiersz w pliku nie ma nieprawidłowej
+liczby kolumn. Kopia zapasowa:
+technologies_backup_przed_naprawa_hull_strength_15.csv.
+UWAGA: na już toczącej się grze, w której hull_strength_15 zostało
+zbadane PRZED tą naprawą, może być potrzebne ponowne zbadanie tej
+technologii (lub nowa gra) — nie jest pewne, czy silnik gry ponownie
+zastosuje efekt już "ukończonej" technologii bez świeżego przeliczenia.
+
+DODATKOWO: hull_destroyer_27 (rok 1935) miał skok limitu niszczyciela
+do 7500 ton, co nie odpowiada żadnej realnej klasie niszczyciela tej
+ery (największe niszczyciele WWII, jak japońskie Shimakaze czy
+amerykańskie Fletcher, mieściły się w granicach 2000-3500 ton
+standardowych). Zmieniono na tonnage(dd;4200) — rozsądny górny pułap
+z zapasem ponad największe realne niszczyciele epoki.
+
+--------------------------------------------------------------------------
+5. TORPEDY — NAPĘD TLENOWY / "LONG LANCE" (technologies.csv:
+   torpedo_prop_4)
+--------------------------------------------------------------------------
+CO: Podniesiono bonus zasięgu z napędu tlenowego z +40% na +100%
+(torpedo_range_mod), oraz zaktualizowano opis z "14 000 m przy 40 w."
+na "35 000 m przy 40 w.".
+
+DLACZEGO: Japoński Typ 93 "Long Lance" (1935, napęd tlenowy zamiast
+sprężonego powietrza) osiągał 40 000 m przy 33-35 węzłach — to około
+3x więcej niż JAKAKOLWIEK inna torpeda tej epoki na jej najdłuższym
+ustawieniu (US Mark 15: 13 700 m, UK Mark IX: 12 300 m, niemiecki G7a:
+12 000 m). Oryginalna wartość bonusu w modzie dawała maksymalny
+osiągalny zasięg rzędu 14 000-18 000 m nawet przy pełnym rozwoju
+technologii — około 2,2x słabiej niż rzeczywistość. Nowa wartość
+przybliża maksymalny zasięg do ok. 28 000-35 000 m, bliżej realnego
+Long Lance'a.
+
+UWAGA: Dokładny sposób w jaki silnik gry sumuje procentowe bonusy
+z wielu technologii nie został w pełni zweryfikowany (brak dostępu
+do kodu źródłowego) — rzeczywisty efekt w grze może się różnić od
+wyliczeń. Zalecany test w grze i ewentualna dalsza korekta.
+
+--------------------------------------------------------------------------
+6. TEMPO I ZMIENNOŚĆ BADAŃ NAUKOWYCH (params.csv)
+--------------------------------------------------------------------------
+- research_progress_base: 3,0 -> 1 (procent) — obniżono bazowe tempo
+  postępu badań ("100/x miesięcy na zbadanie technologii"), wcześniej
+  ustawione znacznie powyżej vanilla DIP (0,8). Zmiana działa razem z
+  x10 kosztem badań (patrz niżej) w celu wyhamowania zbyt szybkiego
+  tempa wynalazków.
+- research_late_years_to_double: 12 -> 3 -> z powrotem 12 -> ostatecznie
+  2 lata. Wartość vanilla DIP to 12; po serii testów ustalono docelowo
+  2 lata — technologia "spóźniona" już o 2 lata (bardzo szybko) dostaje
+  podwojone tempo badania, czyli mocne nadganianie zaległości
+  technologicznych.
+- tech_mod_randomness: 0,9 -> 0,5 — zmniejszono rozrzut ukrytego,
+  losowego "talentu" nacji do danej kategorii technologii z zakresu
+  0,1x-1,9x na 0,5x-1,5x (nadal szerzej niż w oryginalnej vanilli
+  0,7x-1,3x, ale mniej ekstremalnie niż wcześniejsze 0,9).
+- Koszt/trudność badania (kolumna "cost" w technologies.csv) najpierw
+  COFNIĘTA do poziomu archiwalnego pliku "x4" (znalezionego na dysku),
+  po tym jak wcześniej został on podniesiony ok. 40x względem tego
+  punktu odniesienia w toku wcześniejszych eksperymentów.
+  Po teście w grze okazało się, że tempo wynalazków przy
+  x4 jest zbyt szybkie, więc koszt badań PODNIESIONO ponownie — tym
+  razem do poziomu archiwalnego pliku "x10bak" (znalezionego na dysku),
+  czyli dziesięciokrotności bazowego kosztu z oryginalnego moda. Zmiana
+  dotyczy wyłącznie kolumny kosztu/trudności — limity tonażu (pkt. 4)
+  i bonus zasięgu torped (pkt. 5) w technologies.csv pozostały bez
+  zmian.
+
+--------------------------------------------------------------------------
+6b. PREMIA ZA NAJWYŻSZY BUDŻET BADAŃ (params.csv)
+--------------------------------------------------------------------------
+CO: Zmniejszono premię do tempa badań, jaką dostaje nacja wydająca
+najwięcej na badania względem innych graczy.
+
+DLACZEGO: We wcześniejszych eksperymentach premia
+ta została podniesiona znacznie powyżej poziomu oryginalnego moda DIP
+(sprawdzonego w archiwalnych plikach instalacyjnych moda), co czyniło
+przewagę lidera badań nieproporcjonalnie dużą. Aby zmniejszyć
+premie dla lidera wydatków na badania, obie wartości ustawiono DOKŁADNIE W
+POŁOWIE między stanem sprzed tej
+zmiany a oryginalnym poziomem vanilla DIP:
+- research_budget_mod_max ("najwyższy możliwy mnożnik badań względem
+  najbogatszego gracza"): 2,125 -> 1,625 (vanilla DIP: 1,125)
+- tech_budget_boost ("wzmocnienie badań przy maksymalnym budżecie
+  badawczym względem średniej, w procentach, jeśli powyżej średniej"):
+  300 -> 205 (vanilla DIP: 110)
+
+NIEZMIENIONE (świadomie pominięte, bo dotyczą kary dla słabiej
+finansujących badania, a nie premii dla lidera): research_budget_mod_min
+(0,99), tech_budget_max (100), tech_budget_reduce (60), tech_budget_curver
+(5,8).
+
+--------------------------------------------------------------------------
+7. GOSPODARKA I BUDOWA FLOTY PRZEZ AI (params.csv)
+--------------------------------------------------------------------------
+PROBLEM: Po wcześniejszych zmianach parametrów AI niektóre kraje (np.
+USA) niemal przestały budować okręty; później zgłoszono, że w ogóle
+ŻADEN kraj nie buduje okrętów (floty zerowe).
+DIAGNOZA: fleet_generation_money_min/max (im wyższe, tym MNIEJ okrętów
+generowanych wg komentarza w pliku) były ustawione na 0,35/0,2 —
+czyli WYŻEJ niż w oryginalnym vanilla DIP (0,22/0,1), co silnie
+tłumiło generowanie floty. Pierwsza próba naprawy tego (wcześniej)
+została błędnie odnotowana jako zakończona, ale NIGDY nie
+trafiła faktycznie na urządzenie — plik na dysku cały czas miał stare,
+zbyt wysokie wartości 0,35/0,2, więc problem wracał.
+NAPRAWA (tym razem faktycznie zweryfikowana na żywym pliku):
+fleet_generation_money_min 0,35 -> 0,22, max 0,2 -> 0,1 — dokładnie
+wartości z oryginalnego vanilla DIP (przywrócenie niższych progów =
+więcej budowanych okrętów przez AI). Kopia zapasowa poprzedniego
+stanu: params_backup_przed_naprawa_floty.csv.
+
+--------------------------------------------------------------------------
+8. BUNTY I NIESTABILNOŚĆ WEWNĘTRZNA (params.csv, governmentMod.csv,
+   provinces.csv)
+--------------------------------------------------------------------------
+Bunty uczyniono częstszymi i silniejszymi,
+a następnie ZRÓŻNICOWANO je geograficznie:
+
+a) params.csv (globalne wzmocnienie buntów):
+   - goverment_changed_naval_funds_penalty: 0,75 -> 0,9
+   - goverment_changed_penalty_decrease_per_turn: 0,05 -> 0,015
+     (kara za zmianę rządu utrzymuje się dłużej)
+   - revol_wealth_growth_add: -0,01 -> -0,025
+   - revol_gdp_multiplier: -0,01 -> -0,025
+     (rewolucje/bunty mocniej hamują wzrost gospodarczy)
+   - vp_to_respect: 0,00075 -> 0,0003 (trudniej odbudować szacunek
+     punktami zwycięstwa)
+   - war_weariness_respect: 0 -> -3,5 (zmęczenie wojną mocno obniża
+     szacunek/stabilność)
+
+b) governmentMod.csv: UnrestMod podniesiony x1,5 dla wszystkich 7 typów
+   rządów (np. monarchia absolutna 2,75 -> 4,125).
+
+c2) initial_cash_without_fleet_multiplier (params.csv): 0,24 -> 1.
+   PROBLEM: mimo naprawy fleet_generation_money_min/max, niektóre
+   nacje nadal w ogóle nie budowały okrętów na początku gry.
+   DIAGNOZA: nacje zaczynające grę BEZ żadnej floty dostają dodatkowy
+   mnożnik startowej gotówki tylko 0,24, podczas gdy nacje z istniejącą
+   flotą dostają 4 (initial_player_cash_multiplier) — różnica ok.
+   16,7x. To niemal na pewno ustawiało startowy budżet takich nacji
+   poniżej progu fleet_generation_money_min od pierwszej tury,
+   tworząc pętlę: brak floty -> za mało gotówki -> próg nieprzekroczony
+   -> wciąż brak floty. Parametr niezmieniony względem vanilla DIP —
+   to prawdopodobnie pierwotna wada/założenie samego moda.
+   NAPRAWA: podniesiono do 1 (wciąż wyraźnie poniżej mnożnika 4 dla
+   nacji z istniejącą flotą, ale powyżej progu blokującego start).
+   UWAGA: dokładna formuła silnika łącząca ten mnożnik z faktyczną
+   gotówką nie jest znana z danych CSV — zalecany test w grze,
+   wartość może wymagać dalszej korekty.
+
+c3) cash_start_part (params.csv): 0,004 -> 0,02.
+   CO: Podniesiono ogólny startowy budżet gotówkowy dla WSZYSTKICH
+   nacji na raz (nie tylko tych bez floty) — parametr określa, jaka
+   część rocznego budżetu danej nacji jest wypłacana jako gotówka na
+   start gry. Zwiększono 5-krotnie.
+   DLACZEGO: uzupełnienie poprawki (c2) — więcej gotówki na starcie
+   dla wszystkich nacji zmniejsza ryzyko utknięcia poniżej progu
+   fleet_generation_money_min na wczesnym etapie gry, niezależnie od
+   tego, czy dana nacja zaczyna z istniejącą flotą czy bez niej.
+
+PRZY OKAZJI ZNALEZIONE, WCZEŚNIEJ NIEODNOTOWANE ODSTĘPSTWA OD VANILLA
+(pochodzące z wcześniejszych eksperymentów, teraz udokumentowane
+dla kompletności):
+- cash_start_randomness: 0,05 (vanilla) -> 0,5 (obecnie) — rozrzut
+  losowości startowej gotówki podniesiony 10x.
+- shipyard_start: 12 500 (vanilla) -> 35 000 (obecnie) — startowy
+  rozmiar stoczni podniesiony ok. 2,8x.
+
+c) provinces.csv (NOWE — geograficzne zróżnicowanie): kolumna
+   revoltChance obniżona o 65% wyłącznie dla prowincji z isHome=1
+   (prowincje "macierzyste" danej nacji). Kolonie i terytoria okupowane
+   (isHome=0) pozostają bez zmian.
+   DLACZEGO: W oryginalnych (już wcześniej zmienionych) danych prowincje
+   macierzyste miały PRZECIĘTNIE WYŻSZĄ szansę buntu (6,99) niż kolonie
+   (5,75) — co jest sprzeczne z historyczną logiką (bunty i powstania
+   kolonialne/na terenach okupowanych, np. w Indiach, Irlandii,
+   koloniach afrykańskich, były historycznie częstsze i silniejsze niż
+   niepokoje na etnicznie jednorodnym terytorium macierzystym). Po
+   zmianie: prowincje macierzyste średnio 2,45, kolonie/okupowane 5,75
+   — czyli teraz kolonie/okupacje są wyraźnie bardziej niestabilne niż
+   własne ziemie, zgodnie z historią.
+
+--------------------------------------------------------------------------
+9. SPECJALIZACJE TECHNOLOGICZNE POSZCZEGÓLNYCH NACJI (aiPersonalities.csv)
+--------------------------------------------------------------------------
+Plik już wcześniej zawierał częściowy system bonusów tempa badań per
+kategoria technologii per nacja (TechMod). Rozszerzono go i wzmocniono:
+
+- JAPONIA: torpedy (rozmiar/wyrzutnie/napęd) +30% -> +60%; dodano
+  pancerniki (hull_strength) +30% i lekkie krążowniki (hull_cruiser)
+  +30%. Uzasadnienie: japońska marynarka słynęła z zaawansowanych
+  torped (Long Lance), szybkiej modernizacji pancerników (Nagato,
+  Kongo) i innowacyjnych lekkich krążowników (klasy Kuma, Nagara).
+
+- ROSJA (NOWE): niszczyciele (hull_destroyer) +40%, jakość/kucie
+  pancerza (armor_quality/forging) +30%, działa główne (gun_main) +30%.
+  Uzasadnienie: rosyjska/sowiecka tradycja dużych niszczycieli-liderów
+  flotylli oraz projekt Sowietskij Sojuz z bardzo grubym pancerzem i
+  działami 406 mm — nacisk na ciężką artylerię i wytrzymały pancerz.
+
+- WŁOCHY (NOWE): silniki główne (engine_engine) +40%, kotły
+  (engine_boiler) +30%, silniki specjalne (engine_special) +30%,
+  lekkie krążowniki (hull_cruiser) +30%. Uzasadnienie: włoska
+  Regia Marina słynęła z ekstremalnie szybkich okrętów — krążowniki
+  klasy Capitani Romani osiągały ponad 40 węzłów, kosztem opancerzenia,
+  na rzecz maksymalnej prędkości.
+
+- HISZPANIA (NOWE, bardziej spekulatywne): krążowniki (hull_cruiser)
+  +20%, mechanika dział (gun_mech) +20%. Uzasadnienie: skromniejsza,
+  defensywnie zorientowana flota budowana częściowo z brytyjską pomocą
+  techniczną (np. pancerniki typu España).
+
+- CHINY (NOWE, bardziej spekulatywne): wyrzutnie torpedowe
+  (torpedo_tubes) +30%, niszczyciele (hull_destroyer) +20%.
+  Uzasadnienie: uboga, technologicznie zależna flota preferująca
+  asymetryczną strategię tanich sił torpedowych jako "wyrównanie szans"
+  wobec silniejszych przeciwników.
+
+--------------------------------------------------------------------------
+10. ROZWAŻANE, ALE NIE WPROWADZONE ZMIANY
+--------------------------------------------------------------------------
+- Maksymalna grubość pancerza burty dla bb 1940/1950 (genarmordata.csv):
+  zidentyfikowano jako potencjalnie nierealistyczną (18" pancerza),
+  ale NA WYRAŹNĄ PROŚBĘ UŻYTKOWNIKA nie wprowadzono twardego limitu —
+  "grubość pancerza nie musi być twardo limitowana".
+- Formuły silnika/maszynowni (shipTypes.csv): sprawdzono realizm
+  wielkości/wagi maszynowni, ale ZANIECHANO zmian z powodu niepewności
+  co do dokładnego sposobu, w jaki silnik gry łączy te wartości —
+  ryzyko wprowadzenia błędu bez możliwości pełnej weryfikacji.
+- Personalizacja balistyki (przebijalność/prędkość/waga pocisku) per
+  nacja: NIEMOŻLIWE do zrobienia samą edycją danych CSV. Silnik gry
+  odczytuje te wartości wyłącznie po kalibrze, bez żadnego pola
+  "nacja" w guns.csv/penetration.csv/parts.csv. To samo dotyczy
+  technologii (brak pola ograniczającego dostępność do jednej nacji).
+  Wymagałoby to zmian w skompilowanym kodzie moda (TweaksAndFixes.dll),
+  nie tylko w plikach danych.
+
+--------------------------------------------------------------------------
+11. KADŁUBY "MODERN BATTLESHIP" — MINIMALNY TONAŻ (parts.csv)
+--------------------------------------------------------------------------
+CO: Obniżono pole tonnageMin dla wszystkich 29 wierszy typu hull, których
+nameUi zawiera "Modern Battleship" (warianty I/II/III oraz warianty
+misyjne "(Japan)"/"(USA)"/"(Germany)"/"(Italy)"/"(France)"/"(Russia)"/
+"(British)"), do 35000 ton, dla wszystkich nacji: USA (bb_5_iowa,
+bb_5_iowa_small, bb_usa_north_carolina_large), Japonia (bb_5, bb_5_old),
+Niemcy (bb_5_bismarck, bb_5_bismarck_small), Francja (bb_5_richelieu,
+bb_5_france), Wielka Brytania (bb_5_kgeorge, bb_6_kgeorge), Rosja
+(bb_5_russia, bb_6_russia, bb_6_soyuz), Włochy (bb_5_italy, bb_6_italy,
+bb_6_littorio), Austria (bb_6_austria), Hiszpania (bb_6_spain), Chiny
+(bb_6_china) oraz odpowiadające warianty misyjne. Pole tonnageMax
+pozostało bez zmian dla każdego wiersza — zmieniono wyłącznie dolną
+granicę.
+
+DLACZEGO: Odblokowanie technologii hull_strength_13/14/15 dawało dostęp
+do tych kadłubów w drzewku technologii, ale realnie nie dało się ich
+zbudować — ich tonnageMin (oryginalnie 42500-66000 ton, zależnie od
+wariantu) przekraczał aktualny limit tonażu pancerników nałożony przez
+tonnage(bb;X) w technologies.csv (35000 ton po hull_strength_12, 45000
+ton po hull_strength_15, bez limitu dopiero po hull_strength_end, rok
+1940). Efekt: gracz mógł wybrać wyłącznie starsze kadłuby "Modernized
+Dreadnought", mimo posiadania w pełni wynalezionej technologii "Modern
+Battleship" — dwie niezależne bramki (technologia i tonaż) nie były
+zsynchronizowane w czasie.
+
+UWAGA HISTORYCZNA: obniżenie do 35000 ton jest w rzeczywistości BLIŻSZE
+realiom niż oryginalne wartości moda. Realne "szybkie pancerniki" końca
+lat 30. ważyły: South Dakota ~37000 t standardowo, King George V ~36000 t,
+Bismarck ~41700 t, Littorio ~40700 t — żaden nie zbliżał się do
+56000-66000 ton, jakie mod wymagał jako minimum.
+
+RYZYKO BALANSU (świadomie zaakceptowane): kadłuby
+"Modern Battleship" mają WYŻSZE stałe wartości hull_form/stability/
+floatability niż starsze kadłuby tej samej klasy tonażowej (np. bb_5_iowa:
+hull_form 95 przy dowolnym tonażu w zakresie), więc przy tym samym
+tonażu 35000 ton stają się teraz statystycznie lepszym wyborem niż
+"Modernized Dreadnought" — to pewien "power creep" w stosunku do
+zamierzonej progresji (większe osiągi = większy wymagany okręt), ale
+zaakceptowany świadomie, by odblokowanie technologii miało realny efekt
+w grze zamiast być martwym zapisem w drzewku badań.
+
+Kopia oryginału: parts_backup_przed_tonnageMin_modern_bb.csv
+
+--------------------------------------------------------------------------
+12. TEN SAM PROBLEM W INNYCH KLASACH KADŁUBÓW (parts.csv)
+--------------------------------------------------------------------------
+CO: Sprawdzono systematycznie WSZYSTKIE klasy okrętów (BB, BC, CA,
+CL, DD, TB) pod kątem tego samego typu błędu: kadłub odblokowany przez
+technologię, ale z tonnageMin przekraczającym limit tonażu obowiązujący
+w danej klasie w momencie odblokowania. Wynik:
+
+- BC (krążownik liniowy): BRAK problemu — tonnage(bc;-1) (brak limitu)
+  jest ustawiane w tej samej technologii, która w ogóle wprowadza klasę
+  BC (hull_cruiser_45, 1907). Limit i klasa pojawiają się jednocześnie,
+  więc taki konflikt nie może tam wystąpić strukturalnie.
+- CA, CL, TB: sprawdzone, brak wierszy z tonnageMin przekraczającym
+  maksymalny limit danej klasy.
+- BB: problem znacznie szerszy niż tylko warstwa "Modern Battleship"
+  naprawiona wcześniej (patrz punkt 11). Naprawiono dodatkowo 23
+  kadłuby, obniżając tonnageMin do limitu tonażu obowiązującego dokładnie
+  w roku odblokowania danej technologii:
+  * odblokowane przez hull_strength_12/13/14 (limit wtedy: 35000 ton):
+    bb_4 (46000→35000), bb_4_german (47000→35000), bb_4_japan
+    (49000→35000), bb_4_japan_2 (51000→35000), bb_4_generic
+    (54000→35000), bb_5_austria (64000→35000), bb_5_china
+    (61000→35000), bb_5_japan (47000→35000), bb_5_exp_france
+    (45500→35000) — te ostatnie dwie wraz z warstwą "Super Battleship"
+    poniżej, ponieważ hull_strength_14 (1929) wciąż działał przy limicie
+    35000 ton (45000 dopiero od hull_strength_15 w 1936);
+  * cała warstwa "Super Battleship" odblokowana przez hull_strength_14
+    (1929, limit 35000): bb_6 (97000→35000), bb_6_iowa (88000→35000),
+    bb_6_bismarck (84000→35000), bb_6_richelieu (70000→35000),
+    bb_6_france (82500→35000), bb_7_bismarck (104000→35000);
+  * reszta warstwy "Super Battleship" odblokowana przez hull_strength_15
+    (1936, limit 45000): bb_7_kgeorge (80500→45000), bb_7_littorio
+    (76500→45000), bb_7_spain (75500→45000), bb_7_china (74500→45000),
+    bb_7_russia (85000→45000), bb_7_soyuz (96000→45000), bb_7_austria
+    (92500→45000), bb_8_china (69000→45000).
+- DD (niszczyciele): znaleziono błąd GORSZY niż w BB — PERMANENTNY, bez
+  możliwości naprawienia przez dalszy postęp technologiczny. Technologia
+  hull_destroyer_27 (1935) jest OSTATNIĄ technologią w drzewku DD —
+  ustawia limit tonażu na 4200 ton NA STAŁE (nie istnieje żadna później
+  technologia usuwająca ten limit, w przeciwieństwie do BB, gdzie
+  hull_strength_end w 1940 znosi limit całkowicie) — i w tym samym
+  wierszu odblokowuje 5 kadłubów przekraczających ten limit:
+  dd_7_german_hybrid_dd ("Hybrid Destroyer", Niemcy/Austria, 4450→4200),
+  dd_8_hybrid_cruiser_gen ("Hybrid Destroyer", Hiszpania/Chiny/
+  Skandynawia, 4750→4200), dd_8_hybrid_cruiser_italy ("Hybrid Destroyer
+  II", Włochy, 5050→4200), dd_8_france_dd ("Flotilla Leader", Francja,
+  5250→4200), dd_8_russia_dd ("Flotilla Leader", Rosja/Portugalia/
+  Holandia/Grecja, 5350→4200). Bez tej naprawy te 5 kadłubów byłoby
+  niebudowalne przez CAŁĄ resztę gry, bez wyjątku.
+
+METODA: dla każdego naprawionego kadłuba tonnageMin ustawiono na dokładną
+wartość limitu tonażu obowiązującego w roku odblokowania jego technologii
+(a nie na jedną sztywną liczbę dla wszystkich) — tak, by kadłub stawał
+się budowalny natychmiast po wynalezieniu, zgodnie z zamierzoną logiką
+drzewka technologii. tonnageMax pozostał bez zmian we wszystkich 28
+wierszach.
+
+RYZYKO BALANSU: to pogłębia efekt opisany w punkcie 11 — warstwa "Super
+Battleship" dzieli teraz dolny próg tonażu (35000 lub 45000) z warstwą
+"Modern Battleship", mimo że reprezentuje dużo większe, cięższe
+projekty (do 130000 ton u górnej granicy). To wynika bezpośrednio z
+samej krzywej limitów w oryginalnym drzewku technologii (skokowy wzrost
+z 35000 do 45000 dopiero w 1936, pełne zniesienie limitu dopiero w
+1940) — naprawienie tego wymagałoby przeprojektowania samej krzywej
+limitów, co nie było przedmiotem tej naprawy.
+
+Kopia oryginału: parts_backup_przed_naprawa_super_bb_dd.csv
+
+--------------------------------------------------------------------------
+13. FIZYCZNY LIMIT MAKSYMALNEGO TONAŻU DLA "SUPER BATTLESHIP" (technologies.csv, parts.csv)
+--------------------------------------------------------------------------
+CO: Ustalono
+górny limit tonażu dla warstwy "Super Battleship", wynikający WYŁĄCZNIE
+z ograniczeń fizycznych/inżynieryjnych (a nie z traktatów, kosztów czy
+sensu taktycznego), i wprowadzono go w dwóch miejscach:
+
+1. technologies.csv, hull_strength_end (1940): zmieniono efekt
+   "tonnage(bb;-1)" (brak jakiegokolwiek limitu) na "tonnage(bb;240000)"
+   — globalny sufit tonażu klasy BB przestaje być nieskończony i staje
+   się jawnym, uzasadnionym fizycznie limitem.
+
+2. parts.csv: pole tonnageMax dla wszystkich 14 kadłubów warstwy "Super
+   Battleship" zostało proporcjonalnie rozciągnięte z dotychczasowego
+   zakresu 78500-130000 ton na nowy zakres 200000-240000 ton (zachowując
+   względną kolejność i proporcje między kadłubami/nacjami):
+   bb_8_china (78500→200000), bb_7_china (82500→203000), bb_6_richelieu
+   (85000→205000), bb_7_spain (87500→207000), bb_7_kgeorge i
+   bb_7_littorio (92500→211000), bb_6_france (95000→213000), bb_7_russia
+   (99000→216000), bb_7_austria (101500→218000), bb_6_bismarck
+   (105000→221000), bb_6_iowa (109000→224000), bb_7_soyuz
+   (123000→235000), bb_6 (125000→236000), bb_7_bismarck (130000→240000).
+   Pole tonnageMin pozostało bez zmian (patrz punkt 12 — to osobna,
+   wcześniej naprawiona bramka dotycząca wczesnej budowalności).
+
+UZASADNIENIE FIZYCZNE (z research przeprowadzonego przed
+wprowadzeniem zmiany): wytrzymałość kadłuba stalowego NIE jest
+realnym ograniczeniem — największy zbiornikowiec w historii (Seawise
+Giant/Knock Nevis) miał 564 763 DWT bez problemów strukturalnych.
+Realnym historycznym limitem była dostępność wystarczająco dużych suchych
+doków: niemiecki projekt H-44 (ok. 131 000 t standardowo / 141 500 t
+pełnego zanurzenia, 345 m długości) został przez własnych projektantów
+i Kriegsmarine uznany za niemożliwy do zbudowania na ówczesnych
+pochylniach i czysto spekulacyjny. Wartość 200000-240000 ton przyjęta
+tutaj sytuuje się między tym historycznym sufitem epoki
+(ok. 140 000 t) a skalą największych dzisiejszych doków stoczniowych
+(700+ m, obsługujących statki 200 000+ DWT) — reprezentuje więc
+"lepszą infrastrukturę niż miały mocarstwa w latach 40., ale nie w pełni
+współczesną skalę".
+
+Kopie oryginałów: parts_backup_przed_limitem_fizycznym_super_bb.csv,
+technologies_backup_przed_limitem_fizycznym_super_bb.csv
+
+--------------------------------------------------------------------------
+14. BONUS RADAROWY ZA NOC I ZŁĄ POGODĘ (technologies.csv)
+--------------------------------------------------------------------------
+CO: Do trzech technologii radarowych (`aim_rangefinder_11` [1935],
+`aim_rangefinder_12` [1940], `aim_rangefinder_13` [1945]) dodano dwa
+nowe efekty, których wcześniej tam w ogóle nie było:
+- stat(night;20 / 35 / 50) — statystyka "night" (widoczność nocna)
+  istniała w stats.csv od początku ("Night Vision: Decreases visibility
+  penalties during night"), ale żadna technologia w całym drzewku jej
+  nigdy nie nadawała — okręty nigdy nie dostawały żadnego bonusu do
+  walki nocnej, niezależnie od poziomu technologicznego.
+- accuracy_weather(15 / 20 / 25) — dodatkowy bonus do celności w złej
+  pogodzie. Wcześniej `accuracy_weather` rosło tylko do 1915 roku
+  (aim_control_6/8/9, +10 każda) i całkowicie zamrażało się na tym
+  poziomie — technologie radarowe (1935-1945) nie dawały tu nic więcej,
+  mimo że to one w rzeczywistości miały największy wpływ na celność w
+  złych warunkach.
+
+DLACZEGO: Sprawdzono, czy premie za radar są realistyczne; wniosek:
+powinny być większe konkretnie dla nocy i złej pogody. Sprawdzono
+dokumentację stats.csv: pole "radar" jest tam opisane
+wprost jako "unaffected from weather and night" — czyli WYKRYWANIE
+celu przez radar już działa niezależnie od warunków, ale sama CELNOŚĆ
+ognia po namierzeniu celu w tych warunkach nie miała żadnego dodatkowego
+wsparcia z tej samej technologii. To był realny brak w danych, nie tylko
+kwestia balansu: mechanizm "night" istniał w silniku gry (opisany w
+stats.csv), ale był całkowicie nieużywany przez żadną technologię.
+
+UZASADNIENIE HISTORYCZNE: w bitwie USS Washington vs Kirishima
+(listopad 1942, walka nocna) okręt korzystający z radaru trafił
+6-9 z 75 pocisków (8-12%), podczas gdy przeciwnik bez radaru, mimo
+doświadczonej załogi nocnej, trafił może 1-2 razy w inny okręt i zero
+razy w Washington — źródło (combinedfleet.com) podsumowuje to jako
+"radar dał znacznie lepszy odsetek trafień niż optyka, nawet gdy optyki
+używali najlepsi nocni strzelcy świata". Starszy radar ogniowy pozwalał
+też śledzić trafienia na dystansie do ok. 20 000 jardów, a ulepszony
+model (Mark 8 mod 3, odpowiednik późniejszych technologii) niezawodnie
+do 35 000+ jardów, podczas gdy obserwacja optyczna gwałtownie się
+pogarszała już powyżej 18 000 jardów.
+
+WARTOŚCI PRZYJĘTE (wartości własne, niepotwierdzone konkretną wartością
+źródłową — brak twardych statystyk procentowych w dostępnych źródłach,
+tylko jeden dobrze udokumentowany przypadek bitewny): wartości rosną
+progresywnie z każdą kolejną generacją radaru (20/35/50 dla night,
+15/20/25 dla accuracy_weather), naśladując wzorzec eskalacji już
+obecny w tych samych wierszach dla innych statystyk (np. aim: 150→165→
+180, stat(tspot;...): 150→200→220).
+
+Kopia oryginału: technologies_backup_przed_radar_noc_pogoda.csv
+
+--------------------------------------------------------------------------
+15. PRZYWRÓCENIE TERYTORIÓW SUWERENNYCH PAŃSTW MINOR (provinces.csv) — 2026-10-10
+--------------------------------------------------------------------------
+PROBLEM: nacje minor istniały, ale nie kupowały okrętów, nie zawierały
+sojuszy i nie brały udziału w wojnach. Zaczynały działać dopiero, gdy
+jakaś prowincja zbuntowała się i odzyskała niepodległość.
+DIAGNOZA: to założenie samego DIP "The Great Game", a nie błąd silnika.
+DIP przypisał prawie wszystkie prowincje minorów 14 nacjom major.
+Porównanie z provincesDump.csv z paczki NAR (traktowanym jako obraz
+oryginalnej gry — UWAGA: to plik z paczki innego moda, nie bezpośrednio
+z gry): minory z terytorium w 1890 — oryginał 61, DIP 1 (Szwajcaria);
+prowincje typu "country" — oryginał 79, DIP 3. Minor bez prowincji nie
+ma gospodarki, portów ani budżetu, więc jest bezczynny.
+Wyjątek "British Guiana (Province)" w CheckMinorNationThreat to osobna
+sprawa: nie ma zduplikowanego wiersza w provinces.csv, a w bieżącym
+Player.log ten wyjątek nie występuje. Kodu tej metody nie da się
+zdekompilować (gra jest w IL2CPP, Assembly-CSharp.dll z Cpp2IL zawiera
+tylko puste zaślepki).
+ZMIANA: w kolumnach controller i controller_1890..1940 przywrócono
+właściciela z oryginalnej gry dla państw suwerennych historycznie
+w danym roku; kolumnę type skopiowano z oryginału dla tych prowincji.
+68 wierszy; pozostałe kolumny bez zmian.
+Wyłączone (zostają przy majorach DIP): rdzenie nowych majorów
+(ottoman -> greece, Szwecja/Norwegia/Dania/Islandia -> scandinavia,
+Belgia/Luksemburg -> netherlands, Brazylia -> portugal), dominia,
+protektoraty, mandaty i kolonie (Kanada, Australia, Cypr, Transjordania,
+Kuwejt, Malaje, Xinjiang, Vanuatu, Kiribati, kolonie afrykańskie, Laos,
+"neutral"), republiki radzieckie 1920 (Białoruś, Ukraina, Azja
+Środkowa). Wyłączenia roczne: Kuba 1900 (okupacja USA), Irak 1930
+(mandat), Albania/Czechosłowacja/Polska 1940 (okupacja).
+Argentyna i Chile: brak tych nacji w players.csv DIP — nie przywrócono.
+Przy okazji naprawiono błąd DIP: mongolia controller_1940 = "v"
+(nieistniejąca nacja) -> mongolia.
+Liczba minorów z terytorium po zmianie: 1890: 36, 1900: 32, 1910: 31,
+1920: 44, 1930: 42, 1940: 41.
+Podział na państwa suwerenne/niesuwerenne to ocena własna
+na podstawie ogólnej wiedzy historycznej, nie z danych gry.
+KONSEKWENCJA: Hiszpania traci większość Ameryki Łacińskiej i Maroko,
+greece traci Persję/Arabię/Oman/Jemen, Austria traci Bałkany itd.
+Gospodarka tych majorów będzie wyraźnie słabsza w nowych kampaniach.
+Backup: provinces_backup_przed_przywroceniem_minorow.csv
+
+ZAPISY GRY (save_0.bin, save_4.bin): obie kampanie startowały w 1890.
+Przeniesiono własność prowincji (pola kontrolera w rekordzie prowincji,
+łącznie z jego kopiami) tylko tam, gdzie obecny właściciel = właściciel
+startowy DIP z 1890 (czyli prowincja nie zmieniła właściciela w grze),
+z pominięciem prowincji gracza i prowincji w toczącej się bitwie.
+Minorom, które dostały ziemię, ustawiono flagę gracza nr 50 na False
+(tak jak u minorów, które już mają ziemię). save_4 (Byzantine Empire):
+27 prowincji (prowincje gracza Persja/Oman/Arabia pominięte).
+save_0 (German Reich): 6 prowincji (reszta zmieniła właściciela w grze).
+Backupy: save_4_backup_przed_przywroceniem_minorow.bin,
+save_0_backup_przed_przywroceniem_minorow.bin. Znaczenie pola 50 nie
+jest znane z dokumentacji (wniosek z porównania rekordów).
+
+--------------------------------------------------------------------------
+16. WZMOCNIENIE MINORÓW (provinces.csv, params.csv) — 2026-10-10
+--------------------------------------------------------------------------
+Założenie: minory mają być silniejsze niż w oryginale.
+- provinces.csv: provinceArmyPercentage i ProvinceDefenderBonus x1,5
+  dla 72 prowincji, które w którymkolwiek roku startowym należą do
+  minora (np. obrona 2 -> 3). Uwaga: wartość jest przypisana do
+  prowincji, więc zostaje też po jej podboju przez majora.
+- params.csv:
+  minor_ally_event_chance_base 0,05 -> 0,1
+  minor_ally_event_chance_liked 0,55 -> 0,7 (częstsze sojusze z minorami)
+  minor_ally_place_order 0,3 -> 0,5 (częstsze zamówienia okrętów)
+  minor_ally_depart_chance 0,2 -> 0,1 (sojusze rzadziej się rozpadają)
+Konkretne wartości to propozycja własna, nie wartości
+z dokumentacji; dokładna formuła silnika dla tych parametrów nie jest
+opisana w CSV.
+Backup: provinces_backup_przed_wzmocnieniem_minorow.csv,
+params_backup_przed_kryzys_wojenny_minory.csv
+
+--------------------------------------------------------------------------
+17. ŁAGODNIEJSZY KRYZYS EKONOMICZNY PO PRZEGRANEJ WOJNIE (params.csv) — 2026-10-10
+--------------------------------------------------------------------------
+PROBLEM: po przegranej wojnie kraje tracą pieniądze i wpadają w spiralę.
+ZMIANA (dla wszystkich nacji):
+  vp_to_funds_multiplier 7500 -> 3750 (połowa reparacji z punktów VP)
+  take_preparation_chance 0,9 -> 0,6 (rzadziej przyjmowane żądania reparacji)
+  blockade_income_modifier 0,5 -> 0,3 (blokada zabiera 30% PKB zamiast 50%)
+  goverment_changed_naval_funds_penalty 0,75 -> 0,5 (kara budżetowa po rewolucji)
+  goverment_changed_penalty_decrease_per_turn 0,05 -> 0,08 (szybsze wygasanie kary)
+  war_inflation_add 0,02 -> 0,01 (inflacja wojenna o połowę)
+  taf_war_min_months_for_econ_collapse_peace 24 -> 12 (TAF proponuje
+    pokój przy załamaniu gospodarki po 12 miesiącach zamiast 24;
+    działanie ustalone z kodu TweaksAndFixes.dll, metoda UiM.CheckForPeace:
+    pokój proponowany, gdy WealthGrowthEffective strony < 0)
+Konkretne wartości to propozycja własna.
+Nie zmieniono UnrestMod x1,5 z sekcji 8b (wciąż aktywne — zwiększa
+ryzyko rewolucji, więc też sprzyja spirali).
+Parametry params.csv i provinces.csv (poza właścicielami prowincji)
+prawdopodobnie działają też w trwających kampaniach, bo nie są zapisane
+w save — nie zweryfikowane w grze.
+
+KOREKTA SEKCJI 8a: wartości params.csv opisane w sekcji 8a
+(goverment_changed_*, revol_*, vp_to_respect, war_weariness_respect)
+NIE były aktywne w params.csv przed tą zmianą — plik miał wartości
+z vanilla DIP (0,75 / 0,05 / -0,01 / -0,01 / 0,00075 / 0). Aktywne
+z sekcji 8 były tylko 8b (governmentMod.csv) i 8c (provinces.csv).
+
+NOWE MOŻLIWOŚCI ZNALEZIONE W TweaksAndFixes.dll (dekompilacja, bez zmian):
+- F9 w grze: częściowe przeładowanie parts/components/technologies/
+  randParts bez restartu (taf_hot_reload=1; nie wolno dodawać/usuwać
+  wierszy).
+- 16 parametrów min morskich (taf_mines_*) nieobecnych w params.csv,
+  działają z domyślnymi wartościami z kodu.
+- taf_scrap_mothballScoreAddYears (domyślnie 5) — złomowanie okrętów
+  w rezerwie przez AI.
+- Parametr kadłuba ai_beamdraughtlimits(beamMin;beamMax;draughtMin;
+  draughtMax) w kolumnie param parts.csv — osobne limity szerokości/
+  zanurzenia dla AI przy generowaniu okrętów.
+- Pliki <nazwa>_override.csv — częściowe nadpisanie danych gry.
+--------------------------------------------------------------------------
+18. SZYBSZE BADANIA (+20%) I WYRAŹNIEJSZE SPECJALIZACJE NACJI (params.csv, aiPersonalities.csv) — 2026-10-10
+--------------------------------------------------------------------------
+a) params.csv: research_progress_base 1 -> 1,2. Opis parametru: bazowy
+   postęp badań w procentach na miesiąc ("100/x miesięcy"), więc bazowy
+   czas technologii spada ze 100 do ok. 83 miesięcy. Pozostałe
+   mnożniki (budżet, opóźnienie względem roku) działają jak dotąd;
+   +20% obowiązuje przy założeniu, że silnik mnoży je przez wartość
+   bazową — formuła nie jest opisana w CSV.
+b) aiPersonalities.csv: wszystkie wartości TechMod(kategoria;X)
+   w 14 osobowościach nacji (britain_ai ... greece_ai) pomnożone x1,5
+   (85 wartości, np. Niemcy pancerz/dalmierze 90 -> 135, Brytania
+   działa główne 70 -> 105, Japonia torpedy 60 -> 90). Generyczne
+   osobowości losowe (ecole_ai, industrial_ai itd.) bez zmian.
+   Naprawiono literówkę DIP: austria_ai TechMod(surv_hull;0.2) -> 20
+   (jak u netherlands/scandinavia), potem x1,5 = 30.
+   Mnożnik x1,5 to propozycja własna.
+UWAGA: w save'ach nacja gracza ma przypisaną inną osobowość niż własna
+(save_4: greece -> russia_ai, save_0: germany -> battleship_ai).
+Nie wiadomo z danych, czy TechMod osobowości działa dla gracza.
+Backupy: params_backup_przed_tempo_badan_20.csv,
+aiPersonalities_backup_przed_wzmocnieniem_specjalizacji.csv
+--------------------------------------------------------------------------
+19. PROFIL TECHNOLOGICZNY BIZANCJUM (aiPersonalities.csv, save_4.bin) — 2026-10-10
+--------------------------------------------------------------------------
+Założenie (ciężki pancerz, mocne kalibry, szybkie krążowniki):
+greece_ai = suma dotychczasowych profili greece_ai
+i russia_ai (wartości po wzmocnieniu x1,5 z sekcji 18).
+TechMod (przyspieszenie badań w kategorii, %):
+  gun_main 75 (30 + 45)
+  armor_quality 45, armor_forging 45 (z russia_ai)
+  hull_cruiser 45, engine_engine 30, engine_boiler 30,
+  hull_strength 30, gun_mech 30 (z greece_ai)
+  hull_destroyer 60 (z russia_ai)
+Najpierw wdrożono wersję z wartościami szacunkowymi (pancerz 120,
+gun_main 120, krążowniki 105, silniki 60) — zastąpiona sumą.
+save_4.bin: osobowość nacji gracza (greece) zmieniona z russia_ai na
+greece_ai (pole 46 rekordu gracza; zmiana tej samej długości bajtów,
+pozostałe dane bez zmian). Z danych nie wynika, czy TechMod osobowości
+działa dla gracza.
+Backupy: aiPersonalities_backup_przed_profilem_bizancjum.csv,
+save_4_backup_przed_osobowoscia_bizancjum.bin
+--------------------------------------------------------------------------
+20. PROFIL BIZANCJUM x1,5 (aiPersonalities.csv) — 2026-10-10
+--------------------------------------------------------------------------
+Profil greece_ai z sekcji 19 (suma greece_ai
+i russia_ai) pomnożono x1,5, jak resztę nacji w sekcji 18:
+  gun_main 75 -> 112,5; hull_destroyer 60 -> 90;
+  armor_quality 45 -> 67,5; armor_forging 45 -> 67,5;
+  hull_cruiser 45 -> 67,5; engine_engine 30 -> 45;
+  engine_boiler 30 -> 45; hull_strength 30 -> 45; gun_mech 30 -> 45.
+Składniki sumy były już po x1,5 z sekcji 18, więc względem wartości
+sprzed sekcji 18 to łącznie x2,25 na każdy składnik.
+Backup: aiPersonalities_backup_przed_bizancjum_x1_5.csv
+--------------------------------------------------------------------------
+21. COFNIĘCIE SEKCJI 20 (aiPersonalities.csv) — 2026-10-10
+--------------------------------------------------------------------------
+Cofnięto mnożnik x1,5 dla greece_ai z sekcji 20.
+Przywrócono plik z backupu aiPersonalities_backup_przed_bizancjum_x1_5.csv.
+Obowiązuje profil z sekcji 19 (suma greece_ai i russia_ai): gun_main 75,
+hull_destroyer 60, armor_quality 45, armor_forging 45, hull_cruiser 45,
+engine_engine 30, engine_boiler 30, hull_strength 30, gun_mech 30.
+--------------------------------------------------------------------------
+22. DODATEK DIP_GG_Fixes.dll — BŁĄD CheckMinorNationThreat (Mods\DIP_GG_Fixes.dll) — 2026-10-10
+--------------------------------------------------------------------------
+PROBLEM: CampaignController.CheckMinorNationThreat (kod gry) rzuca
+"ArgumentException: An item with the same key has already been added.
+Key: <nazwa> (Province)" (np. British Guiana, Iceland). Player.log
+pokazuje, że po tym wyjątku tura się nie kończy: brak podsumowania
+tury i zapisu, czyli pomijana jest reszta przetwarzania (m.in.
+zarządzanie flotami, wydarzenia, autozapis).
+Kodu tej metody nie da się poprawić w danych CSV: gra jest w IL2CPP,
+metoda jest w kodzie natywnym GameAssembly.dll. Z analizy jej kodu
+maszynowego wynika, że buduje słownik po liście z SelectMany/ToList
+i dodaje do niego prowincje przez Dictionary.Add, więc ta sama
+prowincja trafiająca na listę dwa razy wywołuje wyjątek (wniosek
+z kolejności wywołań, nie z pełnej dekompilacji).
+ZMIANA: nowy dodatek MelonLoadera DIP_GG_Fixes.dll (źródło: Mod.cs)
+z łatką Harmony typu Finalizer na CheckMinorNationThreat: wyjątek jest
+przechwytywany i logowany ostrzeżeniem "[DIP GG Fixes]", a tura
+przetwarza się dalej. Pomijana jest tylko reszta sprawdzania zagrożeń
+minorów w tej jednej turze.
+NIEPRZETESTOWANE W GRZE: działanie zależy od tego, czy wyjątek z kodu
+natywnego da się przechwycić po stronie MelonLoadera. Do sprawdzenia
+w logu MelonLoadera: przy błędzie powinno pojawić się ostrzeżenie
+"[DIP GG Fixes] CheckMinorNationThreat threw..." i normalne
+podsumowanie tury w Player.log. Usunięcie: skasować plik
+Mods\DIP_GG_Fixes.dll.
+--------------------------------------------------------------------------
+23. DIP_GG_Fixes 1.1 — POTWIERDZENIE ŁATKI I AUTOMATYCZNE PROJEKTY WSPÓŁDZIELONE — 2026-10-10
+--------------------------------------------------------------------------
+a) Łatka z sekcji 22 POTWIERDZONA W GRZE: log MelonLoadera z kampanii
+   1919-1922 pokazuje 16 przechwyconych wyjątków (Iceland, Sardinia,
+   Lithuania), a Player.log pokazuje normalnie dokończone tury
+   (podsumowania tur i zapisy po każdym z nich).
+b) NOWE: projekty gracza trafiają automatycznie do projektów
+   współdzielonych (shared designs). Po każdym wyjściu z konstruktora
+   w kampanii dodatek bierze projekty gracza (bez projektów
+   modernizacji i bez projektów pobranych z puli współdzielonej) i dla
+   każdej nacji major, która może używać kadłuba danego projektu
+   (kolumna countries w parts.csv; puste = wszystkie), zapisuje kopię
+   własnymi funkcjami gry (Ship.ToStore, Util.SerializeObjectByte,
+   Storage.GetSavedDesignPath, Storage.SaveSharedDesignShipByte —
+   te same, których używa Ui.SaveSharedDesign). W kopii ustawiane są
+   playerName/playerOriginal na nację docelową, isSharedDesign = true
+   i nowe id. Nazwa pliku: "<rok> <nacja> <nazwa okrętu> [<id>]";
+   istniejące pliki nie są nadpisywane.
+   Gra wczytuje nowe projekty współdzielone przy następnym starcie.
+   AI używa ich tylko, jeśli ustawienie użycia projektów
+   współdzielonych w kampanii na to pozwala (wybierane przy zakładaniu
+   kampanii).
+   Ustawienia: UserData\MelonPreferences.cfg, sekcja [DIP_GG_Fixes]:
+   AutoShareDesigns (true/false), ShareToAllNations (true = wszystkie
+   nacje z pasującym kadłubem, false = tylko nacja gracza).
+   NIEPRZETESTOWANE W GRZE: do sprawdzenia wpis "[DIP GG Fixes]
+   Exported N shared design file(s)" w logu MelonLoadera i pliki
+   w folderze Designs.
+--------------------------------------------------------------------------
+24. DIP_GG_Fixes 1.2 — KRĄŻOWNIKI ZAMIAST PANCERNIKÓW I ZAKUPY MINORÓW — 2026-10-10
+--------------------------------------------------------------------------
+a) AI bez pieniędzy na pancernik buduje krążowniki.
+   Z kodu gry: CampaignController.BuildNewShips wybiera typy okrętów
+   przez Player.GetShipBuildRatio(typ, mnożnik) = buildRatio z
+   aiPersonalities.csv x mnożnik. Łatka Harmony (Postfix) zmienia ten
+   wynik dla AI nacji major, gdy gotówka AI jest mniejsza niż koszt
+   jej najtańszego projektu pancernika (bb) albo gdy jej miesięczny
+   dochód jest ujemny: bb i bc x0,15, ca i cl x1,6. Wartości do zmiany
+   w UserData\MelonPreferences.cfg [DIP_GG_Fixes]:
+   CruisersWhenPoor, PoorBigShipRatioFactor, PoorCruiserRatioFactor.
+b) Minory chętniej kupują okręty.
+   Z kodu gry (CampaignController.CheckForWarshipTrade): zakup
+   używanego okrętu przez minora wymaga kolejno: losowania
+   <= minor_ally_buy_used (w params.csv = 2, czyli ten warunek już
+   zawsze przechodzi), okrętu wystawionego na sprzedaż, wolnej
+   pojemności portów minora (GetMinorNationFreePortCapacity) oraz
+   stałego w kodzie losowania 50%. Kupują tylko minory w sojuszu z
+   nacją sprzedającą. Łatka mnoży wolną pojemność portów minorów x2
+   (MinorPortCapacityMultiplier), więc częściej przechodzą test
+   pojemności przy zamówieniach i zakupach. Uwaga: ta sama funkcja
+   może być używana także przy tworzeniu flot minorów, więc minory
+   mogą mieć ogólnie więcej okrętów. Losowania 50% nie da się zmienić
+   bez ingerencji w kod natywny gry.
+Wartości mnożników to propozycja własna.
+NIEPRZETESTOWANE W GRZE.
+--------------------------------------------------------------------------
+25. DIP_GG_Fixes 1.3 — WYDARZENIA RÓWNOWAGI SIŁ I ŁATKA NA BŁĄD "Prussia" — 2026-10-10
+--------------------------------------------------------------------------
+a) Wydarzenia równowagi sił. Raz na turę dodatek porównuje tonaż floty
+   gracza z tonażem floty najsilniejszej nacji major AI. Jeśli gracz
+   ma co najmniej 1,5x tyle (BalanceTonnageRatio), każda nacja AI ma
+   20% szans na turę (BalanceEventChance) na "nadzwyczajne środki na
+   marynarkę": dodatkową gotówkę równą 3 miesiącom jej budżetu
+   morskiego (BalanceGrantMonths), maksymalnie 25% jej rocznego
+   budżetu państwa. Wydarzenie trafia do wiadomości w grze i do logu
+   MelonLoadera. Zwykłe wydarzenia w events.csv nie mają warunku siły
+   gracza (tylko pokój/wojna), więc tego nie da się zrobić w CSV.
+b) Ten sam typ błędu co w sekcji 22 ("Key: Prussia (Province)")
+   występuje w ProvinceBattleManager.TryGenerateSmallerNationsBattle
+   (ToDictionary z duplikatem prowincji) i też przerywa turę. Dodano
+   taką samą łatkę (Finalizer) dla TryGenerateSmallerNationsBattle
+   oraz zapobiegawczo dla GenerateBattlesForMediumNations.
+Ustawienia: UserData\MelonPreferences.cfg [DIP_GG_Fixes]:
+BalanceOfPowerEvents, BalanceTonnageRatio, BalanceEventChance,
+BalanceGrantMonths. Wartości to propozycja własna.
+NIEPRZETESTOWANE W GRZE.
+--------------------------------------------------------------------------
+26. DIP_GG_Fixes 1.4 — MOCNIEJSZE ZMIANY STOSUNKÓW DYPLOMATYCZNYCH — 2026-10-10
+--------------------------------------------------------------------------
+Każda zmiana nastawienia między nacjami przechodzi w grze przez
+CampaignController.AdjustAttitude(relation, attitudeDelta, ...).
+Łatka Harmony (Prefix) mnoży attitudeDelta x1,5
+(DiplomacyAttitudeMultiplier w UserData\MelonPreferences.cfg
+[DIP_GG_Fixes]; 1 = jak w oryginale). Bez zmian zostają wywołania
+z init = true (ustawienie początkowe) i force = true (wymuszone,
+np. zerowanie sojuszy przez TweaksAndFixes przy wybuchu wojny).
+Mnożnik działa też na zmiany relacji z wydarzeń, więc
+event_attitude_mult w params.csv zostawiono bez zmian (1), żeby
+nie mnożyć efektu podwójnie. Wartość x1,5 to propozycja własna.
+NIEPRZETESTOWANE W GRZE.
+
+POTWIERDZENIE W GRZE (wersja 1.3, log MelonLoadera z kampanii
+Bizancjum): łatka CheckMinorNationThreat przechwyciła 10 wyjątków
+(Prussia, Eastern Germany) bez przerwania tur; wydarzenia równowagi
+sił zadziałały (Britain, Russia, Austria-Hungary, Netherlands, Spain,
+United States dostały środki); eksport projektów współdzielonych
+zapisał 10 plików.
+--------------------------------------------------------------------------
+27. DIP_GG_Fixes 1.5 — ANALIZA FRANCJI I STRAŻNIK ZABLOKOWANEJ BUDOWY — 2026-10-10
+--------------------------------------------------------------------------
+Analiza save_4: Francja ma ok. 16 mld gotówki, stocznię 547285 t
+i pulę załóg 109904, ale zero aktywnej floty. Przyczyny:
+- ogromne straty wojenne (m.in. 9 BB, 18 CA, 35 CL, 30 TB),
+- 23 stare okręty w statusie Erased (usunięte),
+- 1 okręt na morzu (Foch),
+- 5 okrętów w budowie (Levrette bc, Davout cl, Du Chayla cl,
+  Magenta bb, Rochambeau ca) z postępem 0,0% od lat 1922-1924,
+  mimo że budowa NIE jest wstrzymana. Te zablokowane zamówienia
+  najpewniej zajmują też miejsce w stoczni i blokują nowe.
+Gra powinna co turę zwiększać postęp w CampaignController.AdvanceShips;
+przyczyny zatrzymania nie da się ustalić z samej analizy statycznej.
+
+Nowa łatka (ustawienie FixStalledConstruction w
+UserData\MelonPreferences.cfg [DIP_GG_Fixes], domyślnie true):
+- Postfix na AdvanceShips zapisuje, dla których nacji gra
+  przeliczyła budowę w danej turze,
+- raz na turę sprawdzane są wszystkie nacje AI (major, aktywne),
+  które mają niewstrzymane okręty w budowie; jeśli gra pominęła
+  daną nację, dodatek sam wywołuje AdvanceShips i loguje
+  "[DIP GG Fixes] Construction for ... was not advanced last turn",
+- jeśli gra przeliczyła budowę, a średni postęp się nie zmienił,
+  loguje "... advanced last turn but progress did not change"
+  (diagnostyka do dalszej naprawy).
+Pierwsza tura po wczytaniu jest pomijana. NIEPRZETESTOWANE W GRZE.
+--------------------------------------------------------------------------
+28. DIP_GG_Fixes 1.6 — POGORSZENIE STOSUNKÓW x4 — 2026-10-10
+--------------------------------------------------------------------------
+Każde pogorszenie stosunków między nacjami (ujemna zmiana w
+CampaignController.AdjustAttitude) jest teraz 4 razy silniejsze niż
+w vanilla: dotyczy zarówno działań gracza (odpowiedzi na wydarzenia,
+akcje gracza), jak i AI (napięcia, podboje, wojny, "wróg mojego
+sojusznika" itd.). Poprawa stosunków zostaje x1,5 (wersja 1.4).
+Nowe ustawienie w UserData\MelonPreferences.cfg [DIP_GG_Fixes]:
+DiplomacyNegativeAttitudeMultiplier = 4 (1 = vanilla);
+DiplomacyAttitudeMultiplier dotyczy teraz tylko zmian dodatnich.
+
+Poprawka przy okazji: analiza kodu gry pokazała, że AdjustAttitude
+wywołuje samą siebie, przenosząc zmianę na sojuszników i wrogów
+(wartości liczone od już przemnożonej zmiany). W wersji 1.4 te
+zmiany pochodne były mnożone drugi raz (1,5 x 1,5). Od 1.6 mnożone
+jest tylko zewnętrzne wywołanie. Wartość x4 dla pogorszenia to założenie
+projektowe; interpretacja
+"x4 względem vanilla, zamiast x1,5" jest założeniem roboczym. NIEPRZETESTOWANE
+W GRZE.
+--------------------------------------------------------------------------
+29. NAPRAWA OKRĘTU RODOS (save_4) I AGRESYWNIEJSZE TORPEDY AI — 2026-10-11
+--------------------------------------------------------------------------
+A) Okręt RODOS (Grecja, save_4). W flocie były dwa pancerniki o nazwie
+Rodos: jeden ze starym projektem "Rodos (1925) - 9" (silnik
+main_engine_5, pancerz pasa 330 mm, prędkość 18,4 w), drugi z projektem
+"Rodos (1933) - 10" jak reszta klasy (Salamis, Kriti, Samos,
+Sfendoni). Okręt ze starego projektu nie był zgodny z projektem klasy
+i nie dawał się do niego podpiąć. Poprawiono go bajtowo w save_4:
+skopiowano z okrętu wzorcowego pola projektu, napędu, pancerza,
+uzbrojenia i części (z nowymi identyfikatorami części). Pozostałe
+sekcje zapisu i inne okręty bez zmian. Kopia: save_4_backup_przed_
+naprawa_rodos.bin. NIEPRZETESTOWANE W GRZE.
+
+B) Torpedy AI i gracza w automatycznym ogniu (params.csv):
+ammo_normal_torp_acc_threshold 0,15 -> 0,1 (niższa wartość = agresywniejsze
+odpalanie torped), ammo_torp_always_shoot_range 3000 -> 4500 m.
+UWAGA: parametry dotyczą każdego okrętu w automatycznym ogniu, także
+gracza, a nie tylko AI. Wartości to propozycja własna.
+Kopia: params_backup_przed_torpedy_bitwa.csv. NIEPRZETESTOWANE W GRZE.
+
+C) Analiza kodu bitewnego AI (bez zmian w grze): odwrót dywizjonu
+(division_retreat_threshold), odwrót generalny (general_retreat_threshold),
+dystans (ai_distance_mod, ai_aggressiveness_exp_factor) i wybór celu
+(Ship.FindBestEnemy) są sterowane z kodu gry; kierunek działania
+division_retreat_threshold i parametrów dystansu nie jest jednoznaczny
+z samej analizy statycznej, dlatego ich nie zmieniono.
+--------------------------------------------------------------------------
+30. DIP_GG_Fixes 1.7 — BITEWNE AI: SZARŻA TORPEDOWA LEKKICH OKRĘTÓW I SKUPIANIE OGNIA — 2026-10-11
+--------------------------------------------------------------------------
+Nowe łatki Harmony na kod bitewny gry (tylko okręty AI, nie gracza).
+Każda ma przełącznik w UserData\MelonPreferences.cfg [DIP_GG_Fixes].
+
+A) Szarża torpedowa (LightShipTorpedoCharge = true). Postfix na
+Ship.AILogic dla lidera dywizjonu AI typu tb, dd lub cl z torpedami:
+- gdy widoczny wrogi bb, bc lub ca jest bliżej niż
+  TorpedoChargeStartRange (12000 m), dywizjon zaczyna szarżę na
+  najbliższy taki cel (Division.MoveTo na jego pozycję),
+- szarża trwa, aż dystans spadnie poniżej zasięgu torped x
+  TorpedoChargeRangeMargin (0,7); wtedy ruch zostaje grze, a jej
+  własna logika odpala torpedy (patrz sekcja 29B),
+- szarża jest przerywana i dywizjon dostaje rozkaz odwrotu
+  (Division.Retreat), gdy skończą się torpedy albo średnie
+  oszacowanie uszkodzeń dywizjonu (Ship.DamageEstimation: struktura x
+  zalanie) przekroczy LightShipChargeAbortDamage (0,6),
+- decyzja jest odnawiana co BattleAiThinkSeconds (4 s bitwy),
+- dywizjony już w odwrocie nie są ruszane.
+Odpowiada to zasadzie: lekkie okręty albo dochodzą na skuteczny
+dystans najmocniejszej broni (torped), albo uciekają.
+
+B) Skupianie ognia (FocusFire = true). Postfix na Ship.FindBestEnemy:
+jeśli w zasięgu danej grupy dział jest widoczny wrogi okręt
+uszkodzony powyżej FocusFireMinDamage (0,15) i bardziej niż cel
+wybrany przez grę, działa przechodzą na bardziej uszkodzony cel.
+
+C) BattleAiLog = true zapisuje decyzje szarży/odwrotu w logu
+MelonLoadera: "[DIP GG Fixes][Battle] ...".
+
+Ograniczenia: 1) gra ma własną logikę ruchu AI w tej samej metodzie;
+nie da się z analizy statycznej ustalić, czy nie nadpisze ona rozkazu
+MoveTo między kolejnymi decyzjami dodatku (co 4 s) — wymaga testu;
+2) parametry odwrotu (division_retreat_threshold) i dystansu
+(ai_distance_mod) w params.csv zostawiono bez zmian. Wszystkie
+wartości progów to propozycja własna. Błędy łatek są
+łapane i logowane (do 5 razy), nie przerywają bitwy.
+NIEPRZETESTOWANE W GRZE.
+--------------------------------------------------------------------------
+31. DIP_GG_Fixes 1.7.1–1.9 — WALKA ZAMIAST UCIECZKI, ODŁĄCZANIE WOLNYCH OKRĘTÓW, DOKTRYNY NARODOWE — 2026-10-11
+--------------------------------------------------------------------------
+1.7.1: poprawka łatki skupiania ognia (gra nazywa parametry
+FindBestEnemy inaczej: gunGroup, guns, aim; w 1.7 Harmony odrzucał łatkę
+przy starcie). Potwierdzone w logu: 1.7.1 ładuje się bez błędu, łatka
+AILogic widzi lekkie okręty AI (CL Forfait, torpedy=True).
+1.7.2: log powodu każdej decyzji szarży (odwrót, brak celu, dystans).
+
+1.8 — walka, gdy nie da się uciec (FightWhenCannotEscape = true),
+dotyczy KAŻDEGO dywizjonu AI: co BattleAiThinkSeconds porównywana jest
+prędkość najwolniejszego okrętu dywizjonu w odwrocie (aktualna, z
+uszkodzeniami: Ship.SpeedMax) z najszybszym widocznym wrogiem w promieniu
+PursuitRange (15000 m). Jeśli dywizjon nie jest szybszy (mnożnik
+EscapeSpeedMargin), odwrót jest odwoływany (Division.Retreat(false)) i
+okręty walczą; lekkie okręty z torpedami od razu szarżują na najbliższy
+bb/bc/ca bez względu na TorpedoChargeStartRange, a po wyczerpaniu torped
+walczą działami. Dywizjon szybszy od pościgu ucieka dalej. Powód: w
+bitwach typu escape_taskforce gra ustawia odwrót, przez co w 1.7 szarża
+nigdy nie startowała.
+
+1.8.1 — odłączanie wolnych okrętów (DetachSlowShips = true), dywizjony
+AI: okręt wolniejszy niż SlowShipSpeedRatio (0,8) x najszybszy okręt
+dywizjonu i o co najmniej 2 w wolniejszy jest odłączany
+(Ship.DetachShips, jak ręczne odłączenie w grze) do nowego dywizjonu,
+który dostaje rozkaz odwrotu; sprawne okręty walczą dalej. Gdy wolny
+jest lider, odłączane są okręty sprawne, a stary dywizjon ucieka.
+Odstęp między podziałami: DetachCooldownSeconds (30 s). Dywizjony
+gracza nie są ruszane (założenie robocze).
+
+1.9 — doktryny narodowe: nowy plik Mods\battleDoctrines.csv (kolumny:
+nation, distanceMult, chargeStartRange, abortDamage, escapeMargin).
+Dodatek czyta go przy starcie; dla nacji AI zastępuje globalne
+TorpedoChargeStartRange / LightShipChargeAbortDamage / EscapeSpeedMargin,
+a distanceMult mnoży parametr ai_distance_mod (preferowany dystans
+walki) w czasie, gdy gra liczy zasięg dla okrętu AI tej nacji (Prefix na
+Ship.AILogic ustawia kontekst, Postfix na MonoBehaviourExt.Param skaluje
+wynik). Wartości wg tabeli "Doktryny taktyczne nacji" (Wielka Brytania:
+daleki dystans, ostrożna; Japonia: szarże z 16000 m, akceptacja strat;
+Włochy: walka tylko przy przewadze; itd.). Brak pliku = ustawienia
+globalne. Kierunek działania ai_distance_mod (większe = dalej) przyjęto
+z opisu parametru, bez weryfikacji w kodzie. Źródła historyczne w
+dokumencie projektu doktryny_taktyczne_nacji.md. Wartości to propozycja
+własna.
+
+Potwierdzone w grze (1.7.1): ładowanie bez błędów, wykrywanie lekkich
+dywizjonów AI, wydarzenia równowagi sił (Francja +4,29 mld przy limicie
+25% rocznego budżetu), strażnik budowy nie zgłosił zatrzymań.
+POTWIERDZONE W GRZE (1.8.1 i 1.9.1, dwie bitwy, log MelonLoadera):
+- odłączanie wolnych okrętów: BB Hannibal (7,2) odłączony od Ajaxa (9,2),
+  CA Royal Arthur, 2 CL od Penelope, DD Sénégalais, CL Émile Bertin;
+- walka zamiast ucieczki: 5 brytyjskich i 3 francuskie dywizjony
+  odwołały odwrót, bo Adrias (16,1) był szybszy;
+- doktryny: 15 wczytanych, dywizjony francuskie oznaczone doctrine=france,
+  szarża zaczęła się przy 11914 m (próg Francji 12000), przerwana przy
+  uszkodzeniach 0,63 (próg 0,6);
+- szarża torpedowa: CL Émile Bertin (zasięg torped 13160 m) i DD
+  Sénégalais/Le Fortuné (7395 m) szarżowały na BB Velos; zasięg torped
+  z weaponRangesCache (w 1.7–1.9.0 odczyt dawał 0 i szarża nie startowała,
+  naprawione w 1.9.1). Prędkości w logu są w jednostkach gry (wyglądają
+  na m/s), porównania są spójne.
+1.9.2: krótsze, nie powtarzające się komunikaty powodów w logu.
+Kierunek działania distanceMult nadal niezweryfikowany.
+--------------------------------------------------------------------------
+32. DIP_GG_Fixes 1.10.0 — KARENCJA PRZED ROZPADEM GOSPODARCZYM, OSŁONA ŁADOWANIA OKRĘTÓW; PORÓWNANIE PRZEBIJALNOŚCI Z TABELAMI OKUNA — 2026-10-12
+--------------------------------------------------------------------------
+A) lose_provinces_threshold NIE ISTNIEJE W KODZIE GRY. Sprawdzono w
+GameAssembly.dll: wśród literałów tekstowych gry nie ma takiego klucza,
+więc wartość w params.csv (DIP: 0,8; vanilla 0,3; EPFM 0,1) nie ma
+żadnego wpływu. Wiersz zostaje w pliku bez zmian (nieszkodliwy).
+O rozpadzie państwa decydują w kodzie (CampaignController.
+CheckForCampaignEnd, Player.CanDissolve, Player.StateBudget):
+- "rozpad z powodu załamania gospodarki": gdy Player.StateBudget() <= 0,
+  czyli roczny dochód narodowy x (1 + wealth) x (1 - 0,05 x kara za
+  zmianę rządu) x (blokada: 1 - blockade_income_modifier) x współczynnik
+  transportu x (rewolucja: 1 + revol_gdp_multiplier) spada do zera;
+  w praktyce: gdy wealth (skumulowany PKB) spadnie do -100% albo dochód
+  do zera. Rozpad następuje w PIERWSZEJ turze spełnienia warunku, o ile
+  Player.CanDissolve() zwróci prawdę;
+- "rozpad z powodu utraty wszystkich portów": brak jakiejkolwiek
+  prowincji z portem;
+- Player.CanDissolve(): prawda zawsze, gdy państwo nigdy nie było
+  przywrócone; dla przywróconego: prawda po upływie
+  turns_last_diissolve_nation tur, wcześniej tylko przy StateBudget<=0;
+- państwa średnie: osobna funkcja CheckForMediumNationsDissolving —
+  rozpad po utracie wszystkich prowincji macierzystych.
+KOREKTA (DIP_GG_Fixes 1.10.0): nowa opcja EconomicCollapseGraceMonths
+(domyślnie 24). Łatka Player.CanDissolve zwraca "nie", dopóki państwo
+AI wciąż ma porty i tkwi przy zerowym budżecie krócej niż zadaną liczbę
+kolejnych miesięcy; przerwa w serii zeruje licznik. Utrata wszystkich
+portów rozwiązuje państwo od razu, jak w vanilla. Gracz nieobjęty.
+0 = zachowanie vanilla. Wartość 24 to propozycja własna.
+Log: "[DIP GG Fixes] <nacja>: state budget at zero, dissolution
+deferred ..." i "... grace period over ...". NIEPRZETESTOWANE W GRZE.
+
+B) Osłona ładowania okrętów (port poprawki z EPFM/TAF 3.21, własna
+implementacja, bez kopiowania kodu — EPFM ma licencję niekomercyjną).
+TweaksAndFixes 3.16.7 w Patch_VesselEntityFromStore.Prefix_FromBaseStore
+-> TAFShipData.LoadTCs iteruje store.turretCalibers bez sprawdzenia
+null (potwierdzone w IL naszej wersji TAF). Zapis projektu
+predefiniowanego bez tego pola wysypuje prefiks TAF, a razem z nim
+korutynę ładowania bitwy (bitwa własna wisi na "building ships").
+Łatka DIP_GG_Fixes (prefiks VesselEntity.FromBaseStore z priorytetem
+First, czyli przed TAF) podmienia null na pustą listę; pusta lista jest
+dla TAF i dla gry równoznaczna z brakiem nadpisań kalibrów wież.
+Druga poprawka EPFM (pd == null w UpdateLoadingCustomBattleM) nie
+dotyczy TAF 3.16.7 — ta wersja nie podmienia tej korutyny.
+Log: "[DIP GG Fixes] ship store '<nazwa>' had no turretCalibers list"
+(do 5 wpisów). NIEPRZETESTOWANE W GRZE (brak reprodukcji crasha).
+
+C) Porównanie naszych krzywych przebijalności (penetration.csv, wiersz
+= klasa 5 danego kalibru, bez mnożnika długości lufy ±7,5%) z tabelami
+Okuna/NavWeaps. Pancerz pionowy, odchyłka nasze/realne:
+- 16" vs 16"/50 Mk7 (pocisk Mk8 1225 kg, FACEHARD): 0 km -12%,
+  9 km -15%, 18 km -16%, 27 km -20%, 37 km -26%; vs NavWeaps -14…-20%;
+- 15" vs 38 cm SK C/34 (Bismarck): 0 km -8%, 10 km -6%, 20 km -7%,
+  25 km -8% (nasz wiersz 15" bazuje na 15"/42 Mk I; 38 cm/52 to w grze
+  15" z maksymalną lufą, +7,5% — zgodność w granicach kilku procent);
+- 18" vs 46 cm Type 94 (Yamato): 0 km -14%, 20 km -16%, 30 km -14%;
+  pokład: 20 km -3%, 30 km -29%.
+Przyczyna: wygładzanie izotoniczne z sekcji 1 spłaszczyło duże kalibry
+do schodków (12–15" wspólna wartość 682,5 mm przy 0 km; 16–18" wspólna
+747,7 mm; 19–20" 753,6), przez co 16–18" wypadają 12–20% poniżej
+rzeczywistości, a 13–15" i 17–18" prawie nie zyskują nad 12" i 16".
+Vanilla używała wprost tabel Okuna dla 16" i 18" (853/648/485/376 i
+864/494/360), DIP je zawyżył (921, 1037 mm), my zaniżyliśmy.
+Pokład 16" przy 9–18 km jest u nas o 16–20% za wysoki, przy 27 km
+zgodny, powyżej 30 km za niski (nieistotne: zasięg 16" klasy 5 to
+28,8 km).
+WDROŻONE (2026-10-12): wiersze 16–21" oparte
+wprost na tabelach Okuna — 16" = FACEHARD 16"/50 Mk7, 18" = 46 cm
+Type 94, 17" = średnia geometryczna, 19–21" = 18" x (D/18,1)^1,07
+(człon kalibru De Marre'a). Nowe wartości 0/10/20/30 km: 16": 853/631/
+462/354 (było 748/537/386/277); 18": 864/639/494/360 (było 748/557/415/
+310); 20": 961/711/550/401 (było 754/579/444/341). Nowy penetration.csv w Mods; poprzedni
+zachowany jako penetration_backup_przed_okun.csv. Wiersze 1–15" i
+kolumny pokładowe bez zmian. Efekt w grze: działa 16"+ o ok. 15%
+skuteczniejsze przeciw burcie. NIEPRZETESTOWANE W GRZE.
+--------------------------------------------------------------------------
+33. IRON ADMIRAL 1.1 — SCALENIE Z DIP THE GREAT GAME 1.3.5, TweaksAndFixes 3.21.1, DIP_GG_Fixes 1.10.1 — 2026-10-14
+--------------------------------------------------------------------------
+POWÓD: recenzja na Nexusie — nasza baza to stara wersja DIP (wg recenzenta
+1.0.1), aktualna to 1.3.5 (tag GG1.3.5 z 13.07.2026 na GitHubie
+brothermunro/Dreadnought-Improvement-Project; na Nexusie 1.3.5.HF1 z
+21.07.2026 — treść hotfixu nieznana, nie ma go na GitHubie).
+METODA: porównanie trójstronne każdego pliku i każdej komórki CSV
+(klucz = pierwsza kolumna, kolumny po nazwie): baza DIP → nasze zmiany,
+baza DIP → DIP 1.3.5. Skrypt i pełny raport w source\merge_dip_1.3.5\.
+Zasada: punkt wyjścia to DIP 1.3.5, na który nałożono ponownie każdą
+naszą zmianę z sekcji 1–32; przy konflikcie decyzja opisana niżej.
+
+A) PRZEJĘTE Z DIP 1.3.5 BEZ ZMIAN (nasze pliki ich nie dotykały):
+TweaksAndFixes.dll 3.16.7 → 3.21.1 (scalone sceny gry — koniec
+zacięć przy przejściach; własny null-check turretCalibers, więc nasza
+osłona z sekcji 32B jest zbędna, ale nieszkodliwa; łata
+CheckForCampaignEnd dotyczy tylko końca kampanii GRACZA: zwycięstwo
+totalne, reputacja, bankructwo z „bailoutem", emerytura — nie koliduje
+z naszą karencją rozpadu państw AI). Pliki: English.lng, German.lng
+(nowy), accuracies, accuraciesEx (nowy), events, genarmordata, missions,
+mounts (nowy, 42 288 wierszy), partModels, players (kolory nacji,
+stocznie startowe Portugalii/Grecji/Holandii/Chin → 8500, partie
+Japonii, wzrost USA), ports, relationMatrix, shipNames, shipTypes,
+sprites (nowy), techGroups, techTypes, foldery Flags, Sprites,
+DecorativeShips, TAFData (nowe: genArmorDefaults.csv, locText,
+baseGamePartModelData.csv).
+NIE przejęte: predefinedDesignsData.csv (wskazuje predefinedDesigns.bin,
+którego nie ma w wydaniu GitHub „patch only"; bez tego pliku TAF używa
+projektów generowanych jak dotąd), Default_Files (dokumentacja TAF),
+LICENSE/README DIP (licencja jest w folderze licenses).
+UWAGA: TweaksAndFixes 3.21.1 odwołuje się do MelonLoader 0.7.2.0 i
+Il2CppInterop 1.5.1, choć DIP (GitHub i Nexus) nadal instruuje
+MelonLoader 0.6.6 i tak jest u użytkowników DIP 1.3.5 — pozostajemy
+przy 0.6.6; do potwierdzenia w grze.
+
+B) ZACHOWANE W CAŁOŚCI NASZE (DIP 1.3.5 ich nie zmienił lub zmienił
+tylko marginalnie): penetration.csv (1.3.5 zmienił jedynie kalibry 1–2";
+nasza przebudowa z sekcji 1 i Okun 16–21" z sekcji 32), aiPersonalities,
+governmentMod, battleDoctrines.csv, DIP_GG_Fixes.dll.
+
+C) SCALONE KOMÓRKOWO:
+guns.csv — 862 nasze komórki nałożone (barrelW_1-5, shellW_1-5,
+  shellV_1-5, penetration_1-5, baseWeight); z 1.3.5 przejęte:
+  hitChanceCurver, accuracy_1/2, firerate, range, damageMod, ammo (127
+  komórek). 58 „konfliktów" to tylko zaokrąglenie wag luf w 1.3.5
+  (np. 0,14330525 → 0,143) — nasze wartości.
+params.csv — 53 nasze wartości nałożone, zero konfliktów. Przejęte z
+  1.3.5 (decyzja projektowa): dyspersja pocisków
+  (shell_max_distance_dispersion 1500→500, max_shell_dispersion 65→10,
+  reduce_disp_same_gun_min/max, splash_* ), redukcja penetracji po
+  warstwach 0,6/0,3/0,125 → 0,45/0,33/0,25, torpedo_detonation_chance_mod
+  100→10, torpedo_damage_ammo_detonation 400→5200,
+  section_damage_torpedo 4200→5200, section_flooding_chance_torpedo
+  10→15, acceleration_mod 0,02875→0,06, deceleration_mod 0,03→0,06,
+  approach_clamp 0,4→0,3, approach_clamp_torpedoes 1→2,5,
+  ai_aggressiveness_exp_factor 1→1,3, max_gun_caliber_mod 0,9→0,93,
+  revol_wealth_growth_add i revol_gdp_multiplier -0,01→-0,001, nowy
+  army_support_factor_borders. 36 kluczy taf_* przeniesionych przez TAF do
+  params_override.csv; nasze taf_war_min_months_for_econ_collapse_peace=12
+  ustawione tam (1.3.5: 24).
+provinces.csv — 596 naszych komórek nałożonych (kontrolerzy minorów,
+  revoltChance, provinceArmyPercentage, ProvinceDefenderBonus);
+  z 1.3.5: neighbour_provinces (114) i pojedyncze poprawki. Konflikty:
+  Portugalia revoltChance → nasze 5,25 (1.3.5: 5); Mongolia
+  controller_1940 → „china" wg autora DIP (baza miała błędne „v", my
+  wpisaliśmy „mongolia").
+technologies.csv — 8 nowych technologii z 1.3.5 (hull_strength_12_2,
+  hull_strength_12_3, hull_cruiser_52_2 i wiersze bez nazwy), 168 nowych
+  list unlock/obsolete (nowe kadłuby). difficulty: DIP 1.3.5 obniżył koszt
+  badań do 0,025× bazy, my mieliśmy 0,1× bazy z własnymi parametrami
+  research_* — DECYZJA UŻYTKOWNIKA: zostaje nasza kalibracja (0,1× dla
+  729 istniejących wierszy; 3 nowe wiersze ×4 względem wartości 1.3.5,
+  czyli ten sam stosunek). Nasze edycje effect nałożone na nowe stringi:
+  tonnage(bb;35000) w hull_strength_12, tonnage(bb;45000) w
+  hull_strength_15, tonnage(bb;240000) w hull_strength_end,
+  stat(night)/accuracy_weather w aim_rangefinder_11/12/13,
+  tonnage(dd;4200) w hull_destroyer_27, torpedo_range_mod(100) w
+  torpedo_prop_4. W DIP 1.3.5 nie ma żadnego limitu tonażu BB — traktaty
+  są wyłącznie naszą cechą.
+parts.csv — 249 nowych kadłubów, 34 usunięte, 1877 komórek zmienionych
+  (przejęte). Zamiast kopiować nasze 68 komórek tonażu zastosowano regułę
+  z sekcji 11–13 do WSZYSTKICH kadłubów: BB odblokowany przed 1936 →
+  tonnageMin ≤ 35 000, od 1936 (hull_strength_15) → ≤ 45 000; kadłuby o
+  tonnageMax ≥ 78 500 (warstwa Super Battleship) → tonnageMax = 200 000 +
+  0,7767×(max−78 500), zaokrąglone do 1000 (ta sama funkcja, którą dały
+  nasze poprzednie wartości: 130 000→240 000, 78 500→200 000); DD
+  odblokowane przez hull_destroyer_27 → tonnageMin 4200. Wynik: 89
+  kadłubów, w tym 21 nowych z 1.3.5 (bb_7_scandinavia, bb_7_france,
+  bb_9_china, bb_6_byzantine, bb_6_portugal, hull_bb_super_3_korea,
+  bb_4_*F, bb_4_gangut_super, bb_4_aushun). Konflikt bb_7_china
+  rozstrzygnięty regułą: 35 000 / 213 000 (1.3.5: 82 500 / 95 000).
+  Lista: source\merge_dip_1.3.5\parts_tonnage_changes.txt.
+
+D) DIP_GG_Fixes 1.10.1: zgodność z TAF 3.21.1 — TAF wywołuje ponownie
+CampaignController.AdjustAttitude ze swojego postfiksu (flaga
+Patch_CampaignController._PassThroughAdjustAttitude) z wartościami już
+przez nas przeskalowanymi; nasz prefiks odczytuje tę flagę przez
+refleksję i nie skaluje takich wywołań drugi raz. Pozostałe 12 łat bez
+zmian; TAF 3.21.1 nie łata AILogic, FindBestEnemy, CanDissolve,
+GetShipBuildRatio, AdvanceShips, GetMinorNationFreePortCapacity ani
+MonoBehaviourExt.Param.
+
+E) PACZKA: Iron_Admiral_1.1_Nexus.zip (instalator jak dotąd) oraz nowy
+Iron_Admiral_1.1_Mods_only.zip — sama zawartość folderu Mods dla osób
+z gotowym MelonLoaderem (sugestia z recenzji). Wymagana nowa kampania.
+CAŁOŚĆ NIEPRZETESTOWANA W GRZE — pierwsze uruchomienie ma potwierdzić:
+start TAF 3.21.1 pod MelonLoaderem 0.6.6, wczytanie 1.10.1, brak błędów
+CSV w logu, nowe kadłuby w projektancie.
+--------------------------------------------------------------------------
+34. DIP_GG_Fixes 1.10.2 — NAPRAWA DUPLIKATÓW PROJEKTÓW WSPÓŁDZIELONYCH; MIGRACJA ZAPISU 1.0 → 1.1 — 2026-10-14
+--------------------------------------------------------------------------
+A) BŁĄD: eksport projektów współdzielonych (sekcja 19, DIP_GG_Fixes 1.1)
+zapisywał co turę nową kopię każdego projektu. Przyczyna:
+Storage.GetSavedDesignPath dokleja do zajętej nazwy przyrostek " 2",
+" 3"…, więc test File.Exists na zwróconej ścieżce nigdy nie był prawdziwy.
+Skutek w kampanii testowej: 235 plików .bindesign dla 10 projektów
+(np. Adrias 1930: 60 kopii). Gra wczytuje wszystkie przy starcie.
+NAPRAWA: przed zapisem sprawdzany jest cały folder Designs — jeśli
+istnieje już jakikolwiek plik z tym samym krótkim id projektu [xxxxxxxx]
+dla tej nacji, eksport jest pomijany. Lista istniejących jest
+buforowana per folder. Porządek na dysku: 209 duplikatów przeniesiono
+do Designs_duplikaty_backup (poza grą), zostało 26 plików = 10
+projektów × nacje, do których pasuje kadłub.
+B) MIGRACJA ZAPISU save_4 (kampania z 1.0) do danych 1.1 — narzędzie
+source\save_tools\save_migrate_1.0_to_1.1.py. Zapis przeskanowano pod
+kątem wszystkich identyfikatorów z 21 plików CSV; w danych 1.1 brakuje
+tylko trzech: typy technologii gun_main i gun_sec (DIP 1.3.5 rozbił je
+na gun_xlarge/gun_verylarge/gun_large i gun_medium/gun_small) oraz kadłub
+ca_1_italian_exp_japan_3mast (usunięty w 1.3.5; identyczny
+ca_1_italian_small_japan_3mast różni się tylko tonnageMin 6200→5000 i
+pustym maxAllowedCaliber). Zmiany w zapisie: u 14 graczy modyfikatory
+techMods gun_main/gun_sec rozpisane na nowe typy z tą samą wartością
+(np. gun_main 0,7 → gun_xlarge/verylarge/large 0,7), listy priorytetów
+badań 3 graczy przepisane analogicznie; jeden projekt krążownika
+(Santo Cristo de Burgos, Hiszpania, bez zbudowanych okrętów) przepięty
+na kadłub ca_1_italian_small_japan_3mast. Wszystkie pozostałe bajty
+zapisu bez zmian (weryfikacja po rozpakowaniu). Kopia: save_4_backup_
+przed_1.1.bin. Nowe kadłuby i technologie 1.3.5 pojawią się w trakcie
+gry przez normalne odblokowania. Ryzyko: pozostaje do potwierdzenia
+w grze, czy gra nie trzyma innych odwołań w polach, których skaner nie
+rozpoznał jako nazwy.
+--------------------------------------------------------------------------
+35. NOWA KAMPANIA NIE STARTOWAŁA — WYŁĄCZENIE PROJEKTÓW PREDEFINIOWANYCH (params_override.csv) — 2026-10-14
+--------------------------------------------------------------------------
+OBJAW (log MelonLoadera, pierwsza próba nowej kampanii na 1.1, 15:09):
+1360 wyjątków KeyNotFoundException w ShipsPerYear.RandomShip ←
+CampaignDesigns.RandomShip, wywoływanych z
+CampaignController.GetPredefinedDesign podczas AiManageFleet, poprzedzonych
+„no such TechnologyData from save: submarine_exp_1".
+PRZYCZYNA: params_override.csv z DIP 1.3.5 ma taf_force_no_predef_designs=0,
+czyli TAF próbuje generować flotę startową z projektów predefiniowanych.
+Paczka Iron Admiral nie zawiera predefinedDesigns.bin (sekcja 33A —
+wydanie GitHub DIP „patch only" go nie ma), więc gra sięga po wbudowane
+projekty, które odwołują się do technologii spoza naszego zestawu
+(submarine_exp_1) i nie ma ich w słowniku lat/typów → wyjątek przy każdym
+okręcie. W DIP 1.0.1, na którym pracowaliśmy do 1.0, było
+taf_force_no_predef_designs=1 i taf_no_force_tech_with_predefs=1 w
+params.csv; przy przenoszeniu kluczy taf_* do params_override.csv
+(sekcja 33C) przyjęto wartość z 1.3.5 — błąd scalania.
+NAPRAWA: params_override.csv — taf_force_no_predef_designs 0 → 1 (tryb
+„Bespoke": AI generuje projekty i korzysta z projektów współdzielonych,
+jak w 1.0) oraz przywrócony klucz taf_no_force_tech_with_predefs=1.
+Do sprawdzenia przy następnym starcie nowej kampanii: brak
+KeyNotFoundException w logu i flota startowa u wszystkich nacji.
+--------------------------------------------------------------------------
+36. KADŁUB „EXPERIMENTAL SMALL IRONCLAD" (hull_ca_ironclad_1_korea) — LIMIT KALIBRU 10", MINIMUM 2 LUFY — 2026-10-14
+--------------------------------------------------------------------------
+OBJAW (log kampanii 1.1, tury I 1890 – I 1895): generator projektów AI
+(TAF shipgen) wielokrotnie nie potrafił zbudować tego kadłuba — kolejno dla
+Skandynawii, Chin, Japonii, Wielkiej Brytanii i Portugalii, za każdym razem
+4/4 nieudane próby po 15–40 s. Nieudane projekty odpowiadały za większość
+czasu najdłuższych tur (np. tura I 1895: 190 s, z czego 170 s etap
+ManageFleet).
+PRZYCZYNA (wniosek z danych, nie z kodu generatora): kadłub dodany w DIP
+1.3.5 jest typu pancernik, ma tylko 3600–7200 t, wymaga min. 2 wież i
+4 luf głównego kalibru i — jako jedyny z ironcladów — nie ma limitu
+kalibru (inne mają 14"). Przy masach luf z sekcji 2 (prawo potęgowe
+skalibrowane na realnych działach, cięższe od DIP) 4 lufy pancernikowego
+kalibru nie mieszczą się w tej wyporności.
+ZMIANA (parts.csv, tylko ten wiersz): maxAllowedCaliber puste → 10,
+minMainBarrels 4 → 2 (minMainTurrets 2 bez zmian). Pozostałe kadłuby bez
+zmian. Działa od następnego uruchomienia gry, także w trwającej kampanii.
+Do sprawdzenia w kolejnych turach: czy ten kadłub generuje się z
+powodzeniem i czy tury z projektami skracają się.
+--------------------------------------------------------------------------
+37. GENERATOR PANCERZA: NIŻSZY MINIMALNY PAS DLA PANCERNIKÓW 1890–1900 — 2026-10-14
+--------------------------------------------------------------------------
+OBJAW (log kampanii 1.1 po restarcie gry z sekcją 36, tury XI 1895 – VI 1897):
+poprawka z sekcji 36 nie pomogła — Experimental Small Ironclad nadal 0/6
+udanych projektów (USA, Rosja, Włochy, Holandia, Skandynawia). Regularnie
+zawodzą też inne wczesne kadłuby typu pancernik: Experimental Ironclad II
+(Włochy), Experimental Ironclad III (Chiny, Włochy), Small Battleship (USA,
+Skandynawia). Każdy nieudany projekt to 4 próby i ok. 80–85 s tury.
+PRZYCZYNA (hipoteza z danych, nie z kodu generatora): genarmordata.csv
+(wartości niezmienione z DIP 1.3.5) wymaga dla pancerników (bb) od 1890
+minimalnego pasa 9". Razem z cięższymi lufami z sekcji 2 taki pas nie mieści
+się w małych i wczesnych kadłubach pancernikowych (3600–12500 t).
+ZMIANA (genarmordata.csv, tylko kolumna beltMin dla bb):
+  bb 1890: 9 → 6
+  bb 1900: 9 → 7.5
+  od 1910 bez zmian (11; 11.5; 12; 12.5; 13).
+Pozostałe kolumny (deck, wieża dowodzenia, nadbudówki) i inne typy bez
+zmian. Wartość 6/7.5 to moje przyjęcie, nie dane historyczne; jeśli TAF
+interpoluje między latami, rok 1895 da ok. 6.75".
+Działa od następnego uruchomienia gry, także w trwającej kampanii.
+Do sprawdzenia: czy Experimental Small Ironclad, Experimental Ironclad II/III
+i Small Battleship zaczynają się generować i czy tury z projektami skracają
+się. Jeśli nie — przyczyna leży gdzie indziej (np. masy luf), a zmianę
+należy cofnąć.
+--------------------------------------------------------------------------
+38. DIAGNOSTYKA GENERATORA PROJEKTÓW (taf_debug_shipgen_info=2) I EXPERIMENTAL SMALL IRONCLAD: 1 WIEŻA — 2026-10-15
+--------------------------------------------------------------------------
+OBJAW (log po restarcie z sekcją 37, tury X–XII 1897): obniżenie pasa nie
+pomogło — Small Battleship (b_1_usa_var, Skandynawia) nadal 4/4 nieudane
+próby, ok. 95 s tury. Korekta do sekcji 37: wartości 6–8 przy tym kadłubie
+to liczba sekcji kadłuba (sectionsMin/Max), nie dział pomocniczych;
+parts.csv nie ma kolumny minimalnej liczby dział pomocniczych, więc nie ma
+czego tam łagodzić. Przyczyna porażek pozostaje nieznana.
+ZMIANY:
+1. params_override.csv: taf_debug_shipgen_info 1 → 2 ("full"). TAF wypisuje
+   wtedy w logu, na którym etapie i dlaczego generator przerywa próbę. Tylko
+   więcej logu, bez wpływu na rozgrywkę. Do cofnięcia na 1 po znalezieniu
+   przyczyny.
+2. parts.csv, wiersz hull_ca_ironclad_1_korea (Experimental Small Ironclad):
+   minMainTurrets 2 → 1 (minMainBarrels 2 bez zmian). Bliźniacze kadłuby
+   Experimental Ironclad I–III (9600–12550 t) mają 1 wieżę; wymaganie 2 wież
+   na kadłubie 3600–7200 t było najostrzejsze w całej grupie.
+Działa od następnego uruchomienia gry. Sekcja 37 pozostaje w mocy do czasu
+diagnozy z punktu 1.
+--------------------------------------------------------------------------
+39. DIP_GG_FIXES 1.11.0 — SZARŻE WG ZASIĘGU I PRĘDKOŚCI, OKRĘTY GRACZA, WETERAŃSKOŚĆ, PANIKA, PRZEJMOWANIE PODDANYCH OKRĘTÓW — 2026-10-15
+--------------------------------------------------------------------------
+Wszystko ma przełączniki w UserData\MelonPreferences.cfg [DIP_GG_Fixes].
+Działa od następnego uruchomienia gry; zapisy kampanii bez zmian formatu.
+
+A. SZARŻA TORPEDOWA ZALEŻNA OD ZASIĘGU TORPED I PRĘDKOŚCI (wszystkie dywizjony AI).
+   Dotąd próg startu był stałą na nację (np. Rosja 9000 m), stąd przypadki
+   jak CL Aurora ruszająca z 8920 m na pancernik przy zasięgu torped 850 m.
+   Teraz: start = zasięg torped x TorpedoChargeRangeMargin + (prędkość
+   własna - prędkość celu, m/s) x ChargeApproachSeconds (240 s) +
+   ChargeBaseExtra (2500 m), nie więcej niż narodowy chargeStartRange z
+   battleDoctrines.csv (zostaje jako górny limit i smak narodowy).
+B. CIĘŻKIE OKRĘTY AI (bb/bc/ca) TEŻ SZARŻUJĄ LUB SKRACAJĄ DYSTANS:
+   - z torpedami i przewagą prędkości > 1.05x nad najbliższym ciężkim
+     okrętem wroga: szarża torpedowa jak okręty lekkie (CapitalTorpedoCharge);
+   - bez takiej opcji, gdy ich działa są przestrzelone (zasięg wroga > 1.1x
+     własnego) ALBO główny kaliber nie przebija pasa celu na obecnym
+     dystansie (Ship.GetPenetration vs pancerz pasa celu x PenetrationFactor):
+     dywizjon zbliża się do celu, aż osiągnie 0.7x własnego zasięgu dział lub
+     przebicie stanie się możliwe (CapitalCloseInWhenOutgunned). Przerwanie
+     przy uszkodzeniach > abortDamage doktryny. Pierwsze porównania
+     przebicie/pas są logowane do kalibracji.
+C. OKRĘTY GRACZA:
+   - dywizjony TB/DD/CL z torpedami ustawione jako ZWIAD (Division.IsScout)
+     wykonują tę samą szarżę torpedową co AI, z odwrotem po wystrzelaniu lub
+     przy ciężkich uszkodzeniach (PlayerScoutCharge; wpis "[player scout]").
+   - blokada torped, gdy własny okręt stoi w torze do celu torped: tryb
+     torped jest tymczasowo przełączany na Off i przywracany, gdy tor jest
+     wolny (TorpedoFriendlyLane, pas o połowie szerokości 350 m, sprawdzany co
+     0.5 s). Jeśli gracz sam zmieni tryb w tym czasie, mod nie ingeruje.
+   - wybór celów (SmartTargeting) dla grup dział bez ręcznie wskazanego celu
+     (Ship.Aim.manual = false), co 2 s: działa główne -> najbardziej
+     uszkodzony wróg w zasięgu; na bb/bc działa główne wybierają spośród
+     wrogów o najcięższym kalibrze (w granicach 25 mm od maksimum); działa
+     pomocnicze -> najbliższe zagrożenie torpedowe (wróg z torpedami bliżej
+     niż 1.5x jego zasięg torped), a gdy go nie ma - najbardziej uszkodzony.
+     Ręczny rozkaz ma pierwszeństwo. Ta sama logika obowiązuje AI
+     (SmartTargetingAi).
+   KOREKTA: poprawka "focus fire" z 1.9 (postfix na Ship.FindBestEnemy)
+   nigdy nie działała - gra wkompilowuje FindBestEnemy w funkcje wywołujące
+   (brak wywołań w kodzie natywnym), więc hak Harmony się nie uruchamiał.
+   Usunięta; zastąpiona przez SmartTargeting w postfixie Ship.AimAndShoot.
+   Klucze FocusFire/FocusFireMinDamage w konfiguracji zostają bez funkcji.
+D. WETERAŃSKOŚĆ NIELINIOWA (CrewLevelsRescale). Gra trzyma poziomy
+   wyszkolenia w tabeli crewTrainingLevels (celność, naprowadzanie,
+   przeładowanie, kontrola uszkodzeń) i interpoluje między sąsiednimi
+   poziomami wg punktów szkolenia. Po wczytaniu danych tabela jest
+   przeskalowana: poziom bazowy = ten o wartościach najbliższych 1.0;
+   odchylenie r w [-1, +1] od bazy; efekt = sign(r) x |r|^1.6 x (+1.0 dla
+   lepszych, 0.5 dla gorszych), czyli elita +100%, najgorsza załoga -50%,
+   poziomy pośrednie zmieniają się mało (efekt na plus 2x silniejszy niż na
+   minus - decyzja autora). Kierunek każdej statystyki wzięty z vanilla
+   (statystyki "czasowe" skalowane odwrotnością). Wartości vanilla i po
+   zmianie są zapisane w logu przy starcie.
+E. KAPITULACJA ZALEŻNA OD WYSZKOLENIA (SurrenderByTraining). Vanilla:
+   crew_percents_surrender_threshold = 0.55 dla wszystkich. Teraz próg jest
+   interpolowany od 0.70 (najgorsza załoga) do 0.40 (najlepsza) wg rangi
+   wyszkolenia; wstrzyknięty przez Param podczas Ship.CheckForSurrender.
+F. PANIKA (CrewPanic) - AI i gracz. Co 3 s okręt o randze wyszkolenia < 0.4
+   z uszkodzeniami > 0.5 albo załogą < 0.7 ma szansę (0.2 x (0.5 + nadwyżka)
+   x (0.3 + 0.7 x "zieloność")) na załamanie: dywizjon odwrót, a jeśli to nie
+   lider - okręt odłącza się (DetachShips) i odwraca sam. Raz na okręt na
+   bitwę, wpis "PANIC:" w logu. Dywizjony już w odwrocie i okręty poddane są
+   pominięte.
+G. PRZEJMOWANIE PODDANYCH OKRĘTÓW (CaptureSurrenderedShips) - kampania.
+   Prefix na BattleManager.DamageShip (gra wywołuje go po bitwie dla każdego
+   okrętu z jego uszkodzeniami). Jeśli okręt ma IsSurrendered, a przeciwnik
+   ma jeszcze w bitwie choć jeden sprawny okręt: CampaignController.
+   TransferShipToNewOwner do zwycięzcy (ta sama funkcja, której gra używa
+   przy sprzedaży i traktatach: klonuje projekt, przydziela port), punkty
+   wyszkolenia załogi zerowane (zielona załoga), uszkodzenie ustawione na
+   CaptureDamage 0.6, więc gra kieruje okręt do remontu w porcie nowego
+   właściciela. Pierwsze 30 okrętów po bitwie jest logowane z flagą
+   surrendered do weryfikacji, czy flaga przeżywa do tego momentu.
+   Precedens: Cuszima 1905 (okręty Niebogatowa w służbie japońskiej).
+   STATUS: niesprawdzone w grze - wymaga bitwy z kapitulacją.
+RYZYKA: B i C.3 wpływają na każdy okręt w bitwie - przy błędach wyłączyć
+odpowiedni klucz. SmartTargeting liczy zmiany celów ("[N changes]" w logu);
+jeśli gra co klatkę przywraca własny cel, licznik będzie rósł szybko - wtedy
+do przeprojektowania.
+--------------------------------------------------------------------------
+40. DIP_GG_FIXES 1.11.1 — POPRAWKI PO PIERWSZEJ BITWIE Z 1.11.0 — 2026-10-15
+--------------------------------------------------------------------------
+OBSERWACJE (bitwa kampanii Niemcy (gracz) vs Wielka Brytania, log 18:37):
+1.11.0 wczytał się bez błędów, wszystkie haki aktywne: tabela poziomów załóg
+(vanilla: kadeci celność 0.85, naprowadzanie 0.80, przeładowanie 1.15,
+kontrola uszkodzeń 0.65; weterani 1.30/1.50/0.80/1.60; po zmianie 0.5/0.5/2.0/
+0.5 i 2.0/2.0/0.5/2.0), próg kapitulacji 0.64 dla załóg rangi 0.2 (vanilla
+0.55), szarże lekkich okrętów czekają na dystans wynikający z torped 850 m i
+przewagi prędkości (3.4-3.8 km zamiast 8 km).
+USTERKI:
+1. Spam w logu: powód "beyond start distance" zawierał bieżący dystans, więc
+   każdy dywizjon zapisywał go co 4 s. Teraz powód jest stały ("waiting"),
+   a szczegóły (dystans, torpedy, prędkości) zapisywane raz przy zmianie stanu.
+2. Sprawdzenie przebicia porównywało różne jednostki: Ship.GetPenetration
+   dało 40.7-56.0, a pancerz pasa z tabeli armor 330 (mm). W efekcie każdy
+   ciężki okręt AI uznawał, że nie przebije celu, i skracał dystans (CA
+   Gibraltar z 23 km na pancernik). Teraz przebicie jest porównywane z
+   efektywnym pancerzem pasa z tej samej rodziny funkcji gry
+   (Ship.GetEffectiveArmor(A.Belt, ...)); gdy którejś wartości brak, mod nie
+   zgłasza braku przebicia. Pierwsze 8 sprawdzeń loguje też warianty UI
+   (GetPenetrationUI, GetEffectiveArmorUI) i wartość z tabeli, do kalibracji
+   jednostek w kolejnej wersji.
+Do weryfikacji w następnej bitwie: jednostki przebicia (log "penetration
+check"), licznik zmian celów SmartTargeting, wpisy "torpedoes held" i "PANIC".
+--------------------------------------------------------------------------
+41. DIP_GG_FIXES 1.11.2 — WYBÓR CELÓW PRZEZ BLOKADĘ CELU NALEŻĄCĄ DO MODA — 2026-10-15
+--------------------------------------------------------------------------
+OBJAW (ta sama bitwa, log 18:38-18:40): licznik zmian celów SmartTargeting
+rósł o ok. 13 na sekundę (1200 zmian w 90 s). Gra co kilkaset milisekund
+wybiera cel na nowo dla grup dział bez ręcznego celu i nadpisywała wybór
+moda; mod ustawiał go z powrotem. Każda zmiana zerowała postęp celowania,
+czyli w 1.11.0/1.11.1 SmartTargeting psuł celność zamiast ją poprawiać.
+ZMIANA: mod ustawia swój wybór jako cel "ręczny" (Ship.Aim.manual = true),
+którego gra nie nadpisuje, i zapamiętuje go per grupa dział. Zasady:
+- cel ręczny, którego mod nie ustawił (rozkaz gracza), nigdy nie jest
+  ruszany; gdy gracz zmieni cel w grupie zablokowanej przez mod, mod oddaje
+  tę grupę graczowi;
+- gdy wybór moda traci sens (brak celu w zasięgu, brak zasięgu), blokada
+  jest zwalniana i grupa wraca do automatyki gry;
+- ponowna ocena co 2 s, zmiana celu tylko gdy wybór się różni (postęp
+  celowania zerowany tylko wtedy).
+Skutek uboczny: na okrętach gracza grupy dział prowadzone przez mod wyglądają
+w interfejsie jak z ręcznie wskazanym celem. Wyłączenie: SmartTargeting=false
+(gracz) / SmartTargetingAi=false (AI).
+Z tej samej bitwy: brytyjskie pancerniki (zasięg dział 7.9 km) skracały
+dystans do niemieckich (14.4 km) i przerwały zbliżanie ok. 7.3 km - zgodnie
+z regułą "przestrzelony"; porównanie przebicia nadal w złych jednostkach
+(poprawione w 1.11.1, do potwierdzenia).
+--------------------------------------------------------------------------
+42. DIP_GG_FIXES 1.11.3 — PANIKA Z UBYTKU ZAŁOGI, PRZEBICIE PASA W DOBRYCH JEDNOSTKACH, PRYZY ZDEJMOWANE Z LISTY ZATOPIONYCH — 2026-10-15
+--------------------------------------------------------------------------
+OBSERWACJE (bitwa kampanii Niemcy (gracz) vs Wielka Brytania, 1.11.2, log
+18:44-19:18, 0 wyjątków): 52 szarże (start 3.1-3.8 km przy torpedach 850 m),
+68 decyzji "skracaj dystans" (brytyjskie BB 10.4 km i CA 7.5-7.9 km wobec
+niemieckich 14.4 km, przerwanie przy 0.7x własnego zasięgu), szarża zwiadu
+gracza (CL Undine), 72 wstrzymania / 71 zwolnień torped, 6 kapitulacji.
+USTERKI I ZMIANY:
+1. PANIKA ZA ŁATWA: 17 przypadków, w tym kutry z uszkodzeniami 0.03-0.17 i
+   załogą 0.64-0.70. Wiele okrętów AI zaczyna bitwę z załogą 70% (minimum
+   gry), czyli dokładnie na progu PanicCrewRatio, a formuła miała szansę
+   bazową nawet przy zerowej nadwyżce. Teraz: liczony jest UBYTEK załogi
+   względem stanu z pierwszego ticku bitwy (PanicCrewLoss, domyślnie 25%),
+   bez szansy bazowej: p = PanicChancePerCheck x nadwyżka x (0.25 + 0.75 x
+   "zieloność"). Klucz PanicCrewRatio zastąpiony przez PanicCrewLoss. Wpis
+   PANIC podaje teraz załogę startową i ubytek.
+2. JEDNOSTKI PRZEBICIA: Ship.GetPenetration zwraca cm, pancerz jest w mm
+   (UI: 29.1 vs 330 dla 11" na 10.7 km). Ponadto wariant z bool=false ROSŁ
+   z dystansem (25 przy 7.6 km, 52 przy 16.8 km), czyli był to ogień stromy /
+   pokład. Teraz: wariant bool=true (pas), x10, porównany z
+   GetEffectiveArmor(A.Belt). Dotychczasowe decyzje "skracaj dystans" były
+   trafne głównie dzięki regule przestrzelenia, nie przebicia.
+3. WYBÓR CELÓW: wpisy "target X instead of X" - gra zdejmowała flagę celu
+   ręcznego, a mod przy ponownym jej założeniu zerował postęp celowania mimo
+   tego samego celu. Teraz przy tym samym celu tylko odnowienie blokady, bez
+   zerowania i bez liczenia zmiany. Licznik: 2000 zmian w 34 min na ok. 40
+   okrętów (1.11.0: 13 na sekundę).
+4. PRYZY: przeniesienie 6 brytyjskich TB do Niemiec przeszło (log: nowy
+   właściciel germany, status Repairing), ale w autozapisie po bitwie nie ma
+   żadnego okrętu niemieckiego pochodzącego z Brytanii (player=germany,
+   playerOriginal=britain: 0 trafień). Hipoteza: okręty pozostały na listach
+   zatopionych bitwy (DefenderShipsSink / sunkShipsCached), które rozliczenie
+   strat kasuje niezależnie od właściciela, i miały załogę bliską zera
+   (status LowCrew). Teraz przed przeniesieniem: usunięcie z obu list
+   zatopionych i z pamięci podręcznej, załoga pryzowa podniesiona do
+   min_crew_threshold (0.7), wyszkolenie zielone jak dotąd. Dodane logi
+   "after DamageShip" i "after loss accounting" ze statusem, isSunk, HP,
+   właścicielem i portem przejętych okrętów. STATUS: do potwierdzenia w
+   następnej bitwie z kapitulacją; jeśli okręty nadal znikają, przyczyna
+   leży w Ui.DeleteSunkedShips lub BattleCleanupTempShips (następny krok).
+--------------------------------------------------------------------------
+43. CELNOŚĆ NA DUŻYM DYSTANSIE W DALMIERZACH RADAROWYCH (technologies.csv, accuracy_long) — 2026-10-16
+--------------------------------------------------------------------------
+CO: Celność na dużym dystansie w technologiach kierowania ogniem
+(technologies.csv, pole accuracy_long): aim_rangefinder_10 (dalmierz
+stereo V, 1925) 27,5 -> 45; aim_rangefinder_11/12/13 (dalmierze radarowe
+I/II/III, 1935/1940/1945) 15/20/30 -> 90/160/260.
+
+DLACZEGO: W.J. Jurens (navweaps.com, "The Evolution of Battleship
+Gunnery in the U.S. Navy, 1920-1945") dokumentuje spadek rozrzutu
+w odległości o ok. 66% (z ~1,1% do ~0,4% zasięgu). Przy celu mniejszym
+od wiązki prawdopodobieństwo trafienia rośnie odwrotnie proporcjonalnie,
+czyli x2,5-2,9. Przeliczenie całego drzewa moda (dalmierze liczone jako
+jeden wybrany, aim_control i pociski kumulatywnie, przy założeniu że
+procenty sumują się i mnożą bazę z guns.csv) dawało między 1920 a 1945
+tylko x1,08 na accuracy_long i x1,10 na accuracy ogólnej; cały skok
+1920-1945 siedział w aim (599 -> 1244), czyli w szybkości namierzania,
+nie w pułapie celności. Po zmianie suma accuracy_long w 1945 wynosi
++290% wobec +47,5% w 1920 (x2,6). Zmiana wchodzi przez gałąź dalmierzy,
+bo tam faktycznie zachodził postęp (radar ogniowy, stabilizacja,
+komputery kierowania ogniem), a nie przez guns.csv - próba z sekcji 3
+(0,21-1,62 w accuracy_1-5) była cofnięta, bo liczyła ten sam postęp
+podwójnie i rozjeżdżała wąski zakres pod który dostrojono krzywe trafień.
+
+SKUTKI: dotyczy gracza i AI. Bitwy po 1935 r. będą wyraźnie krwawsze na
+15-25 km; na krótkim dystansie bez zmian (accuracy_long działa tylko na
+dużym). hitChanceCurver (DIP 1.3.5) i dyspersja w params.csv bez zmian.
+Przyjęto wariant pełny (x2,5); wariant połowiczny (x1,8) odrzucono.
+STATUS: nieprzetestowane w bitwie.
+--------------------------------------------------------------------------
+44. DIP_GG_FIXES 1.11.4 — FLOTA PODBITEGO MINORA PRZECHODZI DO ZDOBYWCY, NAPRAWA KOMUNIKATU BALANCE OF POWER — 2026-10-16
+--------------------------------------------------------------------------
+CO: DIP_GG_Fixes 1.11.4.
+1. Flota podbitego lub rozwiązanego minora przechodzi do nowego
+   kontrolera portu zamiast na złom (MinorFleetToConqueror, domyślnie
+   włączone). Gra wywołuje CampaignController.ScrapShip dla każdego
+   okrętu przegranego z dwóch miejsc: TransferProvinceToNewOwner (utrata
+   prowincji) i DisableMediumPlayer (rozwiązanie nacji). Prefiks na
+   ScrapShip rozpoznaje ten kontekst i zamiast złomowania wywołuje
+   TransferShipToNewOwner: przy utracie prowincji okręty stojące w jej
+   portach dostaje zdobywca; przy rozwiązaniu nacji każdy okręt dostaje
+   kontroler prowincji (Province.Controller), w której stoi. Okręty
+   w budowie, w komisji, zatopione i już zezłomowane idą jak dotąd.
+   Dotyczy tylko nacji mniejszych (Player.isMedium) - mocarstwa bez
+   zmian. Log: "[Conquest] <okręt> <nacja> -> <odbiorca> (...)" oraz
+   podsumowanie przy rozwiązaniu nacji.
+2. Komunikat "emergency naval appropriations" (balance of power) był od
+   początku niewidoczny w grze: Ui.ReportImportant wymaga okrętu, a
+   wywołanie podawało null, co kończyło się NullReferenceException
+   wewnątrz gry (40 wpisów w logu z 15.10, przechwyconych, bez skutków
+   dla przyznania środków). Teraz przekazywany jest pierwszy okręt
+   danej nacji; bez okrętu komunikat jest pomijany.
+
+DLACZEGO: 1.1.1900 Egipt po utracie Północnego Egiptu na rzecz Hiszpanii
+zezłomował całą flotę (2 CA, 2 CL, 3 TB, dochód 0). Historycznie flota
+podbitego państwa trafiała w ręce zwycięzcy (francuska flota w Tulonie
+1793, duńska w Kopenhadze 1807, rosyjska w Port Artur 1905); złomowanie
+w chwili podboju nie ma odpowiednika. Przy okazji: zamówienie okrętu
+dla minora, który przestaje istnieć przed odbiorem, nie ma komu zostać
+dostarczone - okręt zostaje u budującego (zachowanie gry, nie moda).
+
+ZAŁOŻENIA: przyjęto, że czwarty parametr TransferShipToNewOwner
+(PortElement) ustawia nowy port macierzysty - przekazywany jest port,
+w którym okręt stoi. Province.Controller to nazwa gracza (string);
+odbiorca wyszukiwany po CampaignData.Players. STATUS: nieprzetestowane
+w grze - do sprawdzenia przy następnym podboju minora (wpisy
+"[Conquest]" w logu).
+--------------------------------------------------------------------------
+45. DIP_GG_FIXES 1.11.5 — FLOTA DO ZDOBYWCY TAKŻE DLA MOCARSTW — 2026-10-16
+--------------------------------------------------------------------------
+CO: DIP_GG_Fixes 1.11.5 - przekazywanie floty zdobywcy (sekcja 44)
+rozszerzone na mocarstwa. Analiza kodu gry (TransferProvinceToNewOwner):
+po utracie prowincji gra pobiera pozostałe porty przegranego
+(PortsDB.GetPlayerPorts); jeśli jakiś jest, okręty z utraconych portów
+przenosi do losowego z nich (SetPortLocation); jeśli nie ma żadnego -
+wywołuje ScrapShip. Zasada "ucieczka, gdy jest gdzie; w ręce zdobywcy,
+gdy nie ma" jest więc w połowie w grze, a prefiks z sekcji 44 dokłada
+drugą połowę. Usunięto ograniczenie do nacji mniejszych; dodano ten sam
+hook na DisablePlayer (rozwiązanie mocarstwa): każdy okręt trafia do
+kontrolera prowincji, w której stoi. Okręty w budowie bez zmian.
+
+DLACZEGO: brak powodu, by mocarstwo traktować inaczej - historycznie to
+właśnie floty mocarstw przechodziły do zwycięzcy (Port Artur 1905,
+Kopenhaga 1807), a samozatopienie (Tulon 1942, Scapa 1919) to decyzja
+załóg, której gra nie modeluje. Gracz: utrata ostatniego portu i tak
+kończy kampanię. STATUS: nieprzetestowane w grze.
+--------------------------------------------------------------------------
+46. DIP_GG_FIXES 1.11.6 — PRZEJĘTY OKRĘT PRZYNOSI PROJEKT — 2026-10-16
+--------------------------------------------------------------------------
+CO: DIP_GG_Fixes 1.11.6 - okręt zmieniający właściciela (pryz bitewny z
+sekcji 39/42, przejęcie floty z sekcji 44/45) przynosi ze sobą projekt.
+Po TransferShipToNewOwner sprawdzana jest lista projektów odbiorcy
+(Player.designs): jeśli nie ma w niej projektu o tym samym kadłubie i
+tonażu (tolerancja 1% lub 50 t), projekt okrętu jest klonowany przez
+PlayerController.CloneDesign(design, odbiorca) i podpinany jako
+Ship.design. Dzięki temu przejęty okręt da się remontować i
+przebudowywać, a jego klasę budować dalej. Dotyczy gracza i AI, w obu
+kierunkach. Log: "[Capture]/[Conquest] design of <okręt> ... cloned to
+<nacja>" albo "... already has a design".
+
+DLACZEGO: bez projektu w liście właściciela gra nie potrafi pokazać
+przejętego okrętu w oknie floty ani zaplanować jego refitu - stąd
+wcześniejsze wrażenie, że pryzy "znikają". Historycznie przejęte okręty
+były normalnie wcielane i modernizowane (japońskie Iwami/ex-Oriol,
+Sagami/ex-Pieriesiwiet po 1905; brytyjski HMS Canada/ex-Almirante
+Latorre), więc dostęp do projektu jest konsekwencją przejęcia.
+
+ZAŁOŻENIE: CloneDesign dopisuje klon do listy projektów odbiorcy (tak
+robi gra przy własnych klonach w konstruktorze); liczba projektów przed i
+po jest logowana, żeby to potwierdzić. STATUS: nieprzetestowane w grze.
+--------------------------------------------------------------------------
+47. DIP_GG_FIXES 1.11.7 — NARODOWE PROFILE BADAŃ DLA GRACZA I AI (techBonuses.csv) — 2026-10-16
+--------------------------------------------------------------------------
+CO: DIP_GG_Fixes 1.11.7 - narodowe profile badań dla 14 mocarstw, działające
+dla gracza i AI. Nowy plik Mods/techBonuses.csv (nacja, kategoria
+technologii wg kolumny "type" z technologies.csv, procent, uzasadnienie);
+118 wpisów w zakresie -10..+50%. Postfiks na
+CampaignController.GetResearchSpeed(Player, Technology) mnoży tempo
+badań przez 1+procent/100 dla nacji gracza i kategorii technologii.
+Ta metoda jest używana zarówno przez miesięczny postęp badań
+(UpdatePlayerTech), jak i przez okno badań (UpdateTechRes), więc
+zmieniona wartość jest widoczna w interfejsie. Opcje: NationalTechBonuses
+(wł.), NationalTechScale (1,0 - mnożnik wszystkich procentów). Log:
+"[Tech] <nacja> <kategoria>: research speed a -> b" raz na parę.
+
+DLACZEGO: dotychczasowe TechMod w aiPersonalities.csv (sekcje 9 i 18) to
+wagi priorytetów badań AI (jedyny użytkownik: Player.GetTechPriorities),
+nie tempo badań, i nie działają dla gracza; ich opis w sekcjach 9/18 jako
+"bonusów tempa badań" był nieścisły. Profile oparte na udokumentowanych
+specjalizacjach: Wielka Brytania - działa ciężkie (15"/42 Mk I), turbiny
+Parsonsa, ASDIC i konwoje, łączność; kara za pociski APC (Jutlandia) i
+ochronę komór amunicyjnych. Niemcy - pancerz Kruppa (KC 1894), dalmierze
+stereoskopowe Zeissa, odporność (Seydlitz, Derfflinger), pociski; kara za
+kotły wysokoprężne lat 30. i brak dużych kadłubów 1918-1935. USA - Ford
+Rangekeeper i Mk 37, pociski superciężkie 16", przemysł okrętowy,
+kontrola uszkodzeń, para wysokoprężna; kara za torpedy Mk 14 i taktykę
+nocną 1942. Francja - contre-torpilleurs (45 w.), kotły Indret, wieże
+czterodziałowe; kara za 380 mm Richelieu i kierowanie ogniem. Rosja -
+miny (Port Artur, Bałtyk), Nowik, działa Obuchowa i B-37; kara za
+turbiny z importu i tempo budowy. Włochy - prędkość (Capitani Romani,
+Ansaldo), krążowniki Zara/Condottieri; kara za rozrzut 381 mm, brak
+radaru, koordynację. Austro-Węgry - Whitehead z Fiume (torpeda),
+Skoda, wieże trzydziałowe Tegetthoffa. Japonia - Long Lance, torpedy
+61 cm, krążowniki Takao/Mogami, walka nocna, optyka; kara za kontrolę
+uszkodzeń (Taiho, Shinano), ZOP, radar. Holandia - Hazemeyer (kierowanie
+ogniem plot.), Bofors 40 mm, krążowniki lekkie, Werkspoor. Skandynawia -
+Bofors 40 mm i działa ciężkie, stal szwedzka, okręty obrony wybrzeża,
+miny; kara za brak drednotów i krążowników. Hiszpania, Chiny, Portugalia
+- flota zależna od importu: bilans profilu ok. 0. Grecja (Bizancjum) -
+profil zgodny z przyjętą w sekcji 19 charakterystyką (ciężki pancerz,
+duże kalibry, szybkie krążowniki).
+
+SKUTKI: sumy procentów na nację od 0 (Hiszpania) do +230 (Niemcy,
+Japonia) - mocarstwa przemysłowe badają szybciej w swoich dziedzinach
+niż flota zależna od importu; to zamierzone. STATUS: nieprzetestowane w
+grze - do potwierdzenia wpisami "[Tech]" i wartością tempa w oknie badań.
+--------------------------------------------------------------------------
+48. DIP_GG_FIXES 1.11.8 — PRZEBICIE W MILIMETRACH, HISTEREZA SKRACANIA DYSTANSU — 2026-10-16
+--------------------------------------------------------------------------
+OBSERWACJE (bitwa kampanii Niemcy (gracz) 3 BB vs Skandynawia, 1.11.6, log
+14:31-14:37, 0 wyjątków): CA Statsraad Erichsen (229 mm) skracał dystans
+do BB Kronprinz z 19,9 km, bo był przestrzelony (9992 vs 15836 m);
+zatrzymał się na 6,9 km (0,7 zasięgu) i pięć razy z rzędu przełączał
+"close-in ended" / "closes in" w pasie 6,9-7,1 km. Test przebicia
+logował "belt pen 95.9 cm vs effective belt 428.8 mm" i uznawał przebicie
+za pewne. CL Potentilla: ucieczka odwołana (6,2 vs 11,1 jedn. prędkości),
+szarża torpedowa z 14,9 km, start szarży 3095 m przy torpedach 850 m.
+TB Alv: szarża. 36 przydziałów celów, bez paniki, bez kapitulacji.
+
+CO: DIP_GG_Fixes 1.11.8.
+1. Jednostki przebicia: Ship.GetPenetration(..., belt=true) zwraca
+   milimetry, nie centymetry. Dowód: działo 229 mm z 1901 r. dało na
+   19,9 km 95,9 (pas) / 58,5 (pokład), a penetration.csv dla 9" na
+   20 km podaje 182,8 / 107,1 mm - ten sam stosunek pas/pokład (1,64 vs
+   1,71) i mnożnik generacji działa ok. 0,53; czytane jako cm (x10 z
+   sekcji 42) dawałoby 959 mm, pięć razy więcej niż tabela, i gałąź
+   "nie przebija" nigdy się nie uruchamiała. Usunięto x10; log podaje mm.
+   Skutek: krążowniki i stare pancerniki, które nie przebijają pasa
+   celu, będą teraz faktycznie skracać dystans (sekcja 39, pkt 2).
+2. Histereza skracania dystansu: po zakończeniu zbliżania (0,7 zasięgu)
+   ponowny start dopiero powyżej 0,85 zasięgu własnego, zamiast
+   przełączania co tick na granicy.
+
+STATUS: 1 - zweryfikowane w danych (penetration.csv), nieprzetestowane w
+bitwie; 2 - nieprzetestowane.
+--------------------------------------------------------------------------
+49. IRON ADMIRAL 1.2.0 — NUMERACJA PACZEK, DIP_GG_FIXES 1.11.9: SPRAWDZANIE AKTUALIZACJI — 2026-10-16
+--------------------------------------------------------------------------
+CO:
+1. Numeracja paczki. Od tej wersji każda publikacja ma własny numer
+   Iron Admiral X.Y.Z (plik VERSION w repo: wersja paczki, wersja
+   DIP_GG_Fixes, data), zipy nazywane Iron_Admiral_X.Y.Z_Nexus.zip /
+   _Mods_only.zip, osobne wydanie GitHub vX.Y.Z oznaczone jako latest.
+   Skrypt wydania podbija numer poprawki automatycznie i stempluje go w
+   README, opisach Steam/Nexus/OPIS i instalatorze; do Mods trafia
+   IRON_ADMIRAL_VERSION.txt z numerem zainstalowanej paczki. Pierwsza
+   tak numerowana paczka: 1.2.0 (DIP_GG_Fixes 1.11.9). Wydanie v1.1
+   zostaje jako archiwum.
+2. DIP_GG_Fixes 1.11.9 - sprawdzanie aktualizacji. Przy starcie gry
+   dodatek czyta Mods/IRON_ADMIRAL_VERSION.txt i pobiera w tle plik
+   VERSION z gałęzi main repozytorium (jedno żądanie HTTPS do
+   raw.githubusercontent.com, limit 8 s, bez wysyłania jakichkolwiek
+   danych). Gdy wersja zdalna jest nowsza, po ok. 15 s od startu (gdy UI
+   już istnieje) pokazuje komunikat Ui.ReportMessage z numerem nowej
+   wersji i adresem github.com/KlaudiuszLedwoch/Iron-Admiral/releases;
+   wynik zawsze trafia do logu "[Update] installed ... latest ...".
+   Wyłącznik: CheckForUpdates w MelonPreferences. Brak sieci = jedna
+   linia w logu, bez skutków.
+
+DLACZEGO: paczka jest publikowana kilka razy dziennie; wspólny numer 1.1
+i nadpisywane zipy nie pozwalały ustalić, co kto ma zainstalowane, ani
+odesłać do konkretnego wydania. Powiadomienie w grze zastępuje ręczne
+sprawdzanie strony.
+
+STATUS: numeracja - wdrożona tym wydaniem; powiadomienie - do
+potwierdzenia przy następnej publikacji (zainstalowana 1.2.0 vs nowsza
+na GitHubie).
+--------------------------------------------------------------------------
+50. DIP_GG_FIXES 1.11.10 — KOMUNIKAT BALANCE OF POWER TYLKO W LOGU — 2026-10-16
+--------------------------------------------------------------------------
+OBSERWACJE (sesja 1.11.8, log 14:59-15:21): profile badań działają dla
+wszystkich 14 nacji (wpisy "[Tech]" dla gracza i AI, np. Niemcy
+armor_quality 0,178 -> 0,268, surv_internal 0,789 -> 1,183, engine_boiler
+0,623 -> 0,561). Komunikat "emergency naval appropriations" nadal kończył
+się NullReferenceException w Ui.ReportImportant (6 przypadków), mimo
+przekazania okrętu nacji (sekcja 44, pkt 2).
+
+CO: DIP_GG_Fixes 1.11.10 - wywołanie Ui.ReportImportant dla grantu
+balance of power usunięte; ReportImportant jest raportem okrętowym
+gracza, nie komunikatem świata, i dla okrętów AI rzuca wyjątek wewnątrz
+gry. Grant trafia wyłącznie do logu ("[DIP GG Fixes] <nacja>: emergency
+naval appropriations ..."). Wyjątek był łapany i nie miał skutków poza
+wpisami w logu. STATUS: do potwierdzenia brakiem wyjątków w następnej sesji.
+--------------------------------------------------------------------------
+51. DIP_GG_FIXES 1.11.11 — AKTUALIZACJA Z GRY PO POTWIERDZENIU GRACZA — 2026-10-16
+--------------------------------------------------------------------------
+CO: DIP_GG_Fixes 1.11.11 - aktualizacja z poziomu gry po potwierdzeniu
+przez gracza. Komunikat o nowszej wersji (sekcja 49) ma teraz przyciski
+"Download / Pobierz" i "Later / Później". Domyślnie pokazywany jest sam
+komunikat; pobieranie zaczyna się wyłącznie po kliknięciu. Po kliknięciu
+dodatek pobiera Iron_Admiral_X.Y.Z_Mods_only.zip z wydania GitHub
+(adres i suma SHA-256 z pliku VERSION w repo, wiersze "url_mods_only" i
+"sha256_mods_only" dopisywane przez skrypt wydania), sprawdza sumę (przy
+niezgodności nic nie instaluje), rozpakowuje do folderu tymczasowego i
+kopiuje zawartość Mods\ do gry. Załadowanego DIP_GG_Fixes.dll nie da się
+nadpisać, ale da się go przemianować: stary -> DIP_GG_Fixes.dll.old,
+nowy pod właściwą nazwą; .old jest usuwany przy następnym starcie.
+Na końcu komunikat "zainstalowano X.Y.Z, uruchom grę ponownie" albo
+"aktualizacja nie powiodła się" z linkiem do ręcznego pobrania.
+Wszystko w logu "[Update]". Opcje: CheckForUpdates (komunikat),
+UpdateDownloadButton (przycisk; false = tylko link). Skrypt wydania
+pisze teraz VERSION po zbudowaniu paczek (żeby zawierał ich sumę), a
+Mods\IRON_ADMIRAL_VERSION.txt (zainstalowana wersja) ma trzy wiersze:
+wersja paczki, wersja DIP_GG_Fixes, data.
+
+DLACZEGO: paczka publikowana kilka razy dziennie; ręczne pobieranie i
+rozpakowywanie zniechęca. Zasada: nic nie jest pobierane bez kliknięcia
+gracza, tylko z repozytorium Iron Admiral, z weryfikacją sumy kontrolnej.
+Zapis do folderu gry wymaga uprawnień, które ma instalator i sama gra;
+gdy się nie uda, komunikat o błędzie i link.
+
+STATUS: nieprzetestowane - pierwszy test przy publikacji 1.2.3 z
+zainstalowaną 1.2.2.
+--------------------------------------------------------------------------
+52. DIP_GG_FIXES 1.11.12 — DŁUŻSZY LIMIT SPRAWDZANIA AKTUALIZACJI — 2026-10-16
+--------------------------------------------------------------------------
+OBSERWACJE (start 15:30, 1.11.10, lokalna wersja ustawiona na 1.2.0 wobec
+1.2.1 na GitHubie): sprawdzanie aktualizacji przekroczyło limit 8 s
+("The request was canceled due to the configured HttpClient.Timeout")
+i komunikat się nie pokazał. Pierwsze połączenie HTTPS z procesu gry
+(inicjalizacja TLS, DNS) trwa dłużej niż przewidziano.
+
+CO: DIP_GG_Fixes 1.11.12 - limit pobrania VERSION 30 s, jedna powtórka
+po 20 s, czas pobrania w logu ("VERSION fetched in N ms"). Bez zmian w
+samym mechanizmie powiadomienia i pobierania (sekcje 49, 51).
+STATUS: do potwierdzenia wpisem "[Update] installed ... latest ..." po
+następnym starcie.
+--------------------------------------------------------------------------
+53. DIP_GG_FIXES 1.11.13 — OKNO AKTUALIZACJI NIE W TRAKCIE ŁADOWANIA — 2026-10-16
+--------------------------------------------------------------------------
+OBSERWACJE (start 15:43, 1.11.12, lokalnie 1.2.2 wobec 1.2.3): pobranie
+VERSION trwało 11,6 s (stąd porażka 8-sekundowego limitu w 1.11.10),
+wynik "installed 1.2.2 ... latest 1.2.3 - UPDATE AVAILABLE", ale okno
+pokazano o 15:44:18 w trakcie wczytywania zapisu (stan LoadingCustom
+15:44:02-15:44:30) i ekran ładowania je pochłonął - gracz go nie
+zobaczył.
+
+CO: DIP_GG_Fixes 1.11.13 - okno aktualizacji pokazywane tylko, gdy
+GameManager nie ładuje nic (IsLoadingAny, IsLoadingScreenActive) i stan
+gry to MainMenu albo World, po dodatkowych 3 s od ustabilizowania stanu.
+Przy przejściu do ładowania odliczanie zaczyna się od nowa.
+STATUS: do potwierdzenia wpisem "message shown" po ekranie ładowania.
+--------------------------------------------------------------------------
+54. DIP_GG_FIXES 1.11.14 — INSTALACJA AKTUALIZACJI PLIK PO PLIKU, KOMUNIKATY PO ANGIELSKU — 2026-10-16
+--------------------------------------------------------------------------
+OBSERWACJE (1.11.13, 15:49-16:05): okno aktualizacji pokazane na mapie
+kampanii o 15:50:50 (po ekranie ładowania - sekcja 53 działa); gracz
+kliknął Pobierz o 16:05:28; paczka 1.2.4 pobrana i zweryfikowana;
+instalacja przerwana po 13 s: "IOException: The process cannot access the
+file ...\Mods\TweaksAndFixes.dll because it is being used by another
+process" - załadowanych bibliotek jest więcej niż tylko DIP_GG_Fixes.dll.
+Komunikat "Update failed" pokazany poprawnie. Pliki skopiowane przed
+błędem były identyczne z zainstalowanymi (ta sama wersja Mods), więc bez
+skutków ubocznych.
+
+CO: DIP_GG_Fixes 1.11.14.
+1. Instalacja per plik: plik o identycznej treści (SHA-256) pomijany;
+   zwykła kopia, a gdy Windows odmawia (plik załadowany) - przemianowanie
+   starego na .old i zapis nowego; to samo dla każdej biblioteki, nie
+   tylko DIP_GG_Fixes.dll. Pojedynczy błąd nie przerywa całości - plik
+   trafia na listę pominiętych (log "not updated: ..."), komunikat
+   końcowy podaje liczby: zaktualizowane / bez zmian / podmienione DLL /
+   pominięte. Przy starcie usuwane są wszystkie *.old w Mods (także w
+   podfolderach). Po instalacji zapisywany Mods\IRON_ADMIRAL_VERSION.txt
+   z nowym numerem.
+2. Komunikaty aktualizacji wyłącznie po angielsku; przyciski "Download"
+   i "Later" (wersja dwujęzyczna była za długa dla okna).
+STATUS: do potwierdzenia przy kliknięciu Download w kolejnej wersji.
+--------------------------------------------------------------------------
+CO: DIP_GG_Fixes 1.11.14 - komunikaty aktualizacji (okno z przyciskami,
+wynik instalacji, blad) wylacznie po angielsku; przyciski "Download" i
+"Later". Dotychczasowa wersja dwujezyczna byla za dluga dla okna
+ReportMessage. STATUS: potwierdzone pokazanie okna na mapie kampanii
+(1.11.13, 15:50:50); test pobierania - przy kliknieciu Download.
+--------------------------------------------------------------------------
+55. DIP_GG_FIXES 1.11.15 — PRYZY I PRZEJĘCIA POTWIERDZONE, DUPLIKATY PROJEKTÓW U AI — 2026-10-16
+--------------------------------------------------------------------------
+OBSERWACJE (1.11.13, log 15:49-16:44, 0 wyjątków):
+- Pryzy bitewne potwierdzone od początku do końca: TB Zhendong i TB
+  Chaozhou (Chiny, 15:59) oraz CL Sigurd Ring (Skandynawia, 16:05)
+  poddały się, zostały przekazane Niemcom (status Normal, porty Accra,
+  Lobito, Emden, HP 40 po rozliczeniu, załoga 0,38-0,58) i są w
+  autozapisie jako okręty niemieckie pochodzenia chińskiego/
+  skandynawskiego. Projekty sklonowane (8 -> 9 -> 10), drugi TB tej
+  samej klasy rozpoznany jako posiadany (bez duplikatu).
+- Przejęcie floty przy podboju potwierdzone: Rosja zajęła Rumunię
+  (16:4x); 3 CL Don Juan de Austria i 1 TB z Konstancy przeszły do Rosji
+  zamiast na złom ("[Conquest] ... romania -> russia (province romania
+  lost)"); rozwiązanie Rumunii: 0 do przekazania, 0 zezłomowanych.
+- Błąd: dla Rosji klon projektu CL został utworzony trzykrotnie
+  ("designs 3 -> 3") - Player.designs nie pokazuje projektów, których
+  właściciel nie może budować (brak technologii kadłuba), więc kontrola
+  duplikatów ich nie widziała. Niemcy (8 -> 9) nie miały tego problemu.
+
+CO: DIP_GG_Fixes 1.11.15 - kontrola duplikatów i licznik projektów
+czytają Player.designsAll zamiast Player.designs. STATUS: do
+potwierdzenia przy następnym podboju przez AI.
+--------------------------------------------------------------------------
+56. DIP_GG_FIXES 1.11.16 — KRYZYS SKARBU: POŻYCZKA, DODRUK, CIĘCIA FLOTY; BANKRUT BUDUJE TANIE OKRĘTY — 2026-10-17
+--------------------------------------------------------------------------
+OBSERWACJE (autozapis 16:10, grudzień 1901, oraz log do sierpnia 1902):
+- Wielka Brytania: zero okrętów (tylko 4 projekty), kasa -188 mln,
+  reputacja -114, wojna z USA i ZSRR, straty 10 BB / 27 CA / 34 CL /
+  19 TB / 1870 transportowców. Autodesigner próbował jej budować
+  półdrednoty b3_britain (1902) - 2 z 3 generacji "Failure 4/4".
+  Bankrut bez floty nie miał szans się odbudować.
+- Kasa poniżej zera także u Holandii (-114 mln) i Portugalii (-96 mln).
+- Bez statków w budowie w autozapisie: Brytania, USA, Japonia, Rosja,
+  Hiszpania, Chiny, Portugalia; USA i Rosja wróciły do budowy w logu
+  (Pennsylvania, Dayton, Bullard, Imperatritsa Mariya).
+- W kodzie gry pole Player.inflation jest zapisywane w save, ale nic
+  go nie czyta: Player.ExpensesInflation() = cash * 0, Inflation() i
+  DesiredInflation() bez wywołań, zapis tylko w InitPlayerCash i
+  FromStore. Co turę CampaignController.NextTurn robi
+  cash += Player.Income(), a Income() = Budget() - Expenses().
+
+CO: DIP_GG_Fixes 1.11.16 - wydarzenie "Treasury crisis" dla mocarstw
+(FinancialCrisis=true):
+- Wyzwalacz: kasa poniżej zera przez 6 kolejnych miesięcy
+  (CrisisAfterMonthsInDebt), jeden środek naraz, minimum 12 miesięcy
+  między wydarzeniami dla tej samej nacji.
+- Pożyczka wojenna: dług skasowany, zapisane 12 miesięcy budżetu
+  morskiego (LoanGrantMonthsOfBudget); spłata 15% miesięcznego budżetu
+  (LoanRepaymentShareOfBudget) przez 120 miesięcy (LoanTermMonths).
+- Dodruk pieniądza: dług skasowany, zapisane 24 miesiące budżetu
+  (PrintGrantMonthsOfBudget); inflacja +40% do wszystkich wydatków
+  morskich (PrintInflationPercent), spada o 1 punkt miesięcznie
+  (InflationDecayPerMonth); niepokoje +5 jednorazowo (PrintUnrest).
+- Cięcia floty: bez pieniędzy; 36 miesięcy bez zamówień BB/BC
+  (FleetCutsMonths), utrzymanie floty -30% (FleetCutsMaintenanceSaving).
+- AI wybiera: wojna -> pożyczka, drugi kryzys po pożyczce -> dodruk,
+  pokój -> cięcia, cięcia nie pomogły -> pożyczka. Gracz dostaje okno
+  (po angielsku) "War loan" / "Other options", a dalej "Print money" /
+  "Fleet cuts"; okno pokazuje się na mapie, nie podczas ładowania.
+- Stan (inflacja%, miesiące pożyczki, miesiące cięć) zapisywany w
+  nieużywanym polu Player.inflation, więc przeżywa zapis i wczytanie
+  gry. Spłata, dopłata inflacyjna i oszczędność z cięć dolicza się w
+  Player.Expenses(), więc widać je w oknie finansów i w dochodzie.
+- Bankrut buduje tanie okręty (BankruptBuildsCheapShips=true): mocarstwo
+  AI z kasą poniżej zera albo w trakcie cięć nie zamawia BB/BC
+  (współczynnik 0), a CA/CL/DD/TB dostają x1,6 - przy obecnym balansie
+  gry te klasy mają sens zamiast pancerników. Dotychczasowa reguła
+  "krążowniki przy braku pieniędzy" (bb x0,15) zostaje dla biednych,
+  ale nie bankrutów.
+- Log: "[Treasury] <nacja> (AI|player) - war loan/money printing/fleet
+  cuts: ...", "inflation is over", "war loan repaid", "fleet cuts
+  ended", "no bb/bc orders".
+Założenie do sprawdzenia w grze: skala Player.AddUnrest (5 przyjęte
+jako wartość umiarkowana) i wysokość Player.Budget() dla bankruta
+(gdy <= 0, grant liczony jako |dług|/12 na miesiąc).
+STATUS: zbudowane, zainstalowane, do potwierdzenia w kampanii
+(Brytania powinna dostać pożyczkę wojenną w pierwszym kryzysie).
+--------------------------------------------------------------------------
+57. IRON ADMIRAL 1.2.8 — HISTORIA WERSJI DZIEŃ PO DNIU, OBJAŚNIENIE DWÓCH NUMERACJI, POPRAWKA STEMPLOWANIA WERSJI — 2026-10-17
+--------------------------------------------------------------------------
+PROBLEM: w opisach (Steam, Nexus, OPIS_FUNKCJI) historia wersji 1.11.0-1.11.16
+była zlana w jeden blok "15-17 października", a z tekstu nie wynikało, skąd
+obok numerów dodatku 1.11.x pojawiły się numery paczki 1.2.x. Dodatkowo
+release.ps1 stemplował każde wystąpienie "Iron Admiral X.Y.Z" bieżącą wersją,
+więc historyczny wpis "1.11.9 / Iron Admiral 1.2.0" po każdej publikacji
+zmieniał się na aktualny numer (w 1.2.7 pokazywał 1.2.7).
+CO:
+- Historia wersji podzielona dzień po dniu: 15 października (1.11.0-1.11.3),
+  16 października (1.11.4-1.11.15, paczki 1.2.0-1.2.6, dane technologies.csv),
+  17 października (1.11.16 / 1.2.7). Każdy wpis 1.11.9+ ma numer paczki,
+  w której wyszedł.
+- Akapit "Numeracja" na początku historii: Iron Admiral X.Y.Z = paczka
+  (instalator, zipy, wydanie GitHub; 1.0 z 10.10, 1.1 z 14.10, od 16.10 każda
+  publikacja ma własny numer od 1.2.0, żeby sprawdzanie aktualizacji mogło
+  porównać wersje), DIP_GG_Fixes X.Y.Z = biblioteka dodatku z własną
+  numeracją, wypisywana w logu gry.
+- Tytuł OPIS_FUNKCJI_PL_EN.txt pokazywał "IRON ADMIRAL 1.1 (DIP_GG_Fixes
+  1.11.0)" - poprawiony na bieżącą wersję.
+- release.ps1: stempel wersji pomija wystąpienia poprzedzone "/ " (wpisy
+  historii) i zakresy "1.2.0-1.2.6".
+Bez zmian w DLL (DIP_GG_Fixes 1.11.16).
+--------------------------------------------------------------------------
+58. DIP_GG_FIXES 1.11.17 — KRYZYS SKARBU ODPALA WG GŁĘBOKOŚCI DŁUGU, DIAGNOSTYKA ZAMÓWIEŃ STOCZNIOWYCH AI — 2026-10-17
+--------------------------------------------------------------------------
+OBSERWACJE (sesja 08:44-09:0x, autozapis kwiecień 1903, 0 wyjątków):
+- Samoaktualizacja z gry potwierdzona dwa razy od początku do końca: okno
+  08:45:03, kliknięcie 08:46:43, "installed Iron Admiral 1.2.7: 1 file(s)
+  updated, 145 unchanged" (i tak samo 1.2.8 o 08:56). Plik .old z
+  poprzedniej próby usunięty przy starcie. Pierwszy fetch VERSION trwał
+  11,4 s.
+- Wielka Brytania: kasa spadła z -188 mln (XII 1901) do -823 mln (IV 1903),
+  dalej zero okrętów, 74 prowincje, wojny z Japonią, Hiszpanią, Chinami,
+  Rosją, Skandynawią, 1904 utraconych transportowców. Kryzys skarbu z 1.11.16
+  nie odpalił, bo licznik "6 miesięcy z ujemną kasą" żył tylko w pamięci i
+  zerował się przy każdym restarcie gry.
+- USA: 1,22 mld kasy (w tym grant balance of power +1 079 mln o 08:55),
+  19 prowincji, 5 projektów, zero okrętów i zero zamówień. Straty: 4 BB,
+  9 CA, 12 CL, 9 TB, 3 okręty oddane Kolumbii; wojny z Hiszpanią, Grecją,
+  Brytanią, Włochami, Rosją. Przy takiej kasie AI powinno budować.
+- Kod CampaignController.BuildNewShips(Player, float) przerywa zamawianie,
+  gdy: aiShipbuilding x Revenue() > kwota do wydania; pula załóg <
+  build_ships_min_crew_pool_amount (1500); tonaż w budowie >=
+  override_shipybuilding_limit (0,9) x ShipbuildingCapacityLimit();
+  StateBudget() / (ai_ship_gdp_ratio (40000) x tonaż floty) < 1;
+  Revenue() x mnożnik roku (fleet_generation_money_min 0,22 ->
+  max 0,10) > Income(). Z zapisu nie da się ustalić, która bramka blokuje
+  USA.
+- Linia "Loaded 1.11.15" w logu była zaszytym tekstem (DLL był 1.11.16).
+
+CO: DIP_GG_Fixes 1.11.17:
+- Kryzys skarbu odpala natychmiast, gdy dług przekracza 12 miesięcy budżetu
+  morskiego (CrisisWhenDebtExceedsMonthsOfBudget, 0 = wyłączone), niezależnie
+  od licznika miesięcy; licznik zostaje jako druga droga.
+- Diagnostyka [Shipyard]: dla każdego mocarstwa AI, które po BuildNewShips
+  nie ma nic w budowie, raz na turę log z kasą, kwotą do wydania, Revenue,
+  Income, StateBudget, tonażem floty, ilorazem budżet/(ratio x tonaż),
+  tonażem w budowie i limitem stoczni, pulą załóg, aiShipbuilding i liczbą
+  projektów - do znalezienia bramki, która blokuje USA i Brytanię.
+- Linia startowa logu czyta wersję z MelonInfo i wypisuje ustawienia kryzysu
+  skarbu.
+STATUS: zainstalowane, do odczytu w następnej sesji ([Treasury] dla
+Brytanii, [Shipyard] dla USA).
+--------------------------------------------------------------------------
+59. DIP_GG_FIXES 1.11.18 — GRANTY BALANCE OF POWER TYLKO DLA WYPŁACALNYCH, ROZBICIE WYDATKÓW W DIAGNOSTYCE — 2026-10-17
+--------------------------------------------------------------------------
+OBSERWACJE (sesja 09:13-09:51, 1.11.17, tury IX 1903 - IV 1904, 0 wyjątków):
+- Diagnostyka [Shipyard] wskazała bramkę, która blokuje zamówienia: gra
+  zamawia okręty tylko, gdy kasa + dochód miesięczny > aiShipbuilding x
+  przychód miesięczny (rezerwa 1,5-2,2 miesiąca przychodu z
+  aiPersonalities.csv). Brytania: kasa 172 mln, dochód -436 mln/mies.,
+  przychód 213 mln -> do wydania -264 mln wobec progu 468 mln. Hiszpania
+  137 mln wobec 219 mln, Chiny 155 mln wobec 480 mln. Pozostałe bramki
+  (stocznie, pula załóg, iloraz budżet/tonaż) nikogo nie blokowały poza
+  Portugalią (pula załóg 715 < 1500).
+- Źródłem dodatniej kasy Brytanii (-823 mln w IV 1903, +172 mln w IX 1903)
+  były granty balance of power: +638, +637, +627 mln w trzech kolejnych
+  przydziałach. W 7 turach granty dostały też USA (+1,08, +1,11, +1,11 mld),
+  Chiny (+0,96, +1,05, +1,07 mld), Francja (+1,44 mld), Hiszpania (+0,42,
+  +0,44 mld), Bizancjum (+0,46 mld), Holandia (+0,14, +0,17 mld).
+- Mimo tego: USA kasa -158 mln dwie tury po grancie 1,1 mld; Brytania 511 ->
+  -22 -> -239 -> -247 -> 511 (kolejny grant), dochód -434...-467 mln/mies.
+  przy zerowej flocie; Bizancjum dochód -147 mln, Chiny -82 mln. Stocznie
+  Brytanii urosły z 98 tys. t (XII 1901) do 210 tys. t pojemności bez ani
+  jednego okrętu. Budżety AI na technikę, szkolenie, transport i stocznie
+  liczą się od CashAndIncome, więc zastrzyk gotówki podnosi wydatki ponad
+  przychód, dochód spada pod zero, kasa znika i bramka zamówień nigdy nie
+  przepuszcza. Granty napędzały pętlę boom-krach zamiast budować floty.
+- Reguła bankruta zadziałała dla Japonii (-39 mln), USA (-158 mln) i
+  Austrii (-9 mln): bez BB/BC, CA/CL/DD/TB x1,6.
+- Bitwa 09:35 (Niemcy vs Austria i Grecja): 11 okrętów austriackich i
+  greckich na uszkodzeniu 1,00, bez kapitulacji i pryzów.
+
+CO: DIP_GG_Fixes 1.11.18:
+- Grant balance of power (BalanceGrantOnlyWhenSolvent=true) trafia tylko do
+  nacji z dochodem >= 0 i jest liczony tak, by wynieść ją tuż nad próg
+  zamówień (aiShipbuilding x przychód + 1 miesiąc przychodu minus kasa i
+  dochód), nie więcej niż dotychczasowe 3 miesiące budżetu; najwyżej raz na
+  6 miesięcy dla tej samej nacji (BalanceGrantCooldownMonths). Odmowa jest
+  logowana: "<nacja>: no emergency appropriations - monthly income -434M is
+  negative".
+- Linia [Shipyard] dla nacji z ujemnym dochodem rozbija wydatki: utrzymanie,
+  budowa, remonty, przebudowy, wcielenia, stocznie, technika, szkolenie,
+  wywiad, transport, straty transportowców, suma, budżet - do nazwania
+  pozycji, która zjada 650 mln/mies. Brytanii bez floty.
+STATUS: zainstalowane; po jednej sesji z rozbiciem wydatków - decyzja o
+ograniczeniu budżetów AI (1.11.19).
+--------------------------------------------------------------------------
+60. DIP_GG_FIXES 1.11.19 — BUDŻET BADAŃ AI RÓWNOWAŻONY DEFICYTEM, BEZ ROZBUDOWY STOCZNI PRZY DEFICYCIE — 2026-10-17
+--------------------------------------------------------------------------
+OBSERWACJE (sesja 10:08-10:17, 1.11.18, tury II-XII 1905, 0 wyjątków):
+- Rozbicie wydatków z 1.11.18 nazwało pozycje: Brytania - przychód 200 mln,
+  straty transportowców 151-275 mln + transport 78 mln miesięcznie, reszta
+  0-1 mln (wojna z pięcioma nacjami bez jednego okrętu eskorty). Przy -1059
+  mln odpalił kryzys skarbu: "Britain (AI) - war loan: cash -1059M -> 2389M,
+  repayment 15% of budget (29.9M/month) for 120 months"; Portugalia tak samo
+  (-81 -> 96 mln). Po pożyczce Brytania znika z listy "nic w budowie" -
+  zaczęła zamawiać. Granty balance of power dla niej odmawiane ("monthly
+  income -475M / -814M is negative").
+- USA - przychód 422 mln, technika 406 mln + rozbudowa stoczni 317 mln ->
+  dochód -384 mln; flota 106 tys. t przy pojemności stoczni 238 tys. t.
+  Rosja: technika 200 z 208 mln przychodu; Bizancjum 96 ze 135 mln. DIP
+  podniósł tech_budget_max do 100 (vanilla 50), a CampaignController.
+  AiTechBudget ustawia Player.techBudget (procent miesięcznego budżetu) od
+  CashAndIncome - AI z gotówką wrzuca niemal cały budżet morski w badania
+  i nie dochodzi do rezerwy zamówień (aiShipbuilding x przychód, dla USA
+  2,93 x 422 = 1,24 mld).
+- Granty po 1.11.18: 7 wypłat (Rosja 761, USA 1255, Włochy 146, Holandia 96,
+  Skandynawia 283, Austria 336 mln), 17 odmów dla nacji z ujemnym dochodem.
+- Rozważany stały limit badań AI (40% budżetu) odrzucony: AI przed boomem
+  trzymało 71-96%, stały limit zwolniłby jego badania o połowę w całej
+  kampanii przy koszcie badań x10.
+
+CO: DIP_GG_Fixes 1.11.19 - zasada: AI wydaje na badania, ile chce, dopóki
+ma nadwyżkę; gdy nadwyżki nie ma, redukuje wydatki do równowagi.
+- AiTechBudgetBalance=true: po CampaignController.AiTechBudget dla mocarstwa
+  AI z ujemnym dochodem budżet badań jest cięty o deficyt (tak, by dochód
+  wrócił do zera), nie niżej niż AiTechBudgetMinPercent (10%). Przy dodatnim
+  dochodzie - bez ingerencji. Log: "<nacja>: deficit 384M/month - research
+  budget cut 96% -> 5%... income now 0M" i "income ... is positive again,
+  research budget ...% left as the AI set it".
+- AiShipyardHeadroom=2.0: mocarstwo AI nie zaczyna rozbudowy stoczni przy
+  ujemnym dochodzie ani gdy pojemność stoczni przekracza 2x tonaż floty
+  (Brytania: 211 tys. t pojemności i zero okrętów); trwająca rozbudowa jest
+  dokańczana. Log: "<nacja>: no shipyard expansion - ...".
+STATUS: zainstalowane; do sprawdzenia, czy USA przy zrównoważonym budżecie
+dochodzą do rezerwy 1,24 mld i zamawiają okręty.
+--------------------------------------------------------------------------
+61. DIP_GG_FIXES 1.11.20 — KOLEJNY ŚRODEK ZARADCZY PRZY GŁĘBOKIM DŁUGU, POZYCJA "OTHER" W DIAGNOSTYCE — 2026-10-17
+--------------------------------------------------------------------------
+OBSERWACJE (sesja 16:25-17:10, 1.11.19, tury XII 1905 - XI 1906, 0 wyjątków):
+- Równoważenie budżetu badań działa co turę na ok. 10 nacjach: Chiny
+  83%->67%, Francja 86%->72%, Rosja 92%->77%, Austria 100%->68%, Holandia
+  100%->63%, Skandynawia 77%->61% - dochód do zera; przywracanie po
+  powrocie na plus (Chiny +5 mln -> AI samo zostawiło 71%, Austria +54 mln
+  -> 40%, Holandia +7 mln -> 60%). Podłoga 10% nie wystarcza, gdy deficyt
+  siedzi w budowie okrętów albo rozbudowie stoczni (USA, Francja, Chiny po
+  grantach) - to zamierzone, bo właśnie na to są pieniądze.
+- Blokady rozbudowy stoczni: Japonia (107 tys. t przy flocie 31 tys.),
+  Rosja (135 tys. przy 62 tys.), USA (260 tys. przy 106 tys.), Brytania,
+  Włochy, Austria, Holandia, Bizancjum, Portugalia (ujemny dochód).
+- Granty balance of power wymiarowane pod próg zamówień: Chiny +817 mln
+  (2,05 x 396 + 396 - 390 = 815), USA +1 321 mln, Rosja +353, Austria +230,
+  Bizancjum +223, Skandynawia +165 mln. Po grancie USA i Chiny zamówiły
+  okręty (zniknęły z listy "nic w budowie"); USA podniosły badania do 98%,
+  równoważenie ścięło je do 10%.
+- Brytania: pożyczka wojenna z VI 1905 (+2 389 mln) poszła na flotę (0 ->
+  31 162 t), ale kasa spadła do -4 241 mln (IX 1906) i -4 501 mln (XI 1906),
+  o 260-460 mln miesięcznie, choć Income() pokazuje -165...-339 mln. Suma
+  pozycji wydatków 300 mln wobec Expenses() 534 mln - 205 mln poza
+  rozbiciem; a kasę piszą w kodzie gry bezpośrednio także
+  CampaignController.CheckBlockade (koszty blokady) i TakeReparation
+  (reparacje po przegranych wojnach) - Brytania w wojnie z pięcioma
+  nacjami, blokowana, przegrywa. Kryzys skarbu nie odpalił ponownie, bo
+  trwająca pożyczka (120 miesięcy) blokowała kolejny środek.
+- Hiszpania zdobyła Hawaje; kasa 10 mln, bez zamówień (73 wobec rezerwy
+  252 mln). Portugalia: flota 0 t, -97 mln.
+
+CO: DIP_GG_Fixes 1.11.20:
+- Trwający środek zaradczy nie blokuje następnego, gdy dług znów przekracza
+  12 miesięcy budżetu (CrisisWhenDebtExceedsMonthsOfBudget) i minęło co
+  najmniej 12 miesięcy od poprzedniego. AI: w wojnie z trwającą pożyczką ->
+  dodruk (inflacja sumuje się, maks. 99%), w pokoju po cięciach -> pożyczka;
+  nowa pożyczka refinansuje starą (licznik 120 miesięcy od nowa).
+- [Shipyard] pokazuje "loan repayment ... (N months left)", "inflation N%",
+  "fleet cuts N months left" oraz "other" = Expenses() minus suma znanych
+  pozycji - do nazwania wydatków poza rozbiciem.
+STATUS: zainstalowane; Brytania powinna w pierwszej turze dostać dodruk
+(-4,5 mld -> 24 miesiące budżetu, inflacja +40%).
+--------------------------------------------------------------------------
+62. DIP_GG_FIXES 1.11.21 — OCHRONA POLA STANU KRYZYSU SKARBU, ŁAGODNIEJSZE SUMOWANIE INFLACJI, KOREKTA ZAPISU — 2026-10-17
+--------------------------------------------------------------------------
+OBSERWACJE (sesja 17:17-17:30, 1.11.20, tury I-V 1907):
+- Drugi środek zaradczy zadziałał: "Britain (AI) - money printing: cash
+  -5182M -> 4644M" i "Portugal (AI) - money printing: cash -92M -> 168M".
+- Błąd: inflacja wyszła 99% i 98% zamiast 40%. Już przed dodrukiem
+  diagnostyka pokazywała u obu "inflation 63%" przy trwającej pożyczce, bez
+  żadnego wcześniejszego dodruku, a u Portugalii wartość spadała o 1 punkt na
+  turę więcej, niż liczy mod. Pole Player.inflation, uznane w 1.11.16 za
+  nieużywane przez grę, jest zmieniane poza modem. Skutek: Brytania po
+  dodruku miała dochód -611 mln/mies. (wcześniej -235 mln) przy wydatkach
+  x1,99.
+- Pozycja "other" u Brytanii: 184 mln/mies. wydatków poza rozbiciem (koszty
+  blokad i reparacje).
+- 5x NullReferenceException w Ui.NewGameUI (konstruktor okrętów, ruch
+  myszy) - kod gry, bez związku z modem i bez skutków.
+
+CO: DIP_GG_Fixes 1.11.21:
+- Mod pamięta wartość zapisaną w polu stanu; gdy w kolejnej turze zastanie
+  inną, loguje "state field changed outside the mod (X -> Y), restored" i
+  przywraca swoją. Przy pierwszym odczycie po wczytaniu gry loguje surowy
+  stan ("loaded state raw ...").
+- Dodruk na istniejącą inflację: max(obecna, 40%) + 20 punktów zamiast sumy
+  do 99%.
+- Korekta zapisu kampanii save_0 (kopia
+  save_0_backup_before_treasury_fix_1.2.13.bin): Brytania 91% -> 40%,
+  Portugalia 94% -> 40% inflacji; pożyczki (96 miesięcy) bez zmian. Zapis
+  wczytany w grze bez błędów.
+STATUS: zainstalowane; obserwacja, kto i o ile zmienia pole stanu.
+--------------------------------------------------------------------------
+63. IRON ADMIRAL 1.2.14 — PACZKI ZIP ZE STANDARDOWYMI ŚCIEŻKAMI, SPRAWDZANIE .NET 6 W INSTALATORZE — 2026-10-18
+--------------------------------------------------------------------------
+ZGŁOSZENIA GRACZY (Steam, 17-18 października):
+- "Pobrałem zip mods only i struktura plików jest zła. Wszystkie pliki są w
+  jednym miejscu i MelonLoader ich nie ładuje. Paczka z Nexusa tak samo."
+- "...wyskakuje mi problem z .NET 6.0 runtime."
+PRZYCZYNA:
+- Skrypt wydania pakował oba zipy przez Compress-Archive z Windows
+  PowerShell 5.1, który zapisuje nazwy wpisów z ukośnikami wstecznymi
+  ("Mods\accuracies.csv"). Specyfikacja ZIP (APPNOTE 4.4.17) wymaga
+  ukośników /; część programów (Linux/Proton, macOS, niektóre narzędzia
+  Windows) traktuje ukośnik wsteczny jako część nazwy i rozpakowuje 150
+  luźnych plików "Mods\..." do jednego folderu - MelonLoader nie widzi
+  wtedy moda. Sprawdzone na zipach 1.2.13: pierwsze wpisy
+  "Mods\accuracies.csv", "Iron_Admiral_1.2.13_Nexus\payload\".
+- MelonLoader 0.6.x działa na .NET 6 (wymaganie: .NET 6.0 Desktop Runtime,
+  strona wydania LavaGang). Instalator tego nie sprawdzał.
+CO:
+- release.ps1 zapisuje zipy przez System.IO.Compression z nazwami wpisów z
+  ukośnikiem / (foldery jako wpisy "nazwa/"). Test na komputerze autora:
+  "t/Mods/", "t/Mods/Sub/", "t/Mods/a.csv", "t/Mods/Sub/b.txt".
+- installer\Install.ps1: sprawdza
+  %ProgramFiles%\dotnet\shared\Microsoft.NETCore.App\6.*; gdy brak,
+  proponuje "winget install Microsoft.DotNet.DesktopRuntime.6" albo podaje
+  link https://dotnet.microsoft.com/download/dotnet/6.0.
+- README_EN/PL: sekcja ROZWIĄZYWANIE PROBLEMÓW (błąd .NET 6, układ
+  Mods_only, powrót do gry bez moda, gdzie jest log); README.md i opisy
+  Steam/Nexus: te same uwagi przy pobieraniu.
+- DIP_GG_Fixes.dll bez zmian (1.11.21).
+STATUS: zipy przebudowane i opublikowane jako Iron Admiral 1.2.14.
+--------------------------------------------------------------------------
+64. IRON ADMIRAL 1.2.15 — SKRYPT INSTALACYJNY W JEDNYM PLIKU, INSTRUKCJA RĘCZNEJ INSTALACJI MELONLOADERA — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO: gracze z paczką Mods_only albo z nieudaną instalacją nie wiedzieli,
+jak zainstalować MelonLoadera i jego środowisko .NET 6 (wątek Steam, 17-18
+października); autor miał ten sam problem na czystym komputerze.
+CO:
+- Install-IronAdmiral.ps1 w głównym folderze repozytorium (i w zipie Nexus),
+  jeden plik do wklejenia w post na forum: sam podnosi uprawnienia; znajduje
+  grę w bibliotekach Steam (albo bierze -GamePath / pyta); przerywa, gdy gra
+  działa; instaluje .NET 6 Desktop Runtime i VC++ Redistributable x64 przez
+  winget (bez wingeta podaje linki); pobiera oficjalny zip MelonLoader 0.6.6
+  x64 i sprawdza SHA-256 (687b8260...3c0db); czyta plik VERSION z GitHuba i
+  pobiera aktualną paczkę Mods_only, sprawdzaną według linii
+  sha256_mods_only; przenosi stary folder Mods do Mods_backup_<data> i
+  kopiuje z paczki tylko folder Mods. Sprawdzone na komputerze autora:
+  skrypt parsuje się, VERSION odczytany, paczka 1.2.14 pobrana ze zgodną
+  sumą, po rozpakowaniu Mods\TweaksAndFixes.dll na miejscu.
+- README_EN/PL i README.md: sekcje SKRYPT INSTALACYJNY W JEDNYM PLIKU i
+  RĘCZNA INSTALACJA MELONLOADERA (linki: dotnet.microsoft.com/download/
+  dotnet/6.0, strona VC++ Redistributable na learn.microsoft.com, wydanie
+  MelonLoader 0.6.6 LavaGang); opisy Steam/Nexus: ta sama instrukcja przy
+  pobieraniu, blok z najważniejszymi nowościami i krótka notka "w testach".
+- DIP_GG_Fixes.dll bez zmian (1.11.21).
+STATUS: opublikowane jako Iron Admiral 1.2.15.
+--------------------------------------------------------------------------
+65. IRON ADMIRAL 1.2.16 (DIP_GG_FIXES 1.11.31) — PRODUKCJA SERYJNA, INFLACJA I KREDYT, PANEL SKARBU, POMOC W GRZE, PORADNIK KAMPANII — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO: w grze podstawowej każdy okręt klasy kosztuje tyle samo i powstaje
+tak samo długo, a pieniądz nie ma wartości w czasie: pożyczki, dodruk,
+reparacje i niewydana gotówka nie wpływają na ceny. Historycznie drogi był
+pierwszy okręt klasy (zmiany projektu, nowe oprzyrządowanie), kolejne
+tańsze i szybsze według krzywej uczenia (Wright 1936; programy takie jak
+brytyjskie niszczyciele typu "Town" czy amerykańskie Fletchery budowane
+dziesiątkami równolegle), puste stocznie brały zlecenia taniej, pełne
+drożej. Duże pożyczki i dodruk napędzały inflację, wierzyciele wyceniali
+wiarygodność kraju, a inflacja zmniejszała realny dług.
+CO - produkcja seryjna (wszystkie państwa, budowa i refity):
+- Prototyp (pierwszy okręt projektu): koszt x1,15, czas x1,10.
+- Prawo serii tylko dla okrętów położonych po ukończeniu okrętu danego
+  projektu; siostry zamówione, gdy prototyp jest jeszcze na pochylni,
+  powstają po cenie i w czasie bazowym. Miesiąc położenia stępki i to, czy
+  prototyp był już w służbie, są zapisywane przy zamówieniu (data zapisana
+  w okręcie przez grę to data projektu, nie stępki); dla okrętów położonych
+  przed tą wersją miesiąc jest szacowany z postępu budowy. Zapis trafia do
+  stanu ekonomii.
+- Krzywa uczenia: koszt 94% na każde podwojenie serii (dolny próg x0,80),
+  czas 90% na podwojenie, nigdy poniżej 2 miesięcy.
+- Partia: dwa lub więcej okrętów projektu położonych w ciągu 6 miesięcy:
+  koszt -5%.
+- Wspólny dok: okręty jednego projektu położone razem, mieszczące się obok
+  siebie w największym doku: czas x m^log2(0,8) (m = liczba mieszczących się
+  razem). Prototyp nie dostaje bonusu partii ani doku.
+- Obłożenie stoczni poniżej 30%: koszt x0,90, czas x0,95; powyżej 90%:
+  koszt x1,10, czas x1,10.
+- Siostry w służbie: utrzymanie -3% za każdą, maksymalnie -15%.
+- 36 miesięcy bez nowego okrętu projektu: kolejny jest znowu prototypem.
+- Przykład (kampania autora, 1910-1911): niszczyciel V-1, bazowo 7 miesięcy;
+  29 sióstr zamówionych razem po wejściu V-1 do służby: czas x0,19-0,29
+  (wszystkie na limicie 2 miesięcy), koszt x0,68-0,80.
+CO - inflacja i kredyt (mocarstwa):
+- Impuls inflacyjny względem gospodarki (PKB = budżet państwa): 0,4 pkt na
+  1% rocznego PKB nadzwyczajnego wpływu (pożyczki, dotacje, reparacje,
+  łupy, sprzedaż), 1,2 pkt dla dodruku; zmiany wydatków działają
+  symetrycznie (0,4 pkt na 1% PKB, zmiana miesięczna).
+- Inflacja podnosi wszystkie wydatki państwa; wraca do poziomu bazowego 1%
+  (6% odległości miesięcznie); badania hamują inflację tylko do poziomu
+  bazowego (malejące zyski), więc deflacja pojawia się tylko przy dużych
+  cięciach wydatków; zakres -15%...300%.
+- Oprocentowanie kredytu = inflacja + marża 2-5 pkt zależna od ratingu
+  (dług / PKB, najgorzej przy 50%; +0,5 deficyt, +0,5 wojna; 15 lat po
+  bankructwie marża maksymalna), +0,1 pkt za każdy punkt inflacji powyżej
+  15%, minimum 0,5%. Ratingi AAA...CCC. Inflacja zmniejsza saldo pożyczki
+  i debet.
+- Niewydana gotówka przynosi inflację minus 1,5 pkt rocznie (nigdy poniżej
+  0). Pierwsza wersja testowa płaciła 150% inflacji; po dodruku przy
+  inflacji 51% dawało to ok. 77% rocznie od wydrukowanych pieniędzy.
+- Badania i rozbudowa stoczni dają wzrost PKB (malejące zyski / względem
+  wielkości rozbudowy); inflacja powyżej 10% i gwałtowne skoki zwiększają
+  niezadowolenie.
+- Kryzys skarbu (pożyczka wojenna, dodruk, cięcia) i dotacje równowagi sił
+  działają w tym samym modelu; stan ekonomii zapisywany osobno dla każdego
+  zapisu gry w UserData\IronAdmiral_Economy (pola skarbu z 1.11.21 są
+  przejmowane).
+CO - informacje w grze:
+- Panel skarbu na mapie kampanii (F8): inflacja i jej przyczyny, ceny,
+  rating i odsetki, pożyczka, oszczędności, wzrost, okręty w budowie ze
+  współczynnikami serii, tabela mocarstw.
+- Okno Finanse: inflacja i straty z inflacji (wiersz ukryty przez DIP jest
+  znowu włączany); miesięczny raport skarbu po każdej turze (OK / bez
+  kolejnych raportów); ostrzeżenia o ważnych zdarzeniach.
+- Rozpoznawanie mapy przez flagi mapy świata (stan gry na mapie kampanii
+  zgłaszał MainMenu, co blokowało też okno kryzysu skarbu gracza).
+- Pomoc w grze: rozdział "Iron Admiral - new mechanics" (help.csv oraz
+  angielski i niemiecki .lng), zarys bez wzorów.
+- GUIDE_EN.md: poradnik kampanii z przykładami z kampanii testowej i
+  zgłoszeń graczy, aktualizowany z każdą wersją.
+- Wszystkie ustawienia w UserData\MelonPreferences.cfg [DIP_GG_Fixes].
+SPRAWDZONE w grze (DIP_GG_Fixes 1.11.24-1.11.31): logi serii dla AI i gracza,
+reguła prototypu, kary za obłożenie (Bizancjum 93%, Skandynawia 95-118%),
+zapis i odczyt stanu ekonomii, panel, okno Finanse, pomoc.
+STATUS: opublikowane jako Iron Admiral 1.2.16.
+--------------------------------------------------------------------------
+66. IRON ADMIRAL 1.2.17 — CZYM JEST INFLACJA: DOPŁATA, NIE POZIOM CEN (DOKUMENTACJA) — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO: w kampanii testowej budżet (PKB) Brytanii wzrósł w dwie tury z
+30,2 do 39,3 mld, a inflacja spadła z 33% do 29%. Pytanie brzmiało, czy PKB
+rośnie razem z inflacją. Nie rośnie: mod traktuje inflację jako dopłatę w
+wysokości bieżącej stopy rocznej do wszystkich wydatków; ceny nie kumulują
+się w trwały poziom cen, a budżet państwa nie jest inflowany (wszystkie
+kwoty w dzisiejszych pieniądzach, model "realny"). Rozważono i odrzucono
+nominalny indeks cen (ceny i budżety trwale rosnące razem): po kilku latach
+wysokiej inflacji wypychałby ceny okrętów i budżety poza skalę, na którą
+gra jest zbudowana, bez zysku dla rozgrywki. Skok budżetu Brytanii pochodzi
+z samej gry (wojna, pokój, odbicie po kryzysie).
+CO: wyjaśnienie dodane do pomocy w grze (rozdział "Inflation, credit and
+growth", angielski i niemiecki .lng) i do GUIDE_EN.md; opisy zaktualizowane.
+DIP_GG_Fixes.dll bez zmian (1.11.31).
+STATUS: opublikowane jako Iron Admiral 1.2.17.
+--------------------------------------------------------------------------
+67. IRON ADMIRAL 1.2.18 (DIP_GG_FIXES 1.11.32) — ROZBUDOWA STOCZNI AI TYLKO PRZY STAŁEJ LUB DUŻEJ NADWYŻCE — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO: reguła z sekcji 60 (bez rozbudowy przy deficycie) sprawdzała
+tylko bieżący miesiąc. W kampanii testowej (październik 1911) Brytania
+miała jeden dodatni miesiąc (+86 mln po ścięciu budżetu badań), od razu
+zaczęła rozbudowę stoczni (ok. 370 mln miesięcznie) i turę później miała
+310 mln deficytu miesięcznie, a gotówka spadała o ok. 300 mln na turę.
+Wcześniej USA płaciły 317 mln miesięcznie za rozbudowę przy budżecie 422 mln.
+CO: mocarstwo AI zaczyna rozbudowę stoczni tylko gdy
+- ma nadwyżkę przez 6 miesięcy z rzędu (AiShipyardSurplusMonths) i gotówkę
+  na pokrycie spodziewanego niedoboru przez całą rozbudowę (spodziewany
+  koszt miesięczny minus nadwyżka, razy czas trwania), albo
+- miesięczna nadwyżka pokrywa 1,25 x spodziewany miesięczny koszt
+  rozbudowy (AiShipyardCostCover).
+Spodziewany koszt i czas są zapamiętywane z ostatniej rozbudowy danego
+państwa; zanim taka się pojawi, przyjmowana jest połowa miesięcznego
+budżetu. Stare ograniczenia zostają (bez rozbudowy przy deficycie i przy
+stoczniach ponad 2 x tonaż floty). Licznik nadwyżek nie jest zapisywany:
+po wczytaniu przez pierwsze 6 miesięcy rozbudowa możliwa tylko przy dużej
+nadwyżce. Log przy odmowie pokazuje nadwyżkę, liczbę miesięcy z rzędu,
+spodziewany koszt i brakującą gotówkę. Gracza to nie dotyczy.
+STATUS: opublikowane jako Iron Admiral 1.2.18.
+--------------------------------------------------------------------------
+68. IRON ADMIRAL 1.2.19 (DIP_GG_FIXES 1.11.36) — REFITY ZLECONE RAZEM, BEZ CZĘŚCI OKRĘTÓW NA MAPIE, PRZERWA W SERII OD DATY UKOŃCZENIA, DIAGNOSTYKA WOJEN — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO / CO (wszystko z kampanii testowej autora, październik-listopad 1911):
+- Refity zlecone w tym samym miesiącu liczyły się wszystkie jako prototyp
+  (trzy pancerniki jednego projektu refitu: każdy koszt x1,15, czas x1,10),
+  bo okręty z równym postępem nigdy nie były "wcześniejsze" od siebie.
+  Równy postęp jest teraz porządkowany jak przy budowie: jeden prototyp,
+  reszta po cenie i w czasie bazowym (potwierdzone w grze: refity 3-5
+  pancerników na projekt, jeden #1, pozostałe #2-#5).
+- Po ekranie refitu na mapie świata pojawiały się wieże, lufy i inne części
+  okrętów aż do restartu gry. Gdy otwarty jest konstruktor lub ekran
+  refitu, mod nie wywołuje już funkcji czasu budowy gry dla innych okrętów
+  (korzysta z własnego zapisu daty stępki albo z daty okrętu).
+- Reguła "36 miesięcy bez nowego okrętu projektu: kolejny jest prototypem"
+  liczyła przerwę od daty projektu ukończonych sióstr, więc długo budowane
+  klasy zaczynały od prototypu (Japonia: torpedowiec typu Tsubame przy 15
+  siostrach w służbie z kosztem x1,15; Francja: pancernik typu Charles
+  Martel). Przerwa liczy się teraz od ukończenia ostatniej siostry.
+- Diagnostyka wojen: po każdej turze log podaje dla każdego mocarstwa jego
+  stosunek do gracza, wojnę / sojusz / prawie wojnę / wysokie napięcie /
+  pokój, siłę państwa i floty względem gracza, gotówkę, dochód i liczbę
+  prowadzonych wojen - żeby ustalić, dlaczego mocarstwa AI ze stosunkami
+  bliskimi -100 nie wypowiadają wojny.
+STATUS: opublikowane jako Iron Admiral 1.2.19.
+--------------------------------------------------------------------------
+69. IRON ADMIRAL 1.2.20 (DIP_GG_FIXES 1.11.38) — WOJNY KOALICYJNE PRZECIW DOMINUJĄCEMU MOCARSTWU, BEZ PROJEKTÓW AI BEZ MOŻLIWOŚCI BUDOWY — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO: w kampanii testowej (1913-1914) Niemcy miały stosunki -99 z prawie
+wszystkimi mocarstwami i nikt nie wypowiadał wojny. Diagnostyka wojen
+(sekcja 68) pokazała przyczynę: każde wrogie mocarstwo osobno miało najwyżej
+połowę floty niemieckiej (USA x0,42-0,51, Brytania x0,33-0,52, Japonia
+x0,34, Włochy x0,25), a gra trzyma stosunki na -99, dopóki państwo nie uzna
+wojny za opłacalną; razem miały ok. 1,1-1,6x. Historycznie dominująca potęga
+morska stawała wobec koalicji (brytyjska polityka równowagi sił, Ententa
+przeciw Niemcom).
+CO - wojny koalicyjne (każde państwo, gracz i AI):
+- Wrogowie celu: mocarstwa AI w stanie "prawie wojna" ze stosunkiem nie
+  wyższym niż -90 (CoalitionAttitude) oraz te, które już z nim walczą.
+- Cel musi dominować: jego flota jest silniejsza od floty każdego wroga z
+  osobna, a wrogowie razem mają co najmniej 1,5x jego floty
+  (CoalitionPowerRatio).
+- Gdy nikt jeszcze nie walczy z celem, najsilniejszy uprawniony członek
+  wypowiada wojnę z szansą 25% na turę (CoalitionStartChance); gdy któryś
+  już walczy, każdy pozostały uprawniony dołącza z szansą 50% na turę
+  (CoalitionJoinChance).
+- Uprawnieni: tylko AI (gracz decyduje o swoich wojnach), gotówka nie
+  poniżej zera, bez znaku bankructwa, mniej niż 3 wojny (CoalitionMaxWars).
+- Wojna zaczyna się przez zmianę stosunków w grze; gdy gra trzyma stosunek
+  na -99, mod ustawia -100 bezpośrednio. Potwierdzone w grze: gra i
+  TweaksAndFixes traktują takie wojny jak wojny (sprawdzanie wojny, rozmowy
+  pokojowe).
+- Pierwsza wersja 1.11.37 nie miała warunku dominacji i rzucała mocarstwa
+  AI na słabą Holandię (koalicja x140-x207 jej floty); 1.11.38 go dodaje.
+CO - projekty AI: państwo AI nie generuje w danej turze nowych projektów,
+gdy nie ma portów, ma gotówkę poniżej zera, nie ma mocy stoczniowych albo
+ma pełne stocznie (AiDesignOnlyWhenBuildable); projekty na starcie
+kampanii bez zmian. Log: "[Design] <państwo>: no new ship designs - <powód>"
+(potwierdzone: Skandynawia, 84 469 z 73 249 t w budowie).
+Log: "[War] coalition against <cel> ready (...)" oraz "[War] <państwo>
+leads / joins ... war: True".
+STATUS: opublikowane jako Iron Admiral 1.2.20.
+--------------------------------------------------------------------------
+70. IRON ADMIRAL 1.2.21 (DIP_GG_FIXES 1.11.40) — REFITY OKRĘTÓW PONAD LIMITAMI TRAKTATOWYMI, OSIĄGALNE SZARŻE TORPEDOWE, BEZ BEZNADZIEJNEGO SKRACANIA DYSTANSU, ZYGZAK — 2026-10-18
+--------------------------------------------------------------------------
+DLACZEGO - refity: w kampanii testowej (Niemcy, 1916) pancerniki zbudowane
+przed limitami traktatu waszyngtońskiego przekraczały tonaż traktatowy i nie
+dało się ich w ogóle zmodernizować: projekt refitu był sprawdzany wobec
+limitu traktatowego jak nowy okręt. Sam traktat (1922, rozdz. II cz. 3
+sekcja I(d)) pozwalał istniejącym okrętom liniowym dodać do 3000 t na
+obronę przeciwlotniczą, przeciwtorpedową (bąble) i pancerz pokładowy.
+CO - refity: dla projektu refitu limit tonażu wynosi tonaż okrętu przed
+refitem plus 3000 t (RefitTreatyAllowanceTons), nigdy powyżej maksimum
+kadłuba; nowe okręty dalej podlegają limitowi traktatowemu. Log:
+"[Refit] <okręt>: refit tonnage limit X t -> Y t". 0 = vanilla.
+DLACZEGO - AI w bitwie (bitwa z lutego 1916, 3 niemieckie pancerniki przeciw
+40 okrętom USA, analiza logu):
+- 20 szarż torpedowych, kilka niemożliwych: CL Omaha szarżowała z 14,6 km
+  z torpedami na 1,6 km przy prędkości 4,3 wobec 12,1; DD Tolman z 8,7 km z
+  torpedami na 1,7 km. Dywizja, która nie mogła uciec, od razu szarżowała,
+  nie sprawdzając, czy dopłynie do celu.
+- 19 prób skracania dystansu przez krążowniki i pancernik z przebiciem
+  76-466 mm wobec pasa 634 mm; każda kończyła się "still cannot penetrate,
+  still outranged" - okręty tylko wpływały pod ogień.
+CO - AI w bitwie:
+- Zasięg szarży: dywizja, która nie może uciec, zaczyna szarżę torpedową
+  tylko gdy cel jest w odległości startu szarży x1,5 (ChargeReachFactor)
+  albo gdy jest szybsza od celu; w przeciwnym razie walczy z dział. Log:
+  "charge on <cel> not feasible (...)".
+- Bez beznadziejnego skracania dystansu: przed podejściem przebicie jest
+  sprawdzane na najmniejszej planowanej odległości (zasięg własnych dział x
+  CloseInStopRangeFactor); gdy pasa nie da się przebić nawet tam, okręt nie
+  podchodzi (CloseInOnlyIfPenetrates). Log: "cannot penetrate <cel> even at
+  X m".
+- Zygzak (EvasiveManeuvers): podczas szarży torpedowej (do 1,3x odległości
+  odpalenia torped) i podczas skracania dystansu poza zasięgiem własnych
+  dział lub bez przebicia dywizje AI zmieniają kurs na przemian o +-30
+  stopni (EvasiveAngle) w odcinkach ok. 25 s, losowo +-30%
+  (EvasiveLegSeconds). Model celności gry karze ogień do skręcającego celu
+  (params.csv acc_turning_target -0,5 przy 2,5 st./s), ale jeszcze mocniej
+  ogień samego skręcającego okrętu (acc_turning_self -0,8), dlatego zygzak
+  działa tylko wtedy, gdy własne działa i tak nie są skuteczne. Końcowe
+  podejście do odległości odpalenia torped jest proste. Log: "evasive
+  zigzag +-30 deg while charging / closing in".
+STATUS: opublikowane jako Iron Admiral 1.2.21; potwierdzenie w grze limitu
+refitu i zmian w bitwie w toku.
+--------------------------------------------------------------------------
+71. IRON ADMIRAL 1.2.22 (DIP_GG_FIXES 1.11.41) — PANEL USTAWIEŃ W GRZE — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO: gracze pytali o AI bitewne, załogi i pryzy bez warstwy
+ekonomicznej. Każdą mechanikę dało się już wyłączyć, ale tylko przez
+edycję UserData/MelonPreferences.cfg, którego wielu graczy nigdy nie
+otwiera.
+CO: panel ustawień w grze, otwierany i zamykany klawiszem F10
+(SettingsPanelKey) lub Esc, w menu głównym, na mapie kampanii i w bitwie:
+- każda opcja włącz/wyłącz moda (38 w tej wersji) w grupach: Battle AI,
+  Crews and prizes, Campaign AI, Economy, Diplomacy, Information and
+  updates; przy każdej przełącznik ON/OFF i opis;
+- kliknięcie zmienia wartość od razu i zapisuje MelonPreferences.cfg;
+  opcje bitewne działają od następnej decyzji AI, kampanijne od następnej
+  tury; opcje sprawdzania aktualizacji po restarcie gry (oznaczone);
+- "All in this group: defaults" przywraca domyślne wartości otwartej grupy;
+- opcje są czytane z samej kategorii ustawień, więc nowe opcje pojawiają
+  się w panelu automatycznie (nieznane w grupie "Other");
+- na czas otwarcia panelu obsługa interfejsu gry jest wstrzymana, więc
+  kliknięcia nie trafiają w mapę ani menu; rysowanie tymi samymi prostymi
+  polami IMGUI co panel skarbu, kliknięcia sprawdza mod.
+Dokładne strojenie liczb (progi, szanse, mnożniki) zostaje w pliku
+konfiguracyjnym. Pomoc w grze: wpis o ustawieniach wskazuje teraz F10.
+Log: "[Settings] panel opened / closed", "[Settings] <opcja> = on/off -
+saved".
+STATUS: opublikowane jako Iron Admiral 1.2.22; potwierdzenie w grze w toku.
+--------------------------------------------------------------------------
+72. IRON ADMIRAL 1.2.23 (DIP_GG_FIXES 1.11.49) — ZMASOWANY ATAK TORPEDOWY, TARANOWANIE, ODWRÓT BEZRADNYCH PANCERNIKÓW, MISJE UCIECZKI, ZWROT OD TORPED, HISTORYCZNE DANE ARTYLERII — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO - AI bitewne: pojedynczy niszczyciel czy lekki krążownik, który
+nie dopłynie żywy na dystans odpalenia torped, słusznie nie szarżuje
+(sekcja 70), ale cała flotylla atakująca naraz to co innego: przeciwnik
+nie zdąży zatopić wszystkich, zanim część dojdzie na dystans odpalenia -
+na tym opierały się zmasowane ataki niszczycieli w I wojnie światowej.
+Brakowało też logiki na drugim końcu skali: pancernik AI, który nie mógł
+przebić przeciwnika nawet z bliska, po prostu tkwił w bitwie, a zespół,
+którego zadaniem była ucieczka, walczył do ostatniego okrętu.
+CO - AI bitewne (tylko AI, okręty gracza bez zmian):
+- Zmasowany atak torpedowy (FleetTorpedoAttack): gdy przeciwnik ma na
+  wodzie więcej pancerników i krążowników liniowych niż strona AI, wszystkie
+  dywizje torpedowe AI ruszają naraz na jego okręty liniowe, bez względu na
+  dystans; szarża nadal kończy się przy ciężkich uszkodzeniach albo po
+  wystrzelaniu torped. Log: "massed torpedo attack ON for <nacja>: enemy
+  battleships/battlecruisers X vs own Y", "<okręt>: massed torpedo attack -
+  charges ...". Widoczne w bitwie z 19 października 1916 (4 niemieckie
+  pancerniki przeciw 9 lekkim krążownikom USA): ruszyły wszystkie
+  krążowniki, dwa zostały przejęte jako pryzy.
+- Taranowanie (Ramming, RamRange 2000 m): lekki okręt AI bez torped, który
+  nie może uciec albo bierze udział w zmasowanym ataku, kieruje się w
+  najbliższy widoczny okręt wroga w zasięgu taranowania, celując nieco przed
+  niego. Log: "<okręt> rams <cel> at X m".
+- Odwrót bezradnych pancerników (CapitalEscapeWhenHopeless): pancernik lub
+  krążownik liniowy AI, który nie przebije celu nawet z najbliższego
+  planowanego dystansu (sekcja 70), wycofuje się, gdy może przetrwać bitwę -
+  jest szybszy od każdego widocznego wroga albo żaden widoczny wróg nie
+  przebije jego pasa. Odwrót oparty na pancerzu nie jest cofany przez
+  zasadę "nie ucieknie - walczy". Log: "cannot hurt <cel> and can survive
+  the battle (...) - retreats to save the ship".
+- Misje ucieczki (EscapeMissionLogic, EscapeBattleTypes = escape_taskforce):
+  w typach bitew, w których zadaniem strony broniącej się jest ucieczka,
+  nie ma zmasowanego ataku; dywizja szybsza od pościgu wycofuje się,
+  dywizja, która nie ucieknie, rozpada się na pojedyncze okręty uciekające
+  w różnych kierunkach (wachlarz do 75 stopni od kierunku "od wroga"), żeby
+  część sił się wyrwała - tak jak dowódca rozprasza zespół, który nie
+  ucieknie pościgowi. Ta zasada ma pierwszeństwo przed innymi regułami AI.
+  Log: "escape mission - ... retreats instead of attacking", "... the
+  division scatters". Bezpośrednio po bitwie z 19 października 1916: w
+  bitwie "Task Force fails to escape" cały zespół krążowników USA ruszył do
+  szarży z ponad 30 km.
+- Zwrot od torped (TorpedoTurnAway, TorpedoTurnAwayRange 4000 m,
+  TorpedoTurnAwaySeconds 45 s): dywizja AI, która sama nie szarżuje i widzi
+  ślady torped wroga przechodzące w odległości do 500 m od któregoś z jej
+  okrętów, skręca równolegle do nich (czesanie śladów torped, standardowa
+  odpowiedź Grand Fleet pod Jutlandią). Log: "N enemy torpedo track(s)
+  sighted ... division turns away".
+- Panel ustawień (sekcja 71): otwarcie panelu nie wyłącza już systemu
+  zdarzeń gry; kamera kampanii z TweaksAndFixes odczytuje go co klatkę i
+  rzucała błąd w każdej klatce, gdy panel był otwarty.
+- Log: zmasowana szarża ma wpis "massed attack" zamiast nic nieznaczącego
+  dystansu startu.
+DLACZEGO - dane: porównanie z danymi dział NavWeaps i z tabelami rykoszetów
+Okuna.
+CO - dane:
+- Pociski SAPC (technologies.csv projectile_shell_ia_sapc, components.csv
+  ap_6, 1925): półprzeciwpancerne z czepcem - więcej materiału wybuchowego i
+  obrażeń (ap_damage +50, ap_fire +12), mniejsza przebijalność (-20), modyfikatory
+  kątów rykoszetu 10 / 25 i krótszy zapalnik (-0,5); nazwy w
+  English.lng i German.lng.
+- Szybkostrzelność (guns.csv firerate wg generacji), wg NavWeaps: 6" gen. 1
+  4 -> 5; 8" gen. 4-5 5 / 5,5 -> 4; 11" gen. 2-4 2,07 / 2,45 / 2,85 -> 3
+  (niemieckie 28 cm SK L/45 i L/50 z lat 1907-1913: nominalnie 3 strzały na
+  minutę); 12" gen. 5 3,35 -> 3,0; 14" gen. 4-5 2,1 / 2,5 -> 2,0; 16" gen.
+  3-4 1,72 / 1,95 -> 1,5.
+- Rykoszety (params.csv): ricochet_angle_from 30 -> 45, ricochet_angle_to
+  50 -> 80, ricochet_chance 55 -> 100 - wg modelu Okuna (M79): pociski bez
+  czepca wchodzą w obszar rykoszetu powyżej 45 stopni i zawsze odbijają
+  się powyżej 80 stopni.
+- Działa pomocnicze niszczycieli (shipTypes.csv dd): zakres kalibru
+  pomocniczego 1-2" (było 2-2) i ai_max_caliber_sec(2) (było 0), więc
+  projekty niszczycieli AI dostają lekkie działa pomocnicze.
+CO - diagnostyka: diagnostyka pancerza w logu (ArmorDiagnostics, tylko log):
+funkcje przebijalności gry zwracają tę samą wartość przy każdym kącie
+ustawienia celu (0-90 stopni), więc kąt nie zmniejsza przebicia; trafienia
+w pokład występują (szansa trafienia w burtę 81% przy 0-15 stopniach,
+spadająca do 26-39% przy 45-75 stopniach w pierwszej zmierzonej bitwie); podsumowanie bitwy "[Armor]
+battle summary". Licznik typów trafień liczy też wywołania z interfejsu i
+nie jest liczbą rzeczywistych trafień.
+CO - sprawdzanie zgodności save'ów: zbudowane w 1.11.42 i wycofane w
+1.11.46. Jego punkty zaczepienia przy wczytywaniu każdego rekordu okrętu
+(Ship.FromStore, Player.FromStore) powodowały, że żaden rekord okrętu się
+nie wczytywał, nawet gdy nic nie zmieniały; narzędzie pozostaje wyłączone
+do czasu przebudowy na innym punkcie zaczepienia. Po jego usunięciu same
+save'y nie były uszkodzone.
+STATUS: opublikowane jako Iron Admiral 1.2.23; zmasowany atak potwierdzony
+w grze, taranowanie, odwrót pancerników, logika misji ucieczki i zwrot od
+torped czekają na potwierdzenie w bitwie.
+--------------------------------------------------------------------------
+73. IRON ADMIRAL 1.2.24 (DIP_GG_FIXES 1.11.50) — TAKTYKA AI WG WIELKOŚCI OKRĘTÓW, PODDANE OKRĘTY DLA ZWYCIĘZCY BITWY, POPRAWKI PRODUKCJI SERYJNEJ — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO - AI w bitwie: bitwa z 19 października 1916 (Coastal Raid,
+1 niemiecki krążownik pancerny i 1 niszczyciel przeciw 1 skandynawskiemu
+krążownikowi pancernemu, 4 lekkim krążownikom i transportowcowi) pokazała,
+że zmasowany atak, cele torpedowe i odwrót okrętu, który nie może zaszkodzić
+wrogowi, zależały od obecności pancerników. Bez pancerników po żadnej ze
+stron reguły nic nie robiły, choć to samo rozumowanie dotyczy każdej floty.
+CO - AI w bitwie (tylko AI):
+- Zmasowany atak torpedowy (FleetTorpedoAttack): włącza się, gdy tonaż
+  bojowy wroga w bitwie (bez transportowców) przewyższa własny
+  (MassAttackStrengthRatio 1,0), zamiast liczenia pancerników i krążowników
+  liniowych. Log: "massed torpedo attack ON for <nacja>: enemy combat
+  tonnage X t vs own Y t".
+- Cele torpedowe: okręty torpedowe szarżują na okręty ciężkie lub każdego
+  wroga co najmniej 1,5 raza większego od siebie (TorpedoTargetSizeRatio) -
+  niszczyciele atakują lekkie krążowniki, lekkie krążowniki transportowce.
+- Odwrót okrętu, który nie może zaszkodzić wrogowi
+  (CapitalEscapeWhenHopeless): dotyczy głównych okrętów strony - pancerników,
+  krążowników liniowych i każdego innego nie-lekkiego okrętu o tonażu co
+  najmniej 75% największego własnego okrętu w bitwie (MainShipSizeRatio).
+  Bez pancerników tę rolę przejmują krążowniki pancerne.
+DLACZEGO - pryzy: poddany okręt zawsze trafiał do strony przeciwnej, nawet
+gdy jego strona wygrała bitwę; w tej samej bitwie poddany niemiecki
+niszczyciel przepadł, choć zespół skandynawski został rozbity.
+CO - pryzy (SurrenderedShipsToBattleWinner): poddane okręty trafiają do
+strony, która wygrała bitwę (zwycięzca wg gry, a gdy go brak - strona
+z większą liczbą punktów zwycięstwa). Okręt, którego strona wygrała, wraca do
+właściciela i idzie do naprawy z takim uszkodzeniem jak pryz i minimalną
+załogą, z zachowanym wyszkoleniem. Okręt strony przegranej jest przejmowany
+jak dotąd. Przy remisie obowiązuje dotychczasowa zasada. Log: "[Capture] ...
+surrendered but <nacja> won the battle (...) - ship returns to its owner".
+DLACZEGO - produkcja seryjna: 13 krążowników jednego typu zamówionych w jednej
+sesji zalogowano jako drugi okręt serii bez partii i wspólnego doku, a 6
+z nich zezłomowano przed ukończeniem.
+CO - produkcja seryjna:
+- Okręt zezłomowany lub zatopiony przed ukończeniem nie liczy się już do
+  serii (krzywa uczenia, partia, wspólny dok).
+- Wpis serii okrętu jest logowany ponownie przy każdej zmianie numeru
+  w serii, partii, wspólnego doku lub progu obłożenia stoczni; zamówienia
+  złożone w jednej sesji liczą się razem na koniec tury.
+- Potwierdzone w grze: floty AI zamawiające w tej samej turze dostają
+  krzywą uczenia, rabat partii i czas wspólnego doku (np. 7 niszczycieli
+  w jednym doku).
+POTWIERDZONE w grze (sekcja 72): zwrot od torped (skandynawski krążownik
+pancerny, ślady w odległości 57 m i 231 m); wolne okręty opuszczające
+dywizjon i walczące, gdy nie mogą uciec; szarże przerywane przy
+uszkodzeniach.
+STATUS: opublikowane jako Iron Admiral 1.2.24; taktyka wg wielkości,
+zwrot poddanych okrętów i poprawki serii czekają na potwierdzenie w grze.
+--------------------------------------------------------------------------
+74. IRON ADMIRAL 1.2.25 (DIP_GG_FIXES 1.11.51) — ZMASOWANY ATAK TYLKO PRZY DOSTATECZNEJ LICZBIE OKRĘTÓW TORPEDOWYCH, ODWRÓT PRZY PRZEWADZE WROGA — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO - AI w bitwie: w bitwie z 19 października 1916 (Port Strike,
+3 niemieckie pancerniki przeciw 1 skandynawskiemu krążownikowi pancernemu,
+1 niszczycielowi i 2 torpedowcom) zmasowany atak włączył się, bo siły
+niemieckie były dużo silniejsze, i skandynawski niszczyciel oraz torpedowce
+szarżowały z 25-28 km. Zmasowany atak działa, bo część dużej flotylli się
+przebija; 3 małe okręty przeciw 3 pancernikom nie mają na to szans.
+Krążownik pancerny, który nie przebijał niemieckiego pasa, nie miał jak się
+wycofać, i nikt nie próbował opuścić bitwy przegranej od początku.
+CO - AI w bitwie (tylko AI):
+- Zmasowany atak torpedowy (FleetTorpedoAttack): oprócz przewagi wroga
+  w tonażu bojowym strona potrzebuje teraz co najmniej 3 okrętów torpedowych
+  na każdy cel wroga (MassAttackPerTarget); celami są okręty ciężkie i okręty
+  co najmniej 1,5 raza większe od jej najmniejszego okrętu torpedowego
+  (TorpedoTargetSizeRatio). Decyduje liczba okrętów, nie tonaż. Log:
+  "massed torpedo attack ON/off for <nacja>: ..., N torpedo craft vs M
+  targets (needed 3 per target)".
+- Odwrót przy przewadze wroga (WithdrawWhenOutmatched): gdy wróg jest
+  silniejszy, a okrętów torpedowych jest za mało na zmasowany atak, każdy
+  dywizjon AI szybszy od wszystkich widocznych wrogów albo taki, którego
+  żaden widoczny wróg nie przebija, wycofuje się. Wolniejsze walczą dalej
+  (szarże wg zasięgu i prędkości, taran po wystrzelaniu torped). Log: "enemy
+  force too strong and too few torpedo craft for a massed attack -
+  withdraws (...)".
+STATUS: opublikowane jako Iron Admiral 1.2.25; czeka na potwierdzenie
+w bitwie.
+--------------------------------------------------------------------------
+75. IRON ADMIRAL 1.2.26 (DIP_GG_FIXES 1.11.52) — PRODUKCJA SERYJNA ZARAZ PO WCZYTANIU KAMPANII — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO: log z 19 października 2026 (16:19) pokazał 7 krążowników typu
+Kormoran z trwającej serii jako "prototype not finished yet - base cost and
+time" przez pierwsze sekundy po wczytaniu kampanii, a 4 sekundy później
+z prawidłowymi efektami serii (partia, 7 w jednym doku). Seria była liczona,
+zanim odczytano zapisane daty położenia stępki, więc miesiąc położenia
+szacowano z postępu budowy i wypadał przed ukończeniem prototypu.
+CO: efekty serii są liczone dopiero po odczytaniu zapisanego stanu ekonomii
+kampanii (z datami położenia stępki); do tego czasu obowiązuje koszt i czas
+z gry, nic nie jest zapamiętywane ani logowane.
+POTWIERDZONE w grze (sekcja 73): 7 krążowników jednego typu zamówionych
+razem po wejściu prototypu do służby - rabat partii, 7 w jednym doku, koszt
+x0,79-0,89, czas x0,39-0,48 zależnie od miejsca w serii; logika misji
+ucieczki: każdy okręt skandynawskiego zespołu wycofał się zamiast atakować.
+STATUS: opublikowane jako Iron Admiral 1.2.26; czeka na potwierdzenie po
+następnym wczytaniu kampanii.
+--------------------------------------------------------------------------
+76. IRON ADMIRAL 1.2.27 (DIP_GG_FIXES 1.11.53) — REFIT PONAD LIMITEM TRAKTATOWYM DA SIĘ ZAPISAĆ — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO: w kampanii z 19 października 2026 refitu niemieckiego pancernika
+o wyporności 55 690 t (typ Hildebrand) nie dało się zapisać przy limicie
+traktatowym 35 000 t. Sekcja 70 podnosiła maksymalny tonaż okrętu na czas
+refitu (log: 55 690 t -> 58 690 t), ale sprawdzenie przy zapisie w ekranie
+refitu porównuje projekt z traktatowym limitem tonażu gracza dla typu okrętu
+(Player.TonnageLimit), który zostawał na 35 000 t.
+CO: na ekranie refitu traktatowy limit gracza dla typu refitowanego okrętu
+jest podnoszony do tej samej wartości co maksimum okrętu - jego tonaż plus
+dodatek na modernizację (RefitTreatyAllowanceTons, 3000 t), nigdy ponad
+maksimum kadłuba. Tylko gdy w edytorze otwarty jest projekt refitu; nowe
+projekty podlegają limitowi traktatowemu. Log: "[Refit] <okręt>: treaty limit
+for bb 35000 t -> 58690 t for this refit".
+POTWIERDZONE w grze (sekcje 74-75): misja ucieczki - skandynawski zespół
+wycofywał się, dopóki pościg nie był w zasięgu, a gdy niemieckie pancerniki
+się zbliżyły, każdy okręt uciekał osobno w innym kierunku (-50, +75 i 0
+stopni); produkcja seryjna po wczytaniu kampanii - pierwszy wpis serii pojawił
+się po odczytaniu stanu ekonomii i od razu był poprawny (partia, 7 w jednym
+doku).
+STATUS: opublikowane jako Iron Admiral 1.2.27; zapis refitu czeka na
+potwierdzenie w grze.
+--------------------------------------------------------------------------
+77. IRON ADMIRAL 1.2.28 (DIP_GG_FIXES 1.11.54) — REFIT PONAD LIMITEM TRAKTATOWYM: PROJEKT OTWARTY W EDYTORZE — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO: z 1.11.53 refitu pancernika o wyporności 55 690 t nadal nie dało
+się zapisać. Log (18:14) pokazał podniesiony limit dla projektu refitu
+otwartego najpierw ("treaty limit for bb 35000 t -> 58690 t"), po czym gra
+zamknęła i ponownie otworzyła edytor z nowym projektem refitu ("Hildebrand
+(Feb. 1918)"); sprawdzenie przy zapisie tego projektu odbyło się z limitem
+35 000 t ("Design invalid: Can not build: Above displacement limit for BB:
+35,000 t"). Mod znał tylko projekt refitu widziany wcześniej, a każdy inny
+okręt sprawdzany w tle go kasował.
+CO: podniesiony limit traktatowy dotyczy okrętu otwartego w danej chwili
+w edytorze (PlayerController.Ship), gdy jest projektem refitu tego samego
+typu: jego tonaż przy pierwszym odczycie plus dodatek na modernizację
+(3000 t), nigdy ponad maksimum kadłuba. Nowe projekty podlegają limitowi
+traktatu.
+STATUS: opublikowane jako Iron Admiral 1.2.28; zapis refitu czeka na
+potwierdzenie w grze.
+--------------------------------------------------------------------------
+78. IRON ADMIRAL 1.2.29 (DIP_GG_FIXES 1.11.56) — REFIT PONAD LIMITEM TRAKTATOWYM ZAPISANY (POTWIERDZONE) — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO: 1.11.54 nadal nie pozwalało zapisać refitu. Edytor decyduje, czy
+projekt da się zbudować, przez PlayerController.CanBuildShipsFromDesign
+(log 18:36: powód "tonnage" dla projektu refitu o wyporności 55 690 t);
+przycisk zapisu czyta ten wynik (TweaksAndFixes loguje "Saving ship: ... |
+False / Design invalid: Can not build: Above displacement limit for BB:
+35,000 t").
+CO: gdy CanBuildShipsFromDesign / CanBuildFromDesignOnInit odrzucają projekt
+refitu, jedynym powodem jest limit wyporności, a refit mieści się w tonażu
+okrętu plus dodatek na modernizację (3000 t, nigdy ponad maksimum kadłuba),
+projekt jest dopuszczany. Objęty jest też przycisk zapisu w edytorze. Nowe
+projekty podlegają limitowi traktatu. Log: "[Refit] <okręt>: refit of N t
+allowed above the treaty limit (allowance up to M t)".
+POTWIERDZONE w grze (19 października 2026, 18:58): refit pancernika typu
+Hildebrand (55 690 t, limit traktatowy 35 000 t) został zapisany ("Saving
+ship: BB Hildebrand (Mar. 1918) | True").
+STATUS: opublikowane jako Iron Admiral 1.2.29; potwierdzone w grze.
+--------------------------------------------------------------------------
+79. IRON ADMIRAL 1.2.30 (DIP_GG_FIXES 1.11.57) — POWSTANIA W ZAJĘTYCH PROWINCJACH RDZENNYCH, DECYZJA O STŁUMIENIU — 2026-10-19
+--------------------------------------------------------------------------
+DLACZEGO: mocarstwo, które podbiło serce innego (np. Francja Włochy),
+zatrzymywało je na zawsze. Historycznie prowincje zamieszkane przez inny
+wielki naród trudno było utrzymać po wojnie, a duży naród mógł utrzymać
+małego sąsiada (Niemcy mogły kontrolować Belgię czy Holandię, odwrotnie
+nie).
+CO - rdzenie narodowe: historyczna lista prowincji rdzennych około
+1890-1914 (flaga isHome z gry obejmuje kolonie i ziemie innych narodowości):
+Wielka Brytania (Anglia x4, Szkocja, Walia, Irlandia Północna, Szetlandy),
+Francja (północ, południe, zachód, Korsyka), Niemcy (wschód, zachód,
+południe, Prusy, Helgoland), Włochy (wszystkie 7), Austro-Węgry (Austria,
+Węgry), Rosja (centralna, północna, południowa Rosja, Syberia x3, Daleki
+Wschód, Krym; Ukraina i Białoruś niewliczone), Japonia (wszystkie 7), USA
+(6 prowincji kontynentalnych), Hiszpania (północ, południe, zachód, Baleary,
+Kanary), Chiny (centralne, wschodnie, północne, południowe,
+północno-wschodnie, Liaotung, Mandżuria, Peskadory), Portugalia (Portugalia,
+Madera, Azory), Holandia, Skandynawia (Dania x2, Szwecja x2, Norwegia x2),
+Cesarstwo Bizantyjskie (Grecja x2, Kreta, Dodekanez, Bosfor, Dardanele;
+Anatolia niewliczona).
+CO - powstania (CoreProvincesIndependence): bunt z gry, wzmocniony. W czasie
+pokoju (brak wojny okupanta z narodem prowincji; gdy naród zlikwidowano -
+okupant w pokoju) szansa buntu zajętej prowincji rdzennej rośnie przez 12
+miesięcy (CoreRevoltRampMonths) maksymalnie o 25 (CoreRevoltBonus) razy
+r/(r+0,5), gdzie r to ludność rdzenia narodu prowincji przez ludność rdzenia
+okupanta: ok. +17 przy równej ludności, +12,5 przy połowie, +4 przy jednej
+dziesiątej (wartość z gry dla prowincji macierzystych ok. 2,5). W czasie
+wojny obowiązuje wartość z gry. Udany bunt oddaje prowincję jej narodowi
+(bunt z gry korzysta z roszczenia prowincji); zlikwidowane mocarstwo zostaje
+najpierw przywrócone.
+CO - decyzja: gdy taki bunt wybucha, decyduje okupant. Gracz dostaje okno na
+mapie kampanii: stłumić (ok. jeden miesiąc dochodu x0,5-1,5 wg siły buntu,
+niepokoje w kraju +6 x0,5-1,5, stosunki -8 z każdym innym mocarstwem i -12
+z sąsiadami prowincji i jej narodem; prowincja jest potem spokojna przez 12
+miesięcy, a narastanie zaczyna się od nowa) albo pozwolić na bunt z gry
+(prowincję można jeszcze obronić na morzu, inaczej przepada). AI tłumi bunt,
+gdy ma w kasie trzykrotność kosztu, niepokoje zostają poniżej 40, a bunt nie
+jest zbyt silny. Ustawienia w MelonPreferences.cfg: CoreSuppressIncomeMonths,
+CoreSuppressUnrest, CoreSuppressRelations, CoreSuppressAiMaxUnrest,
+CoreSuppressCalmMonths. Log: "[Independence]".
+SPROSTOWANIE: ustawienia liczbowe z sekcji 73-74 (TorpedoTargetSizeRatio,
+MassAttackStrengthRatio, MainShipSizeRatio, MassAttackPerTarget) ustawia się
+w UserData\MelonPreferences.cfg; panel F10 pokazuje tylko przełączniki.
+STATUS: opublikowane jako Iron Admiral 1.2.30; czeka na potwierdzenie w grze
+(okno decyzji, przywrócenie zlikwidowanego mocarstwa).
+--------------------------------------------------------------------------
+80. IRON ADMIRAL 1.2.31 (DIP_GG_FIXES 1.11.58) — MGŁA WOJNY: MAPA STRATEGICZNA, MELDUNKI O KONTAKCIE, IDENTYFIKACJA W BITWIE — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: położenie, kurs i skład flot przeciwnika były w grze znane
+dokładnie, a każdy wykryty okręt od razu pokazywał klasę i nazwę.
+Historycznie rozpoznanie było niepewne na każdym poziomie:
+- pozycje z nawigacji zliczeniowej Iron Duke i Liona po dobie na morzu
+  różniły się o 11-12 Mm (Jutland 1916);
+- meldunki o kontakcie myliły się o 10-20 Mm (Cuszima 1905), a błędnie
+  wykreślone namiary o ok. 100 Mm (pościg za Bismarckiem 1941, kontakt
+  utracony na ponad dobę);
+- 4 z 7 meldunków Zeppelinów 19 VIII 1916 były błędne (krążowniki lekkie
+  wzięte za pancerniki, Scheer zawrócił);
+- na Morzu Koralowym 1942 obie strony uderzyły w źle rozpoznane cele;
+- Savo 1942: meldunek dotarł po ok. 8 h i zaniżał siły.
+W bitwie wykrycie nie oznaczało identyfikacji: Falklandy (typ rozpoznany po
+trójnożnych masztach), River Plate (krążowniki lekkie wzięte za
+niszczyciele), Cieśnina Duńska (Prinz Eugen wzięty za Bismarcka), Samar
+(lotniskowce eskortowe za floty lotniskowców). W nocy kontakt wzrokowy
+następował z 100-5500 jardów (noc pod Jutlandią), a radar wykrywał z
+27 000-32 000 jardów, wzrok z ok. 3000 (Guadalcanal 1942). Źródła:
+navalgazing.net (Codebreaking and Jutland), jutland1916.com, Wikipedia (Night
+action at Jutland, Action of 19 August 1916, Shinano Maru, Battle off Samar,
+Formosa Air Battle), lrb.co.uk (Hogben), usni.org (Proceedings 08/1992,
+Naval History 06/1995), pacificeagles.net, naval-history.net (Jutland
+despatches), history.navy.mil (Guadalcanal chronology, H-gram 013).
+CO - jakość wywiadu Q (0-1) dla każdego obcego, niesojuszniczego zespołu na
+mapie, liczona co miesiąc: epoka (0,15 w 1890 do 0,55 w 1945: radio,
+radionamiar, lotnictwo, radar) x technika rozpoznania obserwatora (średni
+Recon jego okrętów względem innych mocarstw, x0,8-1,25) x budżet wywiadu
+(względem innych mocarstw, x0,85-1,2), plus odległość od najbliższego
+własnego portu (+0,35 do 200 km, 0 od 1500 km), plus własny lub sojuszniczy
+zespół w pobliżu (do +0,30; w ruchu 500 km, stojący - patrol - 900 km;
+z krążownikami i niszczycielami jako zwiadem pełna wartość, bez nich 35%),
+plus wielkość wrogiego zespołu (do +0,20), plus regionalna pogoda miesiąca
+(-0,15 do +0,05, zimą dodatkowo -0,05).
+CO - mapa (FogStrategicMap): Q poniżej 0,35 - zespół niewidoczny; 0,35-0,70
+- znacznik przesunięty o błąd pozycji (do 1,5 promienia strefy zespołu),
+trasa ukryta; od 0,70 - dokładnie. Okno obcego zespołu przy niepełnym
+wywiadzie pokazuje skład "według meldunków": typy mogą być błędne (szansa
+pomyłki do 60%, o jeden lub dwa stopnie skali TB-DD-CL-CA-BC-BB, nieco
+częściej w górę), część okrętów nie jest zgłoszona, brak tonażu, uzbrojenia
+i trasy.
+CO - okno decyzji bitwy (FogBattleReports): siły przeciwnika jako meldunek:
+liczby według zgłoszonych typów, możliwe pomyłki i okręty niezgłoszone.
+Jakość meldunku: epoka, technika, budżet i lekkie okręty w twoim zespole
+(każdy krążownik lub niszczyciel do czterech podnosi jakość); bez zwiadu
+szansa pomyłki rzędu historycznych 4 na 7, z dobrym zwiadem bliska zeru.
+CO - bitwa (FogTacticalIdentification): wykryty okręt wroga jest
+niezidentyfikowany, dopóki twój najbliższy okręt nie zbliży się na zasięg
+identyfikacji = mniejsza z wartości 60% zasięgu wykrycia gry i 15 km x
+wielkość celu (BB/BC 1, CA 0,85, CL 0,75, DD 0,6, TB 0,5) x światło dnia x
+pogoda x zasłona dymna 0,5, w granicach 1,2-20 km. Do tego czasu lista
+okrętów, napis nad okrętem, panel informacji i podpowiedź dywizjonu
+pokazują "Unidentified ship (large/medium/small)", a bliżej "Probable
+<typ>?" (typ może być błędny), bez nazwy, ikony klasy i szczegółów.
+Identyfikacja jest wspólna dla całej strony i trwała do końca bitwy.
+CO - AI (FogAiPerception): AI ocenia siłę wroga tak samo - okręty nigdy nie
+widziane się nie liczą, niezidentyfikowane według zgłoszonego typu
+(zmasowany atak, odwrót przy przewadze, cele torpedowe).
+CO - przechwycenia (FogInterceptions): bitwa wymagająca odnalezienia zespołu
+na morzu (MissionGenerator.CanParticipateInBattleByRecon) nie dochodzi do
+skutku z szansą 70% przy Q < 0,35 i 30% przy Q < 0,5 atakującego wobec tego
+zespołu - dla gracza i AI.
+Ustawienia: FogOfWar (główny), FogStrategicMap, FogBattleReports,
+FogTacticalIdentification, FogAiPerception, FogInterceptions - w panelu F10
+(grupa "Fog of war"); FogStrength (1 = kalibracja historyczna, 0 = bez mgły)
+w UserData\MelonPreferences.cfg. Wszystkie losowania są deterministyczne
+(miesiąc, identyfikatory, bitwa), więc wczytanie zapisu ich nie zmienia; nic
+nie trafia do zapisu gry. Rozdział "Fog of war" w pomocy gry (Iron Admiral).
+Log: "[Fog]" (czynniki miesięczne, Q pierwszych zespołów, okno bitwy,
+identyfikacje z odległością i zasięgiem, nieudane przechwycenia).
+STATUS: opublikowane jako Iron Admiral 1.2.31; czeka na potwierdzenie w grze
+(przesunięcie znaczników na mapie, wybór listy wroga w oknie bitwy, napisy w
+bitwie, kalibracja zasięgów identyfikacji z logu).
+--------------------------------------------------------------------------
+81. IRON ADMIRAL 1.2.32 (DIP_GG_FIXES 1.11.59) — POMYŁKI W MELDUNKACH TYLKO NA TYPY, KTÓRE FLOTA POSIADA — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: pierwszy test w grze (styczeń 1919, Morze Śródziemne, 3 BB
+przeciw 16 okrętom Francji, bez własnego zwiadu): okno bitwy pokazało
+meldunek zgodnie z założeniami (jakość 0,41, szansa pomyłki 0,35,
+14 zgłoszonych, 2 pominięte, właściwa lista podmieniona), ale wśród
+zgłoszeń były "3 battlecruisers", choć Francja nie ma krążowników
+liniowych. Pomyłka przesuwała typ o stopień skali TB-DD-CL-CA-BC-BB bez
+względu na skład floty przeciwnika.
+CO: zgłoszony typ może być tylko typem, który flota właściciela okrętu
+rzeczywiście posiada (okręty w służbie, nie w budowie, nie zatopione ani
+zezłomowane, plus okręty tej floty obecne w bieżącej bitwie). Pomyłka
+o jeden lub dwa stopnie liczy się po typach tej floty; gdy w wylosowanym
+kierunku takiego typu nie ma, brany jest kierunek przeciwny; gdy flota ma
+tylko jeden typ, meldunek podaje typ prawdziwy. Dotyczy okna bitwy, okna
+obcego zespołu i niezidentyfikowanych okrętów w bitwie.
+STATUS: opublikowane jako Iron Admiral 1.2.32; okno bitwy z sekcji 80
+potwierdzone w grze (lista wroga wybrana poprawnie, meldunek z
+przedziałami i dopiskiem o niepotwierdzonych kontaktach).
+--------------------------------------------------------------------------
+82. IRON ADMIRAL 1.2.33 (DIP_GG_FIXES 1.11.60) — RAPORT PROBLEMU I STATYSTYKA UŻYCIA (TYLKO LOKALNIE) — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: zgłoszenia graczy przychodzą bez logów albo z fragmentami, a
+autor nie wie, jakich wersji, nacji i funkcji gracze faktycznie używają.
+Zbieranie danych bez wiedzy gracza nie wchodzi w grę (zaufanie, RODO,
+moderacja Nexusa), a mod nie wysyła niczego poza jednym zapytaniem o
+aktualizację.
+CO - raport problemu (panel F10, nowa karta "Tools", przycisk "Create
+problem report"): jeden plik IronAdmiral_report_RRRRMMDD_GGMM.zip na
+pulpicie z: MelonLoader\Latest.log, trzema ostatnimi logami z
+MelonLoader\Logs, sekcją [DIP_GG_Fixes] z MelonPreferences.cfg,
+IRON_ADMIRAL_VERSION.txt, listą plików folderu Mods (rozmiar, data, SHA-1
+bibliotek DLL - wykrywa złą instalację), informacją o systemie (wersja
+gry i Unity, system, .NET, rozdzielczość, procesor, karta graficzna,
+pamięć), podsumowaniem błędów (liczby ostrzeżeń i wyjątków, 25
+najczęstszych komunikatów) i - tylko za zgodą - licznikami użycia. Nazwa
+użytkownika Windows, folder domowy i nazwa komputera są zastępowane przez
+<user>, <home>, <pc>. Nic nie jest wysyłane: gracz sam dołącza plik do
+posta na Nexusie, Steamie lub GitHubie.
+CO - statystyka użycia (UsageStatistics, domyślnie wyłączona): przy
+pierwszym starcie (po ok. 25 s, poza bitwą) jedno okno z pytaniem i opisem,
+co jest liczone; odpowiedź zapisana w UsageStatisticsAsked, później
+przełącznik w F10 (grupa "Information and updates" i karta "Tools").
+Liczniki w UserData\IronAdmiral\usage.txt: sesje (łącznie i na wersję
+moda), data pierwszego użycia, ostatnia wersja, tury kampanii, bitwy i
+minuty bitew, ostatnia nacja i rok kampanii, liczba utworzonych raportów.
+Bez nazw, zapisów gry ani innych plików gracza.
+Log: "[Diagnostics]".
+STATUS: opublikowane jako Iron Admiral 1.2.33; czeka na potwierdzenie w grze
+(okno zgody, karta Tools, zawartość zipa).
+--------------------------------------------------------------------------
+83. IRON ADMIRAL 1.2.34 (DIP_GG_FIXES 1.11.61) — SCENARIUSZE, KROK 1: DIAGNOSTYKA ZAPISÓW KAMPANII — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: scenariusze (kampanie historyczne 1905, 1914, 1922, 1936/1939,
+kampanie "what if", bitwy historyczne) mają się uruchamiać z panelu F10,
+bez zajmowania żadnego z pięciu slotów zapisu kampanii gry (save_0 -
+save_4 w LocalLow\Game Labs\Ultimate Admiral Dreadnoughts). Żeby wczytanie
+scenariusza i jego późniejsze automatyczne zapisy trafiały do osobnego
+pliku, trzeba znać sposób, w jaki gra nazywa i znajduje zapisy.
+CO: wyłącznie log, bez zmian w rozgrywce. Raz na sesję: wzorzec nazwy
+zapisu (GameManager.campaignSavePattern), ścieżka (GetSavePath), nazwy
+slotów 0-4 (GetCampaignSaveName) i bieżący slot; przy wczytaniu i zapisie
+kampanii: argumenty ContinueCampaign, LoadCampaign, GetSaveContents,
+SetCampaignSlotIndex i slot użyty przez SaveInternal. Log: "[Scenario]".
+PLAN (kolejne kroki): format scenariusza w Mods\Scenarios (plik stanu
+kampanii + opis i cele dla każdej nacji), karta "Scenarios" w panelu F10 z
+wyborem scenariusza i mocarstwa, osobny plik postępu scenariusza zamiast
+slotu, scenariusz pilotażowy 1914 z historycznymi klasami okrętów i
+historyczną liczbą okrętów każdego mocarstwa.
+STATUS: opublikowane jako Iron Admiral 1.2.34; dane z logu potrzebne do
+kroku 2.
+--------------------------------------------------------------------------
+84. IRON ADMIRAL 1.2.35 (DIP_GG_FIXES 1.11.62) — MGŁA WOJNY: NOC I POGODA SKRACAJĄ IDENTYFIKACJĘ — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: log bitwy z 20 X 2026 (misja ucieczki, 4 BB przeciw francuskiemu
+zespołowi BC/CL/TB) podał widoczność "daytime detection 41.67, weather
+detection 50.00". Gra zwraca te wartości w procentach, a sekcja 80
+traktowała je jak mnożniki 0-1: po obcięciu do górnej granicy noc i zła
+pogoda w ogóle nie skracały zasięgu identyfikacji (pancernik: 18 km
+zamiast ok. 3 km przy tych warunkach).
+CO: wartości powyżej 1,5 są dzielone przez 100 przed użyciem; log podaje
+wynikowy mnożnik światła ("identification light factor"). Pozostałe
+zasady identyfikacji bez zmian.
+STATUS: opublikowane jako Iron Admiral 1.2.35; czeka na potwierdzenie w
+grze (zasięgi identyfikacji w nocy i przy złej pogodzie).
+--------------------------------------------------------------------------
+85. IRON ADMIRAL 1.2.36 (DIP_GG_FIXES 1.11.63) — MGŁA WOJNY: PANEL OKRĘTU BEZ DANYCH PRZED IDENTYFIKACJĄ — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: zgłoszenie z gry - etykiety niezidentyfikowanych okrętów wroga
+były niepewne, ale po kliknięciu okrętu wroga panel informacji pokazywał
+pełną charakterystykę (kaliber dział, grubość pancerza). Panel budowany
+przez Ui.RefreshShipInfo nie korzystał z podmienionego tekstu
+GetShipInfoText (podmiana działała tylko przy wywołaniu z flagą bitwy).
+CO: po RefreshShipInfo, gdy wybrany okręt jest niezidentyfikowanym okrętem
+wroga, panel okrętu (shipInfoPanel) jest ukrywany, a w jego miejscu gra
+pokazuje własne pole zastępcze (shipInfoStub) z napisem "Unidentified ship
+(...)/Probable ...?" i informacją, że klasa, działa i pancerz są nieznane do
+identyfikacji. Panel załogi (UpdateCrewInfoPanel) dla takiego okrętu się
+nie odświeża. Gdy okręt zostanie zidentyfikowany, a jest wybrany, panel
+odświeża się sam i pokazuje pełne dane. GetShipInfoText podmieniany także
+bez flagi bitwy. Okręt wroga nadal można wybrać jako cel.
+STATUS: opublikowane jako Iron Admiral 1.2.36; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+86. IRON ADMIRAL 1.2.36 (DIP_GG_FIXES 1.11.64) — MGŁA WOJNY: ZNACZNIKI WROGICH FLOT NIE TRAFIAJĄ NA LĄD — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: zgłoszenie z gry - przy niepełnym wywiadzie znaczniki wrogich
+zespołów pojawiały się na lądzie. Błąd pozycji z sekcji 80 był
+przesunięciem w losowym kierunku, bez sprawdzania, czy wypada na morzu.
+CO: błąd pozycji biegnie wzdłuż własnej trasy morskiej zespołu (FullPath,
+a gdy jej brak - Path): znacznik jest pokazywany przed albo za zespołem na
+jego kursie, w tej samej odległości co dotąd (do 1,5 promienia strefy przy
+najsłabszym wywiadzie widocznym na mapie). Historycznie błąd zliczeniowy
+narastał głównie wzdłuż kursu. Zespół bez trasy (stojący) jest pokazywany
+w prawdziwym miejscu, nadal bez linii trasy. Sekcja 85 (DIP_GG_Fixes
+1.11.63) wchodzi do tej samej paczki 1.2.36.
+STATUS: opublikowane jako Iron Admiral 1.2.36; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+87. IRON ADMIRAL 1.2.37 (DIP_GG_FIXES 1.11.65) — MGŁA WOJNY: PRZESUNIĘCIE TAKŻE DLA STOJĄCYCH ZESPOŁÓW, ZAWSZE NA MORZU — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: w sekcji 86 zespół bez trasy (stojący) był przy niepełnym
+wywiadzie pokazywany w prawdziwym miejscu. Powinien być przesunięty jak
+każdy inny, byle nie na ląd.
+CO: błąd pozycji ma dowolny kierunek (zespół w ruchu i stojący). Każdy
+kandydat jest sprawdzany testem lądu gry (CampaignMap.RaycastLand): linia
+od zespołu do pokazanego miejsca nie może przecinać lądu. Do 12 prób z
+innymi kierunkami (co kąt złoty), od siódmej z połową odległości; gdy
+żadna nie wypada na morzu - przesunięcie wzdłuż trasy zespołu (sekcja 86),
+a bez trasy - prawdziwe miejsce. Kontrola: test lądu w samym miejscu
+zespołu musi zwrócić "brak lądu", inaczej mod mu nie ufa i używa trasy;
+pierwsze wyniki są w logu ("position error check").
+STATUS: opublikowane jako Iron Admiral 1.2.37; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+88. IRON ADMIRAL 1.2.38 (DIP_GG_FIXES 1.11.66) — MGŁA WOJNY: PANEL OKRĘTU UKRYTY W KAŻDEJ KLATCE — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: zgłoszenie z nocnej bitwy (2 BB przeciw francuskiemu zespołowi,
+mnożnik światła 0,17): po kliknięciu okrętu wroga dane najpierw były
+niedostępne, a potem się pojawiły, choć żaden okręt wroga nie został przez
+stronę gracza zidentyfikowany (log: jedyna identyfikacja w tej bitwie to
+"AI side identified BB Weissenburg at 2547 m"). Gra ponownie włącza panel
+okrętu poza Ui.RefreshShipInfo.
+CO: dopóki wybrany jest niezidentyfikowany okręt wroga, ukrycie panelu i
+napis zastępczy są wymuszane w każdej klatce (OnLateUpdate). Etykiety nad
+okrętami pozostają "Unidentified..." do identyfikacji - w tej bitwie
+zgodnie z zasadami: przy mnożniku 0,17 zasięg identyfikacji wynosił ok.
+2,5 km dla pancernika, 1,9 km dla lekkiego krążownika i 1,3 km dla
+torpedowca.
+STATUS: opublikowane jako Iron Admiral 1.2.38; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+89. IRON ADMIRAL 1.2.39 (DIP_GG_FIXES 1.11.67) — MGŁA WOJNY: WIDOCZNOŚĆ W KM, SPROSTOWANIE SEKCJI 84 I 88 — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: bitwa opisana w sekcji 88 toczyła się w dzień (informacja z
+gry), a log podał "daytime detection 34.63, weather detection 50.00".
+Wartości te nie są procentami (sekcja 84), tylko odległościami widoczności
+w kilometrach. Sekcja 84 wzięła je za 35% i 50%, więc w pełnym dniu
+zasięg identyfikacji spadł do poziomu nocnego (pancernik ok. 2,5 km) i
+etykiety "Unidentified..." zostawały przez całą bitwę. Wyjaśnienie w
+sekcji 88 ("zgodnie z zasadami") było błędne.
+CO: widoczność = mniejsza z dwóch wartości (km); górna granica zasięgu
+identyfikacji = 45% widoczności x wielkość celu (BB/BC 1, CA 0,85, CL
+0,75, DD 0,6, TB 0,5) x zasłona dymna 0,5. Przy widoczności 34,6 km:
+pancernik ok. 15,6 km, torpedowiec ok. 7,8 km (nadal najwyżej 60% zasięgu
+wykrycia gry). Wartości nocne nie były jeszcze widziane w logu; założenie:
+gra podaje wtedy odpowiednio mniejszą widoczność. Log: "battle
+visibility ... -> visibility X km, battleship identification up to Y km".
+STATUS: opublikowane jako Iron Admiral 1.2.39; czeka na potwierdzenie w
+grze (bitwa dzienna i nocna).
+--------------------------------------------------------------------------
+90. IRON ADMIRAL 1.2.40 (DIP_GG_FIXES 1.11.68) — WSPÓŁDZIELONE PROJEKTY OKRĘTÓW W PACZCE MODA — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: projekty okrętów przygotowane przez autora w kampaniach testowych
+(50 plików .bindesign, lata 1890-1941, m.in. Rheinland, Helgoland,
+Hildebrand, Oldenburg, V-1, Kormoran, Yorck, Berlin, Dessau, Rodos,
+Aliakmon, Spetsai, Adrias, Aspis, Vasilissa Olga, Poseidon, Apostolis,
+Hydra, Navarinon - dla nacji, którym je udostępniono) mają być częścią
+moda, a nie tylko lokalnego folderu autora.
+CO: projekty są w paczce w Mods\IronAdmiralDesigns. Przy starcie gry
+dodatek kopiuje je do folderu projektów współdzielonych gry
+(LocalLow\Game Labs\Ultimate Admiral Dreadnoughts\Designs), zanim gra je
+wczyta. Plik o tej samej nazwie, który już tam jest, nigdy nie jest
+nadpisywany, a nic nie jest usuwane - własne projekty gracza zostają bez
+zmian. Gra korzysta z nich tak jak z każdego projektu współdzielonego
+(zgodnie z ustawieniami kampanii). Przełącznik: InstallModDesigns (panel
+F10, "Campaign AI"). Log: "[Designs]".
+STATUS: opublikowane jako Iron Admiral 1.2.40; czeka na potwierdzenie w grze
+na czystej instalacji.
+--------------------------------------------------------------------------
+91. IRON ADMIRAL 1.2.41 (DIP_GG_FIXES 1.11.69) — RAPORT Z BITWY W OKNIE WYNIKU BITWY — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: po bitwie okno wyniku pokazywało tylko listy okrętów i straty; to,
+co się działo w bitwie (szarże, odwroty, panika, kapitulacje), było
+widoczne wyłącznie w logu. Raport ma być w tym samym oknie, bez
+dodatkowego klikania.
+CO: w trakcie bitwy dodatek zbiera kluczowe momenty: pierwsza identyfikacja
+okrętu wroga (z informacją, za co go wcześniej brano), szarże torpedowe,
+zmasowany atak, taranowanie, rozproszenie przy ucieczce, odwrót przy
+przewadze wroga lub braku przebicia, panika załogi, kapitulacje (skan co
+2 s), zatopienia (Ui.OnShipSinks), a po bitwie pryzy i okręty zwrócone
+właścicielowi. Gdy gra pokaże blok wyniku w oknie bitwy (BattlePopup,
+BattleResultInfo), dopisywane jest do niego "Battle report": do 12
+najważniejszych zdarzeń (priorytet: zatopienia i pryzy, kapitulacje,
+panika i zmasowany atak, taranowanie i rozproszenie, odwroty, szarże,
+identyfikacja) w kolejności, z minutą bitwy. Pozostałe zdarzenia są
+liczone i odsyłane do logu. Tylko bitwy rozgrywane, nie automatyczne.
+Przełącznik: BattleReport (panel F10, "Battle AI"). Log: "[Report]".
+STATUS: opublikowane jako Iron Admiral 1.2.41; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+92. IRON ADMIRAL 1.2.42 (DIP_GG_FIXES 1.11.70) — MNIEJSZY BŁĄD POZYCJI NA MAPIE, NAPRAWA USZKODZONEGO PLIKU USTAWIEŃ — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: log z gry (1.11.68) pokazał, że niedokładnie znane zespoły były
+rysowane 480-2600 km od prawdziwej pozycji - błąd liczony od promienia
+strefy zespołu rósł na dużych strefach do skali oceanu. Drugi problem:
+plik UserData\MelonPreferences.cfg po przerwanym zapisie składał się
+z samych bajtów zerowych; MelonLoader przy każdym starcie zgłaszał błąd
+wczytania i wszystkie ustawienia działały na wartościach domyślnych.
+CO: błąd pozycji nie zależy już od promienia strefy: rośnie liniowo od 0
+(na granicy dokładnej obserwacji) do najwyżej 180 km (na granicy
+wykrycia), z losowym rozrzutem w tym zakresie; nadal z dala od lądu
+(sprawdzenie 12 kierunków, trasa jako zapas). Przy starcie dodatek
+sprawdza plik ustawień: jeśli ponad połowa jego zawartości to bajty
+zerowe, robi kopię MelonPreferences.cfg.corrupt_<data> i zapisuje plik
+od nowa z bieżącymi wartościami. Ustawienia zmienione przed uszkodzeniem
+trzeba ustawić ponownie w panelu F10.
+Log: "[Fog] position error check", "[Diagnostics] MelonPreferences.cfg was unreadable".
+STATUS: opublikowane jako Iron Admiral 1.2.42; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+93. IRON ADMIRAL 1.2.43 (DIP_GG_FIXES 1.11.71) — NIEDOKŁADNIE ZNANE FLOTY NIE SĄ RYSOWANE NA LĄDZIE — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: w grze część niedokładnie znanych flot nadal stała na lądzie.
+Przyczyny: (1) sprawdzano tylko linię od zespołu do pokazanej pozycji,
+a nie samą pozycję; (2) zespół w porcie lub przy brzegu nie przechodził
+tego testu, więc przechodził od razu do trasy, a trasa kończy się
+w porcie, czyli na lądzie; wynik trasy nie był już sprawdzany.
+CO: pokazana pozycja musi sama leżeć na morzu (test lądu w punkcie
+docelowym). Dla zespołu na morzu dodatkowo linia od zespołu nie może
+przecinać lądu; dla zespołu w porcie lub przy brzegu sprawdzany jest
+tylko punkt docelowy. Do 16 prób w różnych kierunkach i na krótszych
+dystansach, potem punkty na trasie (przed i za zespołem, również
+sprawdzane), a gdy nic nie przejdzie - prawdziwa pozycja.
+Log: "[Fog] position error placement" raz w miesiącu (ile przesunięto,
+ile po trasie, ile w prawdziwym miejscu).
+STATUS: opublikowane jako Iron Admiral 1.2.43; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+94. IRON ADMIRAL 1.2.44 (DIP_GG_FIXES 1.11.72) — MOCARSTWA BEZ PORTÓW CZEKAJĄ NA ICH ODZYSKANIE — 2026-10-20
+--------------------------------------------------------------------------
+DLACZEGO: gra (CampaignController.CheckForCampaignEnd) likwiduje mocarstwo,
+które nie kontroluje już żadnej prowincji z portem (Player.CanDissolve ->
+DisablePlayer), a gracza w tej sytuacji kończy kampanię porażką
+(FinishCampaign, TotalDefeat) - nawet gdy państwo ma jeszcze prowincje
+lądowe i flotę. Historycznie państwa odcięte od morza walczyły dalej.
+CO (przełącznik PortlessPowersWait, panel F10, "Campaign AI"):
+- mocarstwo bez portów nie jest likwidowane, dopóki ma choć jedną prowincję
+  albo okręt; kampania gracza toczy się dalej (komunikat w grze);
+- okręty z utraconego ostatniego portu przechodzą do najbliższego portu
+  sojusznika zamiast do zdobywcy (bez sojusznika - dotychczasowa zasada:
+  do zdobywcy portu);
+- bez portu mocarstwo nie zamawia okrętów (BuildNewShips);
+- pokój: jeśli mocarstwo wygrało wojnę (punkty zwycięstwa), przeciwnik
+  oddaje jeden z jego narodowych portów rdzennych (największy); jeśli po
+  pokoju nadal nie ma portu i nie prowadzi już żadnej wojny, flota
+  przechodzi do sojusznika (bez sojusznika - do państwa kontrolującego
+  port, w którym stoją okręty);
+- port rdzenny zdobyty przez sojusznika wraca do mocarstwa (w następnej
+  aktualizacji po zdobyciu);
+- następna wojna: gdy państwo trzymające jego porty rdzenne prowadzi
+  wojnę, mocarstwo AI przystępuje do niej przeciw niemu; w czasie wojny
+  jego armia atakuje prowincje z portem rdzennym sąsiadujące z jego
+  prowincjami (ofensywa lądowa, ProvinceBattleManager.StartBattle; gracz
+  i AI);
+- powstania w okupowanych prowincjach rdzennych (sekcja 79) działają
+  nadal i mogą oddać port.
+Porty rdzenne: lista prowincji narodowych z sekcji 79.
+Log: "[Portless]" (miesięczny stan każdego mocarstwa bez portów, przeniesienia
+okrętów, zwroty portów, ofensywy lądowe, przystąpienie do wojny).
+STATUS: opublikowane jako Iron Admiral 1.2.44; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+95. IRON ADMIRAL 1.2.45 (DIP_GG_FIXES 1.11.73) — MELDUNKI Z BITWY W LOGU — 2026-10-21
+--------------------------------------------------------------------------
+DLACZEGO: decyzje AI w logu ("[Battle]") są techniczne (odległości,
+współczynniki) i dobrze służą diagnostyce, ale słabo opowiadają bitwę.
+Log ma się czytać jak relacja uczestników.
+CO: w trakcie rozgrywanej bitwy kluczowe momenty są dodatkowo zapisywane
+jako krótkie meldunki osób biorących udział w walce - obserwatorów,
+dowódców, oficerów artylerii i torpedowych, okrętów flagowych: pierwsze
+dostrzeżenia (strona gracza), identyfikacja okrętów (z korektą błędnego
+meldunku), szarże torpedowe, zmasowany atak, taranowanie, rozproszenie
+przy nieudanej ucieczce, odwrót przy przewadze wroga lub braku przebicia,
+podejście na krótszy dystans, ślady torped, zygzak, przerwanie ataku,
+panika, wstrzymanie torped przez własny okręt na linii strzału,
+kapitulacje, zatopienia, a po bitwie pryzy. Kilka wariantów treści dla
+każdego zdarzenia, czas bitwy (mm:ss). Zapis: MelonLoader\Latest.log
+(linie "[Dispatch]") i jeden plik tekstowy na bitwę w
+UserData\IronAdmiral\Dispatches. Linie techniczne "[Battle]" zostają
+(przełącznik BattleAiLog) - są potrzebne do zgłoszeń problemów.
+Przełącznik: BattleDispatches (panel F10, "Battle AI").
+STATUS: opublikowane jako Iron Admiral 1.2.45; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+96. IRON ADMIRAL 1.2.46 (DIP_GG_FIXES 1.11.74) — STARZEJĄCE SIĘ MELDUNKI O KONTAKTACH, NOC ZDRADZA STRZELAJĄCYCH — 2026-10-21
+--------------------------------------------------------------------------
+DLACZEGO: niedokładnie znany zespół był rysowany z przesunięciem, ale
+zawsze względem swojej bieżącej pozycji - mapa „wiedziała”, gdzie jest
+teraz. Historycznie sztab miał meldunek sprzed godzin lub dni: ostatnio
+widziany tu, kursem X. W nocnych bitwach o rozpoznaniu decydowały błyski
+dział, pożary i jakość optyki (japońscy obserwatorzy z lornetkami
+nocnymi często wyprzedzali amerykański radar - wzorem jest gra Task Force
+1942 i jej instrukcja).
+CO:
+- mapa strategiczna: znacznik niedokładnie znanego zespołu zostaje
+  w miejscu ostatniego meldunku; co miesiąc zespół może zostać
+  ponownie dostrzeżony - tym częściej, im lepszy wywiad; okno wrogiego
+  zespołu podaje wiek meldunku i zaobserwowany kurs (lub postój).
+  Przełącznik FogStaleContacts;
+- bitwa w nocy lub przy słabej widoczności: okręt, który strzelał
+  w ostatnich sekundach, i okręt płonący są rozpoznawane z większej
+  odległości; japońscy obserwatorzy rozpoznają w nocy z większej
+  odległości. Przełącznik FogNightFactors.
+STATUS: opublikowane jako Iron Admiral 1.2.46; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+97. IRON ADMIRAL 1.2.47 (DIP_GG_FIXES 1.11.75) — 920 PROJEKTÓW Z „ULTIMATE ADMIRAL'S SHIPPACK” — 2026-10-21
+--------------------------------------------------------------------------
+DLACZEGO: AI i gracz mają lepsze gotowe projekty, gdy w projektach
+współdzielonych jest projekt dla prawie każdego kadłuba i okresu.
+„Ultimate Admiral's Shippack” autorstwa Badkapp (MarineWerft, Nexus mod
+45, wersja 4) zawiera 937 takich projektów dla 10 mocarstw (1890-1950).
+Uprawnienia autora pozwalają używać zasobów bez pytania, pod warunkiem
+podania autora; nie w modach płatnych.
+CO: każdy projekt sprawdzono z danymi Iron Admiral (DIP The Great Game
+1.3.5): kadłub i wszystkie części muszą istnieć, kadłub musi być włączony
+i dostępny dla nacji projektu. 920 projektów spełnia warunki i jest w
+paczce (Mods\IronAdmiralDesigns\Shippack, z plikiem CREDITS.txt).
+Pominięte 17: 2 - brak kadłuba ca_1_italian_exp_japan_3mast, 6 - brak
+części (m.in. fuso_funnel_standard_1), 6 - kadłub wyłączony w DIP GG
+(bc_1, ca_5_gen_treaty), 4 - kadłub niedostępny dla nacji. Przy starcie
+gry projekty są kopiowane do projektów współdzielonych; istniejące pliki
+nie są nadpisywane. Przełącznik: InstallShippackDesigns (panel F10).
+Uwaga: projekty powstały dla czystej gry 1.7.0.0; ich osiągi w danych DIP
+mogą się różnić od zamierzonych przez autora.
+STATUS: opublikowane jako Iron Admiral 1.2.47; czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+98. IRON ADMIRAL 1.2.48 (DIP_GG_FIXES 1.11.76-1.11.77) — KĄT TRAFIENIA W PANCERZ, HANDEL OKRĘTAMI, KLASY HISTORYCZNE, NOWA LICENCJA — 2026-10-21
+--------------------------------------------------------------------------
+1. KĄT TRAFIENIA W PANCERZ (Obliquity.cs)
+DLACZEGO: diagnostyka z sekcji 72 (ArmorDiag, log „[Armor]”) pokazała w
+bitwie z 1918 r., że przebicie w grze nie zależy od kąta: szacunek
+przebicia (EstimatePenetration) dla tego samego działa, odległości i celu
+był identyczny przy 0/30/45/60/75/90° (np. 356 mm na 36,4 km: 15389 przy
+każdym kącie), a przebicie używane przy trafieniu (GetPenetration) z
+kierunkiem 45° dawało te same 221,6 mm na pasie. Kąty poziome trafień
+w tej bitwie (pasma 15°, 0-90°): 1601/1292/1412/1938/1684/1438 - prawie
+równomiernie, jedna trzecia pod kątem 60° i więcej, a każde liczone jak
+trafienie prostopadłe. Kąt decydował tylko o pasie albo pokładzie (szansa
+trafienia w burtę 84% przy upadku 0-15°, 7% przy 75-90°) i o rykoszecie.
+CO: grubość pasa, którą musi pokonać pocisk, rośnie z poziomym kątem
+między torem pocisku a pasem (kąt z obliczenia trafienia w grze, ta sama
+klatka, względem osi celu):
+- pociski z czepcem (od CappedShellYear = 1905): pas / cos(kąt) do 45°;
+- powyżej 45° czepiec zostaje strącony (Okun, navweaps, 46 cm Type 91,
+  uwaga 2), nadwyżka kąta liczy się jak dla pocisku bez czepca;
+- pociski bez czepca (przed 1905): pas / cos(kąt)^1,3 (miękkie czepce
+  zrywają się od ok. 15°, powyżej 20° prawie bezużyteczne - navweaps
+  tech-055);
+- górna granica x3 (ok. 70°); bardziej skośne trafienia obsługuje rykoszet;
+- pokład bez zmian (osobne krzywe przebicia pokładu w grze).
+Współczynnik (z czepcem / bez): 15° x1,04/1,05; 30° x1,15/1,21; 45°
+x1,41/1,57; 60° x2,22/2,46; 70°+ x3/x3. Przykład: pas 305 mm pod kątem
+45° = ok. 431 mm, pod 60° = ok. 677 mm.
+Rykoszety: liczbowych kątów krytycznych dla pocisków z czepcem nie
+znaleziono w źródłach; zostają wartości Okuna dla pocisków bez czepca (45°
+/ 80° / 100%, sekcja 72).
+Przełączniki: ArmorObliquity, ObliquityMaxFactor (3), ObliquityUncappedExponent
+(1,3), CappedShellYear (1905). Log po bitwie: „[Armor] obliquity” (rozkład
+trafień w pas wg kąta, średni współczynnik) oraz pięć linii kalibracji osi.
+2. HANDEL OKRĘTAMI (Trade.cs, okno F9)
+- Sprzedaż używanych okrętów zamiast złomowania: gracz wystawia okręt;
+  państwa w pokoju z nim (mocarstwa i mniejsze) składają co miesiąc oferty
+  (do 3 naraz, ważne 3 miesiące; cena z kosztu okrętu, wieku -4,5% za rok,
+  min. 15%, stanu kadłuba, nastawienia 0,85-1,1 i pieniędzy kupca);
+  przyjęcie oferty przekazuje okręt z projektem; nastawienie kupca rośnie,
+  wrogowie kupca pogarszają nastawienie do sprzedawcy. Wystawienie wygasa
+  po roku bez ofert. Mocarstwa AI sprzedają okręty liczące 20+ lat (BB, BC,
+  CA) lub 15+ (pozostałe): 8% szans na miesiąc, najstarszy okręt, kupiec
+  losowy spośród tych, których stać.
+- Zamówienia za granicą bez sojuszu: u każdego mocarstwa w pokoju z
+  graczem; projekt budowniczego albo własny (kopiowany do budowniczego);
+  cena = koszt x 1,25-1,5 zależnie od nastawienia
+  (ForeignOrderPremiumMin/Max), płatna miesięcznie przez czas budowy do
+  budowniczego; nie zajmuje własnych stoczni; trzy nieopłacone miesiące
+  anulują zamówienie; po ukończeniu przy wojnie lub nastawieniu poniżej
+  -60 budowniczy zatrzymuje okręt (rekwizycja, jak Agincourt i Erin w 1914).
+- Stan zapisywany przy zapisie gry (IronAdmiral_Economy\trade_*.txt).
+Przełączniki: ShipTrade, ShipTradeAiSells, ShipTradeKey (F9).
+3. KLASY HISTORYCZNE W PROJEKTACH WSPÓŁDZIELONYCH
+- Kreator projektów historycznych (HistDesigner.cs, narzędzie autora):
+  dla każdej klasy ze specyfikacji (dane: data/historical) generator gry
+  buduje okręt na właściwym kadłubie z ograniczeniem kalibru głównego,
+  liczby dział i typu wież, potem ustawiane są wyporność, prędkość i
+  pancerz, pancerz jest odchudzany do mieszczącej się wagi; zapisywane są
+  tylko projekty, które gra uznaje za poprawne.
+- Pierwsza partia: 41 klas pancerników i krążowników liniowych
+  (Mods\IronAdmiralDesigns\Historical, historical_ids.csv); kolejne klasy
+  w następnych wersjach.
+- AI wybiera klasę historyczną własnej floty w pierwszej kolejności
+  (HistPriority.cs, przed wyborem TweaksAndFixes), gdy projekt jest z
+  ostatnich 12 lat i zgodność technologii wynosi co najmniej 0,9.
+Przełączniki: HistoricalDesignsFirst, HistoricalDesignsYearsBack (12).
+4. USTAWIENIA: plik ustawień zapisany jako zera był przywracany bez zapisu
+na dysk; teraz zdrowy plik jest kopiowany do MelonPreferences.cfg.lastgood
+i z niego przywracany.
+5. LICENCJA: od tej wersji własna praca autora na warunkach z LICENSE
+(granie, zmiany na własny użytek, filmy - swobodnie; ponowna publikacja,
+forki, użycie w innych modach - za zgodą autora; bez użytku komercyjnego).
+Wersje do 1.2.47 pozostają na Apache 2.0. Części stron trzecich na
+własnych licencjach (NOTICE.md); wkład innych wg CONTRIBUTING.md.
+STATUS: opublikowane jako Iron Admiral 1.2.48; kąt trafienia i handel czekają
+na potwierdzenie w grze.
+--------------------------------------------------------------------------
+99. IRON ADMIRAL 1.2.49 (DIP_GG_FIXES 1.11.78-1.11.79) — POPRAWKI OKNA HANDLU I KĄTA TRAFIENIA, 48 KLAS HISTORYCZNYCH — 2026-10-21
+--------------------------------------------------------------------------
+1. OKNO HANDLU (F9): w 1.2.48 okno pokazywało tylko ramkę i zakładki, bez
+listy okrętów, a log dostawał błąd w każdej klatce („Method unstripping
+failed”, „pushing more GUIClips than popping”) - funkcje GUILayout są
+wycięte z kompilacji gry. Okno rysowane teraz wyłącznie przez GUI.Box /
+GUI.Label, a kliknięcia odczytywane przez Input.GetMouseButtonDown i
+porównywane z prostokątami z poprzedniej klatki (jak panel F10); listy
+podzielone na strony.
+2. KĄT TRAFIENIA: kalibracja w pierwszej bitwie (1918, Hildebrand przeciw
+zespołowi z Vergniaud) pokazała, że gra wywołuje
+ImpactForwardToAngleSideForward(kierunek, normalna burty) raz w układzie
+świata (drugi argument = oś okrętu), raz w układzie okrętu (drugi argument
+= (1,0,0), kierunek jako prędkość pocisku). Wersja 1.2.48 porównywała
+kierunek zawsze z osią okrętu w świecie, więc dla wywołań w układzie
+okrętu kąt mógł wychodzić ok. 85° zamiast ok. 25° (średni współczynnik
+pasa w tej bitwie x2,22 przy 120 obliczeniach). Teraz kąt liczony jest
+między oboma argumentami wywołania (zawsze ten sam układ), w płaszczyźnie
+poziomej; linie kalibracji w logu pokazują kąt obok wyniku samej gry.
+3. KLASY HISTORYCZNE: paczka uzupełniona do 48 klas (pancerniki, krążowniki
+liniowe i pierwsze krążowniki). Kreator (narzędzie autora): zachowuje
+pierwszą poprawną próbę zgodną z historycznym uzbrojeniem; pojedyncze
+stanowiska artylerii głównej dla wczesnych krążowników i nieparzystej
+liczby dział; nazwy plików bez znaków niedozwolonych w Windows.
+STATUS: opublikowane jako Iron Admiral 1.2.49; okno F9 i nowy pomiar kąta
+czekają na potwierdzenie w grze.
+--------------------------------------------------------------------------
+100. IRON ADMIRAL 1.2.50 (DIP_GG_FIXES 1.11.80) — RAPORT Z BITWY W OSOBNYM PANELU — 2026-10-21
+--------------------------------------------------------------------------
+DLACZEGO: w teście bitwy na 1.2.49 (Morze Północne, październik 1919) okno
+wyniku bitwy wychodziło poza dolną krawędź ekranu: raport (sekcja 91) był
+doklejany do tekstu wyniku, okno rozciąga się razem z tekstem i przy
+długim wyniku wiersze pod „Ship Damage” oraz przyciski samego okna
+znalazły się poza ekranem.
+1. Raport nie jest już wpisywany do tekstu wyniku gry. Gdy widoczny jest
+blok wyniku, raport rysowany jest jako osobny panel przy lewej krawędzi
+ekranu (GUI.Box / GUI.Label, jak okna F9 i F10), z minutami bitwy;
+czcionka skaluje się z wysokością ekranu; „X” zamyka go dla danej bitwy.
+Okno wyniku gry zachowuje własny rozmiar.
+2. Test 1.2.49 w tej samej bitwie: okno F9 pokazuje okręty na sprzedaż
+(wystawiony Kronprinz), brak wyjątków w logu; kąt trafienia: trafienia w
+pas wg kąta poziomego 0-15/15-30/30-45/45-60/60-75/75-90° =
+2181/1468/2215/1149/277/153, średni współczynnik grubości pasa x1,29 przy
+7443 obliczeniach (1.2.48: x2,22).
+STATUS: opublikowane jako Iron Admiral 1.2.50; panel czeka na potwierdzenie
+w grze.
+--------------------------------------------------------------------------
+101. IRON ADMIRAL 1.2.51 (DIP_GG_FIXES 1.11.81) — PROJEKTY SHIPPACK ZNÓW SIĘ WCZYTUJĄ — 2026-10-21
+--------------------------------------------------------------------------
+DLACZEGO: bitwa własna (1890, Japonia przeciw Chinom) pokazała w logu
+„no such TechnologyData from save: submarine_exp_1”, potem „Couldn't load
+MHMW Unyo”, „Couldn't load MHMW Yamashiro” i „Shared design Battleship #1:
+Failed!”; TweaksAndFixes sięgnął po standardowe projekty gry (31692
+wczytane w ok. 8 s), a potem wygenerował losowe okręty. Sprawdzenie paczki
+wykazało, że wszystkie 920 projektów Shippack (sekcja 97, 1.2.47) zawiera
+technologie, których DIP nie ma - 67 nazw w pięciu grupach
+(submarine_exp_*, submarine_hull_*, sub_surv_*, sub_surv_end_*,
+armor_quality_end_*), łącznie 28996 odwołań - więc gra nie wczytywała
+żadnego z nich: ani jako projektu współdzielonego w kampanii, ani w bitwie
+własnej.
+1. 920 plików poprawionych: przepisana jest wyłącznie lista technologii
+projektu (pole 5 rekordu projektu), bez nieznanych nazw; każdy inny bajt
+zostaje taki, jak zapisała go gra (sprawdzone: to samo przepisanie
+czystego projektu historycznego daje plik identyczny bajt w bajt).
+Kadłuby, części, działa, pancerz i komponenty bez zmian. Narzędzie:
+source/tools/fix_shippack_techs.py.
+2. Gracze, którzy mają już stare kopie w folderze projektów
+współdzielonych: przy starcie dodatek porównuje każdy plik Shippack z
+kopią w LocalLow\Game Labs\Ultimate Admiral Dreadnoughts\Designs; kopia,
+która się różni, trafia do Designs_replaced_by_IronAdmiral\<data> (nic nie
+jest usuwane), a na jej miejsce wchodzi poprawiony plik. Własne projekty
+gracza i pozostałe projekty z paczki nie są ruszane.
+3. Zauważone także: sprawdzanie wersji proponowało aktualizację, bo
+zainstalowany Mods\IRON_ADMIRAL_VERSION.txt podawał starszą paczkę -
+poprawne zachowanie, gdy podmienia się ręcznie sam DLL.
+STATUS: opublikowane jako Iron Admiral 1.2.51; wczytywanie projektów
+Shippack czeka na potwierdzenie w grze.
+--------------------------------------------------------------------------
+102. IRON ADMIRAL 1.2.52 (DIP_GG_FIXES 1.11.82) — BITWY WŁASNE: NAJPIERW KLASY HISTORYCZNE, BEZ ZEPSUTEGO KROKU PROJEKTÓW PREDEFINIOWANYCH — 2026-10-21
+--------------------------------------------------------------------------
+TŁO (kod TweaksAndFixes, Harmony/BattleManager.cs): dla każdego okrętu
+bitwy własnej TAF próbuje kolejno (1) projektu współdzielonego z folderu
+Designs, (2) projektu predefiniowanego, (3) generatora. Iron Admiral nie ma
+pliku projektów predefiniowanych, więc w kroku 2 TAF wczytuje projekty
+wbudowane w grę (31692 w ok. 8 s); odwołują się do technologii usuniętych
+przez DIP i żaden się nie wczytuje („no such TechnologyData from save:
+submarine_exp_1”, „Failed to load predef ... Trying again”, ok. 20 prób na
+typ okrętu).
+1. „Pregenerated” domyślnie wyłączone (DIP_GG_Fixes 1.11.82,
+CustomBattle.cs): w menu głównym dodatek wyłącza przełącznik TAF dla
+projektów predefiniowanych w bitwach własnych
+(UiM.skirmishSetupMod.usePredefs), więc okręt bez pasującego projektu
+współdzielonego od razu powstaje w generatorze. TAF nie zapisuje tego
+przełącznika między uruchomieniami gry; przycisk „Pregenerated” w ekranie
+bitwy własnej włącza go z powrotem do końca sesji. Nowe ustawienie (F10):
+CustomBattlePregenerated (wyłączone). Gdy pole TAF nie zostanie
+znalezione, dodatek zapisuje to w logu i niczego nie zmienia.
+2. Najpierw klasy historyczne w bitwach własnych: TAF pobiera projekty
+współdzielone własną metodą CampaignControllerM.GetSharedDesign, do której
+nie sięgał wybór klas historycznych z 1.11.77 (na metodzie gry). Ten sam
+wybór działa teraz także tam, tylko w bitwach własnych: klasa historyczna
+danej nacji z roku bitwy (do HistoricalDesignsYearsBack lat starsza) ma
+pierwszeństwo przed innymi projektami współdzielonymi; projekty już użyte
+w tej bitwie się nie powtarzają.
+3. Rozważone i nieprzyjęte:
+- gotowe projekty DIP (DIP Extended 1.3.5 HF1, Nexus mod 7, 23 pliki,
+545 MB). Sprawdzone z danymi Iron Admiral: wszystkie kadłuby, części,
+komponenty i technologie istnieją, a testowa bitwa własna (USA - Hiszpania,
+1890) wczytała je bez błędów. To jednak wynik generatora z historycznymi
+nazwami, nie klasy historyczne; z pliku brytyjskiego: 1906 „Bellerophon” z
+5 wieżami podwójnymi 14" (historycznie 10 dział 12" w 5 wieżach
+podwójnych), 1906 „Glory” z 5 wieżami podwójnymi 14" (historycznie
+predrednot typu Canopus, 4 działa 12"), 1912 „Colossus” z 4 wieżami
+potrójnymi 13" (historycznie 10 dział 12" w 5 wieżach podwójnych), 1912
+„Warspite” z 6 wieżami podwójnymi 14" (historycznie typ Queen Elizabeth:
+8 dział 15" w 4 wieżach podwójnych); 1368 z 8782 nazw z numerem
+(„California 4271”). Nieużyte (decyzja autora).
+- plik projektów predefiniowanych zbudowany z klas historycznych Iron
+Admiral. Działał tam, gdzie klasa istnieje (test 1912: King George V dla
+Wielkiej Brytanii, Danton dla Francji), ale przy jakimkolwiek pliku
+predefiniowanym TAF nie wraca już do projektów wbudowanych, a gdy w pliku
+brak projektu dla nacji, typu i roku, przekazuje pusty wynik dalej bez
+sprawdzenia (GetRandomShip zwraca null; BattleManager wywołuje FromStore i
+czyta nazwę), co zatrzymałoby wczytywanie bitwy. Klasy historyczne trafiają
+do bitew własnych jako projekty współdzielone (punkt 2).
+4. Poprawka: klasa historyczna „Dreadnought” miała nazwę projektu
+„Vengeance”; poprawione pole nazwy, reszta pliku bez zmian.
+5. Sekcja 101 potwierdzona w grze (bitwa własna Wielka Brytania - Chiny
+1890 na 1.2.51): projekty współdzielone BB MHMW Lordington i BB MHMW Wei
+wzięte od razu, 0 „no such TechnologyData”, 0 „Couldn't load”, 0 wyjątków.
+6. Pomoc w grze: nowy rozdział „Custom battles: where the ships come
+from”; poradnik kampanii: nowy rozdział 12.
+STATUS: opublikowane jako Iron Admiral 1.2.52; punkty 1 i 2 czekają na
+potwierdzenie w bitwie własnej.
+--------------------------------------------------------------------------
+103. IRON ADMIRAL 1.2.53 (DIP_GG_FIXES 1.11.82) — 147 KLAS HISTORYCZNYCH — 2026-10-22
+--------------------------------------------------------------------------
+1. Paczka klas historycznych (Mods\IronAdmiralDesigns\Historical) rośnie
+z 48 do 147 klas: 48 pancerników, 13 krążowników liniowych, 26 krążowników
+ciężkich (pancernych) i 60 lekkich. Według flot: Wielka Brytania 39 (w tym
+HMAS Australia), Francja 25, Niemcy 23, Japonia 19, Włochy 12, Rosja 10,
+Austro-Węgry 8, Chiny 4, Portugalia 3, Grecja 2, Holandia 2. Każda klasa
+wychodzi od danych historycznych i zostaje tylko wtedy, gdy gra uzna ją za
+poprawny projekt; odstępstwa (artyleria główna, pancerz zmniejszony, żeby
+zmieścić się w kadłubie) są w raporcie kreatora. historical_ids.csv
+obejmuje wszystkie 147, więc AI i bitwy własne wybierają je najpierw
+(sekcje 98, 102).
+2. Przebieg kreatora 21-22 października (narzędzie autora): 329 prób
+klas, 146 zapisanych, 183 nieudane - głównie tam, gdzie kadłuby lub
+generator gry nie mieszczą historycznej artylerii głównej (wczesne
+brytyjskie krążowniki zwiadowcze, część rosyjskich i francuskich
+krążowników pancernych). Nieudane klasy wrócą z innymi ustawieniami; potem
+niszczyciele i torpedowce.
+3. DLL dodatku bez zmian (DIP_GG_Fixes 1.11.82). Folder source zawiera już
+prace w toku, które nie wchodzą do tego wydania (raport wywiadu, poprawki
+handlu, meldunki nad okrętami - 1.11.83-1.11.85).
+4. Sekcja 102 potwierdzona w grze: „Pregenerated: Off” od startu gry;
+bitwa własna Grecja 1915 wzięła klasę historyczną Vasilefs Konstantinos;
+Grecja i Holandia 1890 bez projektów współdzielonych od razu przeszły do
+generatora, bez projektów wbudowanych i bez błędów.
+STATUS: opublikowane jako Iron Admiral 1.2.53.
+--------------------------------------------------------------------------
+104. IRON ADMIRAL 1.2.54 (DIP_GG_FIXES 1.11.89) - AI BITEWNE WEDŁUG REGULAMINÓW WALKI FLOT, DOKTRYNY WEDŁUG PAŃSTW I OKRESÓW, MELDUNKI NAD OKRĘTAMI - 2026-10-22
+--------------------------------------------------------------------------
+Tło: testowa bitwa gracza w grze bez modów (1916, cztery niemieckie pancerniki
+przeciw amerykańskiemu pancernikowi z osłoną krążowników i niszczycieli)
+pokazała pancernik AI czekający na skrajnym dystansie, aż jego osłona zostanie
+rozbita, oraz niszczyciele, które po jednej salwie krążyły tuż poza zasięgiem
+torped. Poniższe zasady opierają się na US Navy War Instructions 1944
+(rozdziały 8 i 12, numery paragrafów w nawiasach) i na opracowaniach
+historycznych; źródła są w Mods\battleDoctrines.csv.
+1. Najpierw linia (1295, 1298, 12124): pancerniki i ciężkie krążowniki AI
+podchodzą na skuteczny dystans dział zamiast czekać na skrajnym; flotylle AI
+trzymają torpedy, dopóki linie nie wejdą w walkę, a potem linia ostrzeliwuje
+wrogów najbliżej atakujących flotylli. Gdy wróg jest wyraźnie silniejszy,
+najpierw idą torpedy (działanie opóźniające, 12298): przy co najmniej jednym
+okręcie torpedowym na cel atak zmasowany rusza także poniżej pełnej siły
+(wcześniej cały zespół od razu się wycofywał).
+2. Cykl ataku torpedowego: flotylle atakują do opróżnienia wszystkich
+wyrzutni. Okręty z torpedami zapasowymi odchodzą za zasłoną dymną, czekają w
+bezpiecznej odległości, przeładowują i wracają; okręty bez zapasu atakują
+lekkie siły wroga (12128-12129). Okręt, którego wyrzutnie nie przeładują się w
+ciągu 1,5 x ReloadMaxSeconds, jest traktowany jak okręt bez zapasu.
+3. Osłona odwrotu: gdy atak torpedowy zawiódł, a wróg jest silniejszy,
+najcenniejsze okręty (koszt i czas budowy) odchodzą, a tańsze atakują pościg
+albo stawiają dym między nimi. Próg uszkodzeń przerwania szarży zależy od
+wartości okrętu (tanie walczą dłużej, najcenniejsze odchodzą wcześniej).
+4. Role krążowników (ciężkie zawsze, lekkie gdy strona ma niszczyciele):
+obrona linii przed wrogimi flotyllami (12117, 1207), wsparcie ataku własnych
+flotylli (12117), wiązanie linii wroga z przeciwnego skrzydła (12126),
+unikanie skupionego ognia linii wroga (12120); „latający dywizjon” szybkich
+krążowników uderza w skrzydło wroga tam, gdzie przewiduje to doktryna (Yalu
+1894).
+5. Noc (rozdział 8): okręty ciężkie nie skracają dystansu w nocy (829);
+flotylle atakują z zaskoczenia i zawracają, gdy silniejszy wróg wykryje je
+zbyt wcześnie (827); państwa unikające walki nocnej trzymają flotylle z tyłu,
+szukające jej - atakują bez czekania na linie.
+6. Rozdział ognia dział głównych (12164-12166): na jeden cel najwyżej tyle
+okrętów, ile podaje doktryna (domyślnie 3), przy przewadze liczebnej wroga
+jeden okręt na cel, pierwszeństwo celów łączących siłę ognia ze słabą osłoną;
+bieżący cel zostaje, a gdy na jednym celu jest za dużo okrętów, zostają na nim
+te o najniższych identyfikatorach.
+7. Doktryny według państw i okresów: nowy format Mods\battleDoctrines.csv
+(zakres lat, lineFirst, night, heavyProtect, turnAwayAlways, flyingSquadron,
+commandDelay, hitAndRun, maxPerTarget i źródło w każdym wierszu; 25 wierszy;
+stary format nadal czytany). Gdzie zasady się wykluczają, decyduje wiersz
+państwa i okresu - np.: Japonia od 1922 i Francja przed 1905 wysyłają
+najpierw flotylle; Wielka Brytania do 1929, Włochy do 1940 i USA do 1941
+unikają walki nocnej, a Niemcy do 1918, Japonia od 1906, Francja od 1919 i
+USA od 1942 jej szukają; Royal Navy do 1929 zawsze zwraca od torped;
+Austro-Węgry, Kriegsmarine i Francja używają lekkich sił „uderz i uciekaj”;
+Wielka Brytania do 1929 i Chiny reagują wolniej (dowodzenie scentralizowane).
+Liczby są kalibracją rozgrywki, nie wartościami ze źródeł. Wiersze z dopiskiem
+„gap” nie mają jeszcze zbadanego źródła.
+8. Poprawki z testu bitwy: własna ocena przebicia AI łapała kąt trafienia
+pocisku obsłużonego w tej samej klatce (pas liczony nawet trzykrotnie
+grubszy), więc pancerniki AI błędnie uznawały, że nie mogą zaszkodzić wrogowi,
+i uciekały; cztery pancerniki mogły celować w jeden krążownik mimo limitu
+(filtr najcięższego kalibru działał przed rozdziałem ognia); przeładowująca
+flotylla odpływała daleko od bitwy zamiast czekać w bezpiecznej odległości;
+flotylla bez zapasu torped szarżowała z pustymi wyrzutniami.
+9. Meldunki nad okrętami: w czasie bitwy meldunek o okręcie pojawia się na
+dziewięć sekund w ramce nad nim - tylko nad własnymi okrętami i rozpoznanymi
+wrogami (mgła wojny). Przełącznik: BattleDispatchBubbles (F10). Nowe meldunki
+dla zasad powyżej (przeładowanie, powrót, role krążowników, osłona odwrotu,
+noc).
+10. W tej bibliotece są też wcześniejsze zmiany czekające na potwierdzenie w
+kampanii: okno wywiadu morskiego F7 (floty rywali w służbie, w budowie i w
+projekcie, znane na tyle, na ile pozwala wywiad - 1.11.84); poprawki handlu
+okrętami (brak rat, gdy kupujący jest w wojnie z budowniczym, sprzedaż AI
+nigdy nie obciąża gracza, licznik mgły wojny - 1.11.84); ulepszenia kreatora
+projektów historycznych (narzędzie autora, 1.11.83).
+11. Każdą nową zasadę można wyłączyć w F10 > Battle AI: CapitalSupportScreen,
+TorpedoReloadCycle, CoverRetreat, ValueBasedAbort, CruiserRoles, NightRules,
+FireDistribution. Narzędzie autora (domyślnie wyłączone): AutoTestBattle
+rozgrywa bitwę własną bez udziału gracza.
+TEST: bitwa własna bez udziału gracza 1916, Niemcy 4 BB przeciw USA BB, CA,
+3 CL, 6 DD (projekty współdzielone König, MHMW North Carolina, Kansas/Dallas,
+Wilmington, Fairfax/Rhind/Josephus Daniels), cztery przebiegi z poprawkami
+pomiędzy. W logu widoczne: atak zmasowany strony słabszej, linia podchodząca i
+pozostająca w walce po poprawce przebicia, ciężki krążownik wiążący przeciwne
+skrzydło, lekkie krążowniki wspierające flotylle, niszczyciele odchodzące za
+dymem na przeładowanie i wracające (przeładowanie trwało ok. 950 s czasu gry),
+ogień rozdzielony na kilka celów. Jeszcze niewidziane w bitwie: osłona
+odwrotu, zasady nocne, latający dywizjon.
+STATUS: opublikowane jako Iron Admiral 1.2.54.
+--------------------------------------------------------------------------
+105. IRON ADMIRAL 1.2.55 (DIP_GG_FIXES 1.11.90) - POPRAWKI OKNA WYWIADU I PANELU SKARBU, TRYB ZRZUTÓW EKRANU, POTWIERDZENIA W GRZE - 2026-10-22
+--------------------------------------------------------------------------
+1. Okno wywiadu morskiego (F7): wiersz za długi na jedną linię zawijał się
+na drugą i nachodził na następny wiersz. Każdy wiersz dostaje teraz taką
+wysokość, jakiej potrzebuje, a podział na strony liczy się z rzeczywistej
+wysokości wierszy (Intel.cs).
+2. Panel skarbu (F8): ciemne tło miało wysokość liczoną ze stałej wysokości
+wiersza i kończyło się w połowie listy mocarstw. Teraz wysokość wynika
+z rzeczywistej wysokości tekstu (EconomyUi.cs).
+3. Narzędzie testowe autora (domyślnie wyłączone): tryb zrzutów ekranu dla
+automatycznej bitwy testowej (AutoTestScreenshots). Bitwa czeka
+zapauzowana do kliknięcia „Start Battle”, kamera startuje z większej
+odległości, zrzut klatki gry powstaje za każdym razem, gdy na ekranie jest
+meldunek, do tego panel F10 i regularny widok ogólny; F11 robi zrzut
+ręcznie. Pliki trafiają do UserData\IronAdmiral\screens. Tak powstały
+zdjęcia w galerii moda.
+4. Potwierdzone w grze 22 października 2026 (test kampanii na starym zapisie
+i bitwy własne): meldunki nad okrętami i błędne rozpoznanie wrogiego
+niszczyciela jako lekkiego krążownika; etykiety mgły wojny w bitwie;
+meldunek o kontakcie przed bitwą w kampanii („1 light cruiser (reported)”);
+panel raportu z bitwy obok okna wyniku; okno wywiadu (F7); okno handlu (F9);
+klasy historyczne we wspólnych projektach (krążownik liniowy Kongo, 1913)
+i w bitwach własnych.
+5. Nadal czeka na potwierdzenie w bitwie: osłona odwrotu, zasady nocne
+i latający dywizjon (sekcja 104).
+STATUS: wydane jako Iron Admiral 1.2.55.
+--------------------------------------------------------------------------
+106. IRON ADMIRAL 1.2.56 (DIP_GG_FIXES 1.11.90) - 16 WIEŻ ZNÓW SIĘ WCZYTUJE, DOKTRYNY KOLEJNYCH FLOT - 2026-10-22
+--------------------------------------------------------------------------
+1. parts.csv: w 16 wierszach wież (Refit Tower I-IV krążowników, Refit
+Cruiser Tower I-VI, Dual Barbette Tower I-III, Mini Rangefinder Tower I-II,
+Rear Tower III) komórka warunków „need(...), needunlock(...)” była zapisana
+bez cudzysłowu. Przecinek dzielił ją na dodatkową kolumnę, gra zapisywała
+w logu „error for config line ... value outside header's columns” i nie
+wczytywała tych części, więc odrzucała też projekty współdzielone, które
+ich używają (33 projekty w logu testowym). Oba warunki są teraz połączone
+spacją, jak w oryginalnych plikach gry. Znalezione w logu trwającej
+kampanii.
+2. Mods\battleDoctrines.csv: wiersze ze źródłami zastępują wiersze
+oznaczone „gap” dla Japonii 1906-1921 (nocne ataki torpedowe przed
+i po dziennej bitwie rozstrzygającej), Francji 1906-1918 (flota trzymana
+w Korfu po 1915), Rosji 1906-1917 (eskadra liniowa Bałtyku za zaporami
+minowymi, rajdy niszczycieli) i floty radzieckiej od 1918 (szkoła „małej
+wojny”), Hiszpanii (1898 i wojna domowa), Holandii od 1930 (ataki
+niszczycieli prowadzone przez krążowniki, walka nocna), Skandynawii (flota
+przybrzeżna jako odstraszanie) i Grecji (samodzielny manewr Kunduriotisa
+pod Elli i Limnos). Źródła są w każdym wierszu; liczby pozostają
+kalibracją rozgrywki. Nadal bez źródła: Portugalia i Holandia przed 1930.
+STATUS: wydane jako Iron Admiral 1.2.56.
+--------------------------------------------------------------------------
+107. IRON ADMIRAL 1.2.57 (DIP_GG_FIXES 1.11.92) - ARTYLERIA GŁÓWNA BIJE W BLISKIEGO WROGA - 2026-10-22
+--------------------------------------------------------------------------
+1. Wybór celu artylerii głównej: zgłoszenie gracza pokazało trzy krążowniki
+pancerne ostrzeliwujące lekki krążownik kilkanaście km dalej, podczas gdy
+wrogi krążownik pancerny w odległości około 4 km nie był ostrzeliwany z dział
+głównych, a cel zmieniał się między nimi ponad dwadzieścia razy. Przyczyna:
+limit rozdziału ognia liczył pancerniki, które już strzelały do bliskiego
+krążownika, więc krążowniki dostawały wolny cel daleko, a ocena celu
+faworyzowała słabo opancerzony lekki krążownik przy zbyt małej karze za
+odległość. Teraz wróg w bliskim zasięgu (większa z wartości 5 km i 30%
+zasięgu dział) jest zawsze brany pod uwagę niezależnie od limitu rozdziału
+ognia i dostaje premię rosnącą w miarę zbliżania się, odległość waży więcej
+w ocenie, a okręt trzyma obecny cel, dopóki inny nie jest wyraźnie lepszy.
+Cel wskazany przez gracza nadal nigdy nie jest nadpisywany.
+2. Prototyp ciągłej mapy kampanii (ustawienie ContinuousMap) jest dołączony,
+ale domyślnie wyłączony.
+STATUS: wydane jako Iron Admiral 1.2.57.
+--------------------------------------------------------------------------
+108. IRON ADMIRAL 1.2.58 (DIP_GG_FIXES 1.11.93) - KONIEC BEZNADZIEJNYCH STRZAŁÓW TORPEDAMI - 2026-10-22
+--------------------------------------------------------------------------
+1. Torpedy okrętów AI: zgłoszenie gracza pokazało wrogi krążownik pancerny
+odpalający torpedy bez żadnej szansy na trafienie. Automatyczny ogień
+torpedowy gry (zaostrzony w params.csv: ammo_normal_torp_acc_threshold 0.1,
+ammo_torp_always_shoot_range 4500 m) nie sprawdza, czy torpeda może dogonić
+poruszający się cel. Teraz okręt AI wstrzymuje torpedy, dopóki strzał jest
+beznadziejny: cel jest poza zasięgiem torped, cel jest małym okrętem (nie
+okrętem liniowym ani wyraźnie większym od strzelającego) poza bliskim
+zasięgiem, cel ucieka szybciej niż torpeda albo droga do punktu spotkania
+(z mierzonego kursu i prędkości celu) przekracza 85% zasięgu torpedy.
+W odległości do 1,5 km torpedy nigdy nie są wstrzymywane. Ustawienia:
+TorpedoSense, TorpedoSensePlayer (ta sama kontrola dla okrętów gracza,
+domyślnie wyłączona), TorpedoSenseCloseRange, TorpedoSenseTorpedoSpeed,
+TorpedoSenseRangeMargin. Wstrzymania i zwolnienia trafiają do logu bitwy.
+STATUS: wydane jako Iron Admiral 1.2.58.
+--------------------------------------------------------------------------
+109. IRON ADMIRAL 1.2.59 (DIP_GG_FIXES 1.11.94) - KONIEC TORPED W PUSTE MORZE - 2026-10-22
+--------------------------------------------------------------------------
+1. Torpedy na złą burtę: zgłoszenie gracza pokazało wrogi krążownik pancerny
+odpalający torpedy na burtę, po której nie było żadnych okrętów. Gra
+prowadzi osobne celowanie dla broni każdej burty; celowanie torped jednej
+burty mogło mieć cel leżący po drugiej stronie. Takie celowanie jest teraz
+kasowane i gra wybiera cel od nowa. Burta każdej grupy broni nie jest
+zakładana, tylko potwierdzana w każdej bitwie z celowania dział tej grupy;
+grupa, której działa strzelają na obie burty (stanowiska w osi), pozostaje
+nietknięta, a cel torped wskazany przez gracza nigdy nie jest zmieniany.
+Ustawienie: TorpedoSideCheck.
+2. Kontrola wystrzałów torped: każda torpeda jest sprawdzana raz po
+wystrzeleniu; jeśli w zasięgu nie ma wroga w granicach 40 stopni od jej
+kursu, log bitwy zapisuje strzelającego, kierunek strzału i celowanie torped
+obu burt, tak by każdy pozostały przypadek dało się wyjaśnić.
+STATUS: wydane jako Iron Admiral 1.2.59.
+--------------------------------------------------------------------------
+110. IRON ADMIRAL 1.2.60 (DIP_GG_FIXES 1.11.95) - OKRĘTY PODDANE: BEZ TORPED, BEZ STRATY PO POWROCIE - 2026-10-22
+--------------------------------------------------------------------------
+1. Torpedy do okrętów poddanych: własne celowanie torped gry nie pomija
+okrętu, który opuścił banderę (wybór celu dział w modzie już to robił).
+Celowanie torped na okręt poddany jest teraz kasowane, a kontrola
+beznadziejnych strzałów wstrzymuje torpedy dla takiego celu. Znalezione
+w bitwie gracza: wrogi krążownik pancerny odpalał torpedy w stronę poddanego
+niszczyciela.
+2. Okręt poddany, wracający do strony, która wygrała bitwę, mógł przepaść:
+uszkodzenie przekazywane do kampanii było podnoszone do wartości przejęcia,
+ale bez górnej granicy, więc okręt, który skończył bitwę z uszkodzeniem
+1,00, tonął zaraz po „zwrocie” (DD V-2 w kampanii gracza). Uszkodzenie jest
+teraz ograniczone do 0,95.
+3. Okręt gracza, który się poddał, nie uruchamia już logiki szarży
+torpedowej zwiadu.
+STATUS: wydane jako Iron Admiral 1.2.60.
+--------------------------------------------------------------------------
+111. IRON ADMIRAL 1.2.61 (DIP_GG_FIXES 1.11.98) - POPRAWKI TORPED, WYDAJNOŚĆ BITEW - 2026-10-22
+--------------------------------------------------------------------------
+1. Kontrola burty torped z 1.2.59 (TorpedoSideCheck) jest wyłączona.
+W dużej bitwie burta każdej grupy broni była „potwierdzana” z celowania dział,
+gdy wszyscy wrogowie byli po jednej stronie, i prawidłowe celowanie torped
+drugiej grupy było kasowane raz za razem (30 razy w jednej bitwie).
+Ustawienie zostaje jako opcja eksperymentalna, domyślnie wyłączona;
+istniejące ustawienia są jednorazowo wyłączane. Torpedy nadal nigdy nie są
+kierowane na okręty poddane.
+2. Kontrola beznadziejnych strzałów torpedami: mierzona prędkość celu jest
+ograniczona do jego prędkości maksymalnej. Skok pozycji sprawiał, że krążownik
+21-węzłowy „uciekał torpedzie” z 1,5 km.
+3. Kontrola wystrzałów torped: torpeda lub okręt zniszczony w tej samej
+klatce nie przerywa już sprawdzania.
+4. Wydajność bitew: wybór celu liczy dane o wrogach (widoczność, odległość,
+uszkodzenia, kaliber, przebijalność) raz na okręt zamiast raz na grupę dział;
+okręty wybierają cele w rozłożonych momentach zamiast wszystkie w tej samej
+klatce; stan okrętów w bitwie jest czyszczony na początku każdej bitwy.
+W bitwie testowej z 20 okrętami mod zajmował około 0,7 ms z 30-45 ms klatki.
+5. Diagnostyka pancerza (tylko log) jest domyślnie wyłączona, a jej zaczepy
+przy każdym trafieniu pocisku instalują się tylko po włączeniu; istniejące
+ustawienia są jednorazowo wyłączane.
+6. Log wydajności: co 30 s bitwy wiersz [Perf] z liczbą klatek, najwolniejszą
+klatką, liczbą okrętów i torped oraz czasem każdej części moda; podczas
+przeliczania tury czas zaczepów moda. Ustawienie: PerformanceLog.
+7. Ciągła mapa kampanii (prototyp, domyślnie wyłączona) po włączeniu zapisuje
+w logu listę elementów rysujących mapę.
+STATUS: wydane jako Iron Admiral 1.2.61.
+--------------------------------------------------------------------------
+112. IRON ADMIRAL 1.2.62 (DIP_GG_FIXES 1.11.101) - PANELE WEDŁUG SKALI UI, KRÓTSZY KONIEC TURY, OBRONA TORPEDAMI - 2026-10-22
+--------------------------------------------------------------------------
+1. Panele moda (F7 wywiad, F8 skarb, F10 ustawienia, handel, raport bitwy,
+meldunki, decyzje, diagnostyka) skalują się razem z interfejsem gry:
+używają skali płótna interfejsu gry, która zawiera już ustawienie skali
+gracza i rozdzielczość. Na ekranie 4K były rysowane w surowych pikselach
+i były zdecydowanie za małe. Kliknięcia i przewijanie działają
+w przeskalowanych panelach. Ustawienia: ModUiScaleAuto, ModUiScale
+(dodatkowy mnożnik, domyślnie 1).
+2. Pamięć nieudanych projektów (kampania): na koniec tury AI projektuje
+nowe okręty generatorem gry, a nieudany projekt zużywa wszystkie 4 próby
+(10-45 s każda). Państwo, któremu nie udał się projekt na danym kadłubie,
+ma teraz na tym kadłubie 1 próbę przez kolejne 12 miesięcy; udany projekt
+kasuje wpis. Każdy projekt trafia do logu z wynikiem i czasem. Ustawienia:
+ShipGenMemory, ShipGenMemoryMonths, ShipGenMemoryTries.
+3. Torpedy w obronie własnej: okręt może odpowiedzieć torpedami lekkiemu
+okrętowi, który się zbliża (atakuje go torpedami), w granicach 60% zasięgu
+torped; małe cele daleko albo niezbliżające się nadal nie są warte torpedy.
+4. Kontrola beznadziejnych strzałów torpedami: decyzja o wstrzymaniu lub
+zwolnieniu obowiązuje co najmniej 4 s, a granica zasięgu ma 5% zapasu (bez
+przełączania co sekundę przy granicy).
+5. Jednorazowe zmiany ustawień działają w pierwszej klatce i są od razu
+zapisywane.
+6. Log wydajności: podczas przeliczania tury wiersz [Perf] pokazuje czas
+zaczepów moda w sprawdzaniu tonażu, kosztów i możliwości budowy (w teście
+ułamek procenta tury).
+7. Ciągła mapa kampanii (prototyp, domyślnie wyłączona): czarne płaszczyzny
+gry poza krawędziami mapy są ukrywane, gdy mapa jest włączona, dzięki czemu
+kopie mapy są widoczne.
+STATUS: wydane jako Iron Admiral 1.2.62.
+--------------------------------------------------------------------------
+113. IRON ADMIRAL 1.2.63 (DIP_GG_FIXES 1.11.102) - MNIEJSZE DYMKI MELDUNKÓW W BITWIE - 2026-10-22
+--------------------------------------------------------------------------
+1. Dymki meldunków nad okrętami w bitwie mają własną skalę, 0,55 skali
+paneli. Po skalowaniu paneli z 1.2.62 brały pełną skalę paneli i na ekranie
+4K były około dwa razy większe niż wcześniej; tekst ma teraz mniej więcej
+wielkość sprzed skalowania, a dymki są węższe. Ustawienie:
+BattleDispatchBubbleScale (1 = wielkość paneli).
+STATUS: wydane jako Iron Admiral 1.2.63.
+--------------------------------------------------------------------------
+114. IRON ADMIRAL 1.2.64 (DIP_GG_FIXES 1.11.105) - TRWAŁA PAMIĘĆ GENERATORA, BRAKUJĄCE PROJEKTY WŁASNYCH OKRĘTÓW - 2026-10-22
+--------------------------------------------------------------------------
+1. Pamięć nieudanych projektów generatora: zapamiętane porażki par
+państwo/kadłub są trzymane w UserData\IronAdmiral\shipgen_failures.txt.
+W 1.2.62 ginęły przy każdym uruchomieniu gry, więc gra restartowana między
+turami nie oszczędzała żadnej próby.
+2. Brakujące projekty własnych okrętów: kilka sekund po wczytaniu kampanii
+każdy okręt gracza, którego projektu nie ma na liście projektów gracza (np.
+starsza zdobycz), dostaje kopię swojego projektu, dzięki czemu można go
+przebudować. Okręty, których projekt jest na liście, ale ukryty albo należy
+do innego państwa, trafiają do logu. Ustawienie: RepairMissingDesigns.
+STATUS: wydane jako Iron Admiral 1.2.64.
+--------------------------------------------------------------------------
+115. IRON ADMIRAL 1.2.65 (DIP_GG_FIXES 1.11.106) - POPRAWKA BEZPIECZEŃSTWA CIĄGŁEJ MAPY - 2026-10-22
+--------------------------------------------------------------------------
+1. Ciągła mapa kampanii (prototyp, domyślnie wyłączona): pozycja kamery była
+zawijana dwiema pętlami; odległa lub błędna pozycja (np. kamera tuż po
+bitwie) mogła sprawić, że kręciły się bez końca, co wygląda jak zawieszenie
+gry. Pozycja jest teraz zawijana jednym krokiem, a pozycje daleko poza mapą
+zostają grze. Gra zawiesiła się po bitwie przy włączonej mapie; to
+najbardziej prawdopodobna przyczyna.
+2. Ciągła mapa jest ustawiana od nowa dla każdej nowej mapy kampanii (po
+bitwie albo wczytaniu); wcześniej zostawały kopie i ukryte płaszczyzny
+starej mapy.
+STATUS: wydane jako Iron Admiral 1.2.65.
+--------------------------------------------------------------------------
+116. IRON ADMIRAL 1.2.66 (DIP_GG_FIXES 1.11.141) - POPRAWKI AI W BITWIE, TORPED I PRYZÓW - 2026-10-23
+--------------------------------------------------------------------------
+1. Dane własnego okrętu w bitwie: po zaznaczeniu i odznaczeniu
+niezidentyfikowanego okrętu wroga panel danych własnych okrętów gracza
+pozostawał ukryty. Jest znów widoczny.
+2. Artyleria pomocnicza: gdy okrętowi nie zagraża torpedowiec, artyleria
+pomocnicza strzela do najbliższego wroga w zasięgu; zadane już uszkodzenia
+rozstrzygają tylko między celami w prawie tej samej odległości.
+3. Przełącznik F10 "Beta updates" (Information and updates): sprawdzanie
+aktualizacji idzie za linią beta albo stabilną; z wersji beta proponuje
+też powrót do najnowszej wersji stabilnej.
+4. Zdobyte okręty: pryz, którego projekt został usunięty (widoczny we
+flocie, brak w konstruktorze, bez możliwości modernizacji), dostaje kopię
+projektu należącą do zdobywcy. Kopia jest zwykłym projektem widocznym w
+konstruktorze. Sprawdzane przy wczytaniu kampanii i co miesiąc.
+5. AI w bitwie, okręty liniowe, które nie przebijają celu: odchodzą dopiero
+po rozpoznaniu celu i po dwóch minutach czasu bitwy (HopelessEscapeDelay),
+a wcale, gdy ich strona ma co najmniej 1,5 raza większy tonaż bojowy od
+wroga (HopelessFightOnRatio). Wcześniej krążownik potrafił zawrócić w
+chwili dostrzeżenia okrętu własnej klasy, a atakujący zespół jedenastu
+okrętów odstąpił od dwóch. Meldunek nie mówi już o trafieniach, których
+nie było.
+6. Kontrola torped okrętów gracza (TorpedoSensePlayer): własne okręty
+gracza mogą wykorzystać pełny zasięg torped; margines 85% wstrzymywał
+strzały o kilkadziesiąt metrów za granicą. Okręty AI zachowują margines.
+STATUS: wydane jako Iron Admiral 1.2.66.
+--------------------------------------------------------------------------
+Ostatnia aktualizacja pliku: 2026-10-14 (koszt badań: x10, premia budżetowa: w połowie do vanilla, naprawiono budowę floty przez AI, research_progress_base: 1, research_late_years_to_double: 2, naprawiono brak floty u nacji startujących bez okrętów, podniesiono startowy budżet gotówkowy dla wszystkich, cofnięto wagę wieży dział do vanilla — naprawiono brak możliwości ustawienia pancerza na małych kalibrach, naprawiono uszkodzony wiersz CSV blokujący odblokowanie nowoczesnych pancerników, obniżono minimalny tonaż kadłubów Modern Battleship do 35000 ton dla wszystkich nacji, naprawiono ten sam problem tonażu dla warstwy Super Battleship i wcześniejszych kadłubów BB oraz dla 5 permanentnie niebudowalnych kadłubów DD, ustawiono fizycznie uzasadniony maksymalny tonaż 200000-240000 ton dla warstwy Super Battleship i zastąpiono nieskończony limit BB po hull_strength_end wartością 240000, dodano bonus radarowy do walki nocnej i złej pogody dla technologii aim_rangefinder_11/12/13, przywrócono terytoria suwerennych państw minor w provinces.csv i w save_0/save_4, wzmocniono minory, złagodzono kryzys ekonomiczny po przegranej wojnie, naprawiono kontroler "v" Mongolii, przyspieszono badania o 20%, wzmocniono specjalizacje nacji x1,5, profil technologiczny Bizancjum = suma greece_ai i russia_ai, profil Bizancjum x1,5, cofnięto profil Bizancjum x1,5, dodatek DIP_GG_Fixes.dll łapiący błąd CheckMinorNationThreat, łatka CheckMinorNationThreat potwierdzona w grze, automatyczne projekty współdzielone w DIP_GG_Fixes 1.1, DIP_GG_Fixes 1.2: krążowniki zamiast pancerników przy braku pieniędzy, większa pojemność portów minorów, DIP_GG_Fixes 1.3: wydarzenia równowagi sił, łatka na błąd TryGenerateSmallerNationsBattle, DIP_GG_Fixes 1.4: zmiany stosunków dyplomatycznych x1,5, DIP_GG_Fixes 1.5: strażnik zablokowanej budowy okrętów AI, DIP_GG_Fixes 1.6: pogorszenie stosunków x4, naprawa okrętu RODOS w save_4, agresywniejsze torpedy w automatycznym ogniu, DIP_GG_Fixes 1.7: szarża torpedowa lekkich okrętów AI i skupianie ognia, DIP_GG_Fixes 1.8–1.9: walka zamiast ucieczki, odłączanie wolnych okrętów, doktryny narodowe battleDoctrines.csv, DIP_GG_Fixes 1.10.0: karencja 24 mies. przed rozpadem gospodarczym, osłona turretCalibers przy ładowaniu okrętów, lose_provinces_threshold uznany za martwy parametr, porównanie przebijalności 15/16/18" z tabelami Okuna, wiersze 16–21" penetration.csv oparte na tabelach Okuna, Iron Admiral 1.1: scalenie z DIP GG 1.3.5 i TweaksAndFixes 3.21.1, DIP_GG_Fixes 1.10.1, paczka „tylko Mods”, DIP_GG_Fixes 1.10.2: naprawa duplikatów projektów współdzielonych, migracja save_4 do 1.1, poprawka startu nowej kampanii: taf_force_no_predef_designs=1, kadłub Experimental Small Ironclad: limit kalibru 10", min. 2 lufy, obniżony minimalny pas pancerników w generatorze pancerza dla 1890 (6", DIP_GG_Fixes 1.11.16: kryzys skarbu (pożyczka wojenna, dodruk z inflacją, cięcia floty, Iron Admiral 1.2.8: historia wersji dzień po dniu, objaśnienie numeracji paczki i biblioteki, DIP_GG_Fixes 1.11.17: kryzys skarbu wg głębokości długu, diagnostyka zamówień stoczniowych AI, DIP_GG_Fixes 1.11.18: granty balance of power tylko dla wypłacalnych, rozbicie wydatków w diagnostyce, DIP_GG_Fixes 1.11.19: budżet badań AI równoważony deficytem, bez rozbudowy stoczni przy deficycie, DIP_GG_Fixes 1.11.20: kolejny środek zaradczy przy głębokim długu, pozycja "other" w diagnostyce, DIP_GG_Fixes 1.11.21: ochrona pola stanu kryzysu skarbu, łagodniejsze sumowanie inflacji), bankrut buduje tanie okręty) i 1900 (7.5"), diagnostyka generatora projektów taf_debug_shipgen_info=2, Experimental Small Ironclad minimum 1 wieża, DIP_GG_Fixes 1.11.0: szarże wg zasięgu torped i prędkości, szarże i skracanie dystansu ciężkich okrętów AI, szarża zwiadu gracza, blokada torped przed własnymi okrętami, inteligentny wybór celów, weterańskość nieliniowa, kapitulacja wg wyszkolenia, panika, przejmowanie poddanych okrętów, DIP_GG_Fixes 1.11.1: stały powód w logu szarży, przebicie porównywane z efektywnym pancerzem pasa, DIP_GG_Fixes 1.11.2: wybór celów przez blokadę celu należącą do moda (gra nadpisywała wybór co kilkaset ms), DIP_GG_Fixes 1.11.3: panika z ubytku załogi, przebicie pasa w cm→mm, bez zerowania celowania przy tym samym celu, pryzy zdejmowane z list zatopionych z załogą pryzową, celność na dużym dystansie w dalmierzach radarowych wg Jurensa (x2,6 1920-1945), DIP_GG_Fixes 1.11.4: flota podbitego minora przechodzi do zdobywcy zamiast na złom, naprawa komunikatu balance of power, DIP_GG_Fixes 1.11.5: flota do zdobywcy także dla mocarstw (gra sama przenosi okręty do innego portu, gdy jest), DIP_GG_Fixes 1.11.6: przejęty okręt (pryz, podbój) przynosi projekt do listy nowego właściciela, DIP_GG_Fixes 1.11.7: narodowe profile badań dla gracza i AI (techBonuses.csv, -10..+50%), DIP_GG_Fixes 1.11.8: przebicie w mm (nie cm), histereza skracania dystansu, Iron Admiral 1.2.0: numeracja paczek X.Y.Z, DIP_GG_Fixes 1.11.9: sprawdzanie aktualizacji w grze, DIP_GG_Fixes 1.11.10: grant balance of power tylko w logu (ReportImportant rzuca wyjątek dla okrętów AI), DIP_GG_Fixes 1.11.11: aktualizacja z gry po kliknięciu gracza (SHA-256, podmiana DLL przez rename), DIP_GG_Fixes 1.11.12: limit sprawdzania aktualizacji 30 s z powtórką, DIP_GG_Fixes 1.11.13: okno aktualizacji dopiero po ekranie ładowania, DIP_GG_Fixes 1.11.14: instalacja aktualizacji plik po pliku (załadowane DLL przez rename), komunikaty po angielsku, DIP_GG_Fixes 1.11.15: pryzy i przejęcia potwierdzone w grze, kontrola duplikatów projektów przez designsAll, Iron Admiral 1.2.14: paczki zip ze standardowymi ścieżkami (ukośnik /), sprawdzanie .NET 6 w instalatorze, Iron Admiral 1.2.15: skrypt instalacyjny Install-IronAdmiral.ps1, instrukcja ręcznej instalacji MelonLoadera, Iron Admiral 1.2.16: produkcja seryjna (prototyp, krzywa uczenia, partia, wspólny dok, obłożenie stoczni, utrzymanie sióstr), inflacja względem PKB z poziomem bazowym 1%, rating kredytowy i oprocentowanie = inflacja + marża, zmniejszanie długu przez inflację, oszczędności = inflacja minus 1,5 pkt, panel skarbu F8, inflacja w oknie Finanse, miesięczny raport skarbu, rozdział w pomocy gry, poradnik kampanii GUIDE_EN.md, Iron Admiral 1.2.17: wyjaśnienie inflacji jako dopłaty, nie poziomu cen, Iron Admiral 1.2.18: rozbudowa stoczni AI tylko przy stałej lub dużej nadwyżce, Iron Admiral 1.2.19: refity zlecone razem, bez części okrętów na mapie, przerwa w serii od daty ukończenia, diagnostyka wojen, Iron Admiral 1.2.20: wojny koalicyjne przeciw dominującemu mocarstwu, bez projektów AI bez możliwości budowy, Iron Admiral 1.2.21: refity okrętów ponad limitami traktatowymi (+3000 t), osiągalne szarże torpedowe, bez beznadziejnego skracania dystansu, zygzak, Iron Admiral 1.2.22: panel ustawień w grze (F10), Iron Admiral 1.2.23: zmasowany atak torpedowy, taranowanie, odwrót bezradnych pancerników, misje ucieczki (odwrót albo rozproszenie), zwrot od torped, pociski SAPC, szybkostrzelność wg NavWeaps, model rykoszetów Okuna, działa pomocnicze niszczycieli, diagnostyka pancerza, wycofane sprawdzanie save'ów, Iron Admiral 1.2.24: taktyka AI wg wielkości okrętów (zmasowany atak wg tonażu bojowego, cele torpedowe wg wielkości, odwrót głównych okrętów), poddane okręty dla zwycięzcy bitwy, poprawki produkcji seryjnej, Iron Admiral 1.2.25: zmasowany atak tylko przy dostatecznej liczbie okrętów torpedowych na cel, odwrót przy przewadze wroga, Iron Admiral 1.2.26: produkcja seryjna zaraz po wczytaniu kampanii, Iron Admiral 1.2.27: refit ponad limitem traktatowym da się zapisać, Iron Admiral 1.2.28: refit ponad limitem traktatowym - projekt otwarty w edytorze, Iron Admiral 1.2.29: refit ponad limitem traktatowym zapisany, potwierdzone w grze, Iron Admiral 1.2.30: powstania w zajętych prowincjach rdzennych z decyzją o stłumieniu, historyczna lista rdzeni narodowych, Iron Admiral 1.2.31: mgła wojny (mapa strategiczna, meldunki o kontakcie, identyfikacja w bitwie, AI w tej samej mgle, przechwycenia zależne od wywiadu), Iron Admiral 1.2.32: pomyłki w meldunkach tylko na typy posiadane przez flotę, Iron Admiral 1.2.33: raport problemu z panelu F10 i lokalna statystyka użycia za zgodą gracza, Iron Admiral 1.2.34: scenariusze - diagnostyka zapisów kampanii, Iron Admiral 1.2.35: noc i pogoda skracają identyfikację (widoczność w procentach), Iron Admiral 1.2.36: panel okrętu wroga bez danych przed identyfikacją, znaczniki wrogich flot wzdłuż ich trasy morskiej zamiast na lądzie, Iron Admiral 1.2.37: przesunięcie znaczników także dla stojących zespołów, sprawdzane testem lądu, Iron Admiral 1.2.38: panel okrętu wroga ukryty w każdej klatce do identyfikacji, Iron Admiral 1.2.39: widoczność bitwy w km - identyfikacja w dzień z kilkunastu km, Iron Admiral 1.2.40: 50 współdzielonych projektów okrętów w paczce moda, Iron Admiral 1.2.41: raport z bitwy w oknie wyniku bitwy, Iron Admiral 1.2.42: mniejszy błąd pozycji na mapie, naprawa uszkodzonego pliku ustawień, Iron Admiral 1.2.43: niedokładnie znane floty nie są rysowane na lądzie, Iron Admiral 1.2.44: mocarstwa bez portów czekają na ich odzyskanie, Iron Admiral 1.2.45: meldunki z bitwy w logu, Iron Admiral 1.2.46: starzejące się meldunki o kontaktach, noc zdradza strzelających, Iron Admiral 1.2.47: 920 projektów z Ultimate Admiral's Shippack, Iron Admiral 1.2.48: kąt trafienia w pancerz, handel okrętami, klasy historyczne, nowa licencja, Iron Admiral 1.2.49: poprawki okna handlu i kąta trafienia, 48 klas historycznych, Iron Admiral 1.2.50: raport z bitwy w osobnym panelu obok okna wyniku, Iron Admiral 1.2.51: projekty Shippack oczyszczone z technologii nieznanych DIP, Iron Admiral 1.2.52: bitwy własne - najpierw klasy historyczne, krok projektów predefiniowanych domyślnie wyłączony, Iron Admiral 1.2.53: 147 klas historycznych, Iron Admiral 1.2.54: AI bitewne według regulaminów walki flot, doktryny według państw i okresów, meldunki nad okrętami, Iron Admiral 1.2.55: poprawki okna wywiadu i panelu skarbu, tryb zrzutów ekranu, potwierdzenia w grze, Iron Admiral 1.2.56: 16 wież znów się wczytuje, doktryny kolejnych flot, Iron Admiral 1.2.57: artyleria główna bije w bliskiego wroga, Iron Admiral 1.2.58: koniec beznadziejnych strzałów torpedami, Iron Admiral 1.2.59: koniec torped w puste morze, Iron Admiral 1.2.60: bez torped do okrętów poddanych, okręty poddane wracają bez straty, Iron Admiral 1.2.61: kontrola burty torped wyłączona, limit prędkości celu, wydajność bitew, Iron Admiral 1.2.62: panele według skali UI, pamięć nieudanych projektów, torpedy w obronie własnej, Iron Admiral 1.2.63: mniejsze dymki meldunków w bitwie, Iron Admiral 1.2.64: pamięć generatora zachowana między uruchomieniami, przywracanie brakujących projektów własnych okrętów, Iron Admiral 1.2.65: poprawka bezpieczeństwa ciągłej mapy, Iron Admiral 1.2.66: zasady odwrotu AI w bitwie, pełny zasięg torped okrętów gracza, projekty pryzów w konstruktorze, panel własnego okrętu, artyleria pomocnicza, przełącznik Beta updates)
+==========================================================================
+```
