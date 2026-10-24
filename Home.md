@@ -15,7 +15,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 
 ## Downloads and links
 
-- Nexus Mods: https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66 (stable installer, Mods-only zip, beta file)
+- Nexus Mods: https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66 (stable installer and Mods-only zip; the beta is on GitHub and in the in-game updater only)
 - GitHub releases: https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases (stable marked *latest*, betas marked *pre-release*)
 - Campaign guide: [GUIDE_EN.md](https://github.com/KlaudiuszLedwoch/Iron-Admiral/blob/main/GUIDE_EN.md)
 - Changelogs: [CHANGELOG_EN.txt](https://github.com/KlaudiuszLedwoch/Iron-Admiral/blob/main/CHANGELOG_EN.txt) / [CHANGELOG_PL.txt](https://github.com/KlaudiuszLedwoch/Iron-Admiral/blob/main/CHANGELOG_PL.txt)
