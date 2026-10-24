@@ -1,6 +1,6 @@
 # Beta testing
 
-_Current beta: **1.2.69-beta.41** (24 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus). Switch *Beta updates* in the F10 panel to follow the line in-game._
+_Current beta: **1.2.69-beta.45** (24 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus). Switch *Beta updates* in the F10 panel to follow the line in-game._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, generator times), which is what I calibrate from.
 
@@ -20,6 +20,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | beta.21–beta.25 | HE shells blow through thin plating up to a quarter of their calibre; shell drag refitted to real range tables (15"/42, 5"/51); historical muzzle velocity and shell weight per calibre and gun generation (gaps interpolated); hit types counted on the damage path | measuring in the next battles |
 | beta.26–beta.35 | Range from physics and technology: muzzle velocity from the researched technologies, mount elevation per gun generation (13.5–45°), range = what the shell reaches at that elevation; division card shows the order in force; Free action fights or hunts; range tags from the selected division; start hulls of 1890 fall under the newest-hull rule for the AI designer; shared designs load with unknown technologies skipped; generator may fit one main turret fewer instead of giving a modern hull up; monthly fleet age report | AI designs now on current hulls; range values under review |
 | beta.36–beta.41 | AI occupation decisions for every province each month; decision windows wait for the game's own popups; technology diffusion and catch-up (known technologies cheaper, far-ahead ones dearer, free known-to-all technologies for powers behind); MelonLoader console no longer freezes the game when clicked; capped AP shells by shell technology; prize crews from the winner's crew pool; AI divisions keep their distance | first turns under observation |
+| beta.42–beta.45 | Catch-up technologies now marked researched; AI designer's main calibre capped by hull tonnage as history had it (12" up to 20,000 t … 17" up to 52,000 t) — the full generator log had shown 15–16" guns and 8" casemates chosen for a 24,000 t hull and four minutes of failed weight reduction; ship parts left on the campaign map without their ship (green turrets at map scale) logged and hidden; lost territory: every great power works to win back the provinces it held at the campaign start — worse relations with the holder, war when strong enough or when the holder is at war already, land offensives, provinces returned at peace | first session: 154 of 298 hulls capped, generator succeeding on bb_1/bc_1/cl hulls within 20–100 s; the rest under observation |
 
 ## What I am watching
 
