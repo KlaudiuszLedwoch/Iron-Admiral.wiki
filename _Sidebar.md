@@ -12,4 +12,5 @@ stable 1.2.68 / beta 1.2.69-beta.25
 - [Beta testing](Beta-testing)
 - [Changelog EN](Changelog-EN) / [PL](Changelog-PL)
 - [Licence](Licence)
+- [Help wanted](Help-wanted)
 - [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
