@@ -1,9 +1,9 @@
 # Campaign guide
 
-_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 October 2026. Stable: 1.2.72, beta: 1.2.72-beta.3. The repository file is the source of truth._
+_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 October 2026. Stable: 1.2.72, beta: 1.2.73-beta.1. The repository file is the source of truth._
 
 
-_Guide as of 25 October 2026. Latest version: Iron Admiral 1.2.71. Updated with every release._
+_Guide as of 25 October 2026. Latest version: Iron Admiral 1.2.72. Updated with every release._
 
 > **Iron Admiral** is a free mod for Ultimate Admiral: Dreadnoughts, built on DIP The Great Game: a battle and campaign AI that fights back, a deeper economy and historical data. Download, source code and full changelog: **https://github.com/KlaudiuszLedwoch/Iron-Admiral** (latest packages in [releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/releases)).
 
@@ -249,6 +249,7 @@ Every rule can be switched off in the F10 panel (group Battle AI).
 - **25 October 2026, Iron Admiral 1.2.69:** the beta line of 23-25 October promoted to stable - ballistics from physics and technology, hit chance by fire-control technology, HE through thin plating, division orders in battle, occupied lands decided province by province, lost territory, technology diffusion, historical weights, an AI designer that limits its guns by displacement and trims overweight attempts, refits for the buyers of your ships, eight new Help chapters.
 - **25 October 2026, Iron Admiral 1.2.70:** damage model step 1 - armour quality measured against Krupp cemented armour (heavy shells pierce what they pierced historically), your target orders hold, AI battleships that cannot pierce your line keep fighting your lighter ships, no mod panels over the battle result windows.
 - **25 October 2026, Iron Admiral 1.2.71:** damage model step 2 - penetration from the physics of each shot (striking velocity and angle of fall; Okun's formulas for belts and decks); one physical gun for the gun window, the shells' flight, the range and the penetration; the gun window shows the battle values; a log line for every hit.
+- **25 October 2026, Iron Admiral 1.2.72:** torpedo run settings by navy and torpedo technology chosen in battle and torpedo target priorities; damage of AP shells passing clean through (war damage reports); physical gun step 2b (shell of the bore as built, historical muzzle velocity with the technology bonus); battle AI: escort first, transports after; scouts head for smoke reported by the lookouts.
 
 ---
 
