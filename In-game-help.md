@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help). Updated with every release; current beta 1.2.69-beta.9. Source of truth: `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral)._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help). Updated with every release; current beta 1.2.69-beta.57. Source of truth: `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral)._
 
 ## 1. Iron Admiral - what is different
 
@@ -17,6 +17,15 @@ _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's bu
 [=] Research, ships and technology
 [=] Treasury panel, reports and settings
 [=] Fog of war
+[=] Custom battles: where the ships come from
+[=] Division orders in battle
+[=] Ballistics from physics and technology
+[=] Occupied lands - decisions
+[=] Lost territory
+[=] Technology diffusion and catch-up
+[=] The AI's ship designs
+[=] Ship trade and refits for buyers
+[=] AI divisions in battle - spacing and doctrine
 
 The add-on writes what it does to MelonLoader/Latest.log - useful when something looks odd.
 
@@ -157,3 +166,82 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *What to do:* keep *Shared Designs* on to fight with historical classes. Turn *Pregenerated* on only if you have installed predefined design files made for DIP yourself; it stays on until you quit the game. To keep it on for good, use the setting *CustomBattlePregenerated* in the settings panel (*F10*).
 
+## 14. Division orders in battle
+
+*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+6*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target) and the game's own movement.
+
+*Tags.* The order in force is shown above the division and on its card. A move or retreat order you give by hand takes command back from the mod until you set an order again.
+
+*Torpedo evasion.* Your ships turn away from torpedoes they have sighted, timed by their turning circle and speed - not before the torpedoes are seen.
+
+*Range tags.* With a division selected, identified enemy ships carry a small distance tag above their class label, measured from that division.
+
+*Dispatches.* A short dispatch about a ship appears above it when something happens to it - torpedoes launched, a division breaking off, a surrender.
+
+## 15. Ballistics from physics and technology
+
+*Range is what the shell reaches.* A gun's range is no longer a number from a table. The shell leaves the muzzle at the velocity of the gun as built - calibre, barrel length and gun generation (Mk) as you researched them - with the weight and the nose shape (blunt, pointed, streamlined) of the shell technologies your navy has. The mount can elevate as far as its generation allows: Mk 1 13.5 degrees, Mk 2 15, Mk 3 20, Mk 4 30, Mk 5 45. The range is the distance that shell flies at that elevation, drag included. A 15-inch Mk 3 gun reaches about 22 km, as HMS Warspite did at 20 degrees; a Mk 4 mount at 30 degrees about 30 km.
+
+*Beyond that range* a shell keeps the physical arc: a shot at an extreme range plunges steeply instead of flying the game's flat line.
+
+*Historical shells.* Muzzle velocity and shell weight follow the real guns of each calibre and generation (gaps between known guns interpolated); drag comes from range tables of real guns (15"/42, 5"/51).
+
+*HE against thin plating.* A high-explosive shell that meets plating thinner than a quarter of its calibre blows through it and bursts inside instead of on the surface.
+
+*Barrels* rise to the elevation of the shot you see.
+
+*What it means for you:* the range shown in the designer is the real range of your guns with your technologies; research of shells and mounts lengthens it, not the calendar.
+
+## 16. Occupied lands - decisions
+
+*Province by province.* When a great power holds foreign core lands, each province is decided on its own: keep it under garrison, grant it autonomy, or pay its population. The window for each province appears when the question arises, and waits while the game shows a message of its own.
+
+*The AI decides too*, every month and for every province it holds, starting with the provinces closest to autonomy.
+
+*Costs.* Garrisons and payments cost several times what they did; a long occupation drains the treasury. Relations with the nation whose lands you hold fall within the game's range of -100 to +100.
+
+## 17. Lost territory
+
+*No great power forgets its lands.* The provinces a nation held at the start of the campaign and its national core lands count as lost territory while another nation holds them - Austria-Hungary restored with two provinces, France without Alsace, any power that lost a war.
+
+*Every month* the holder of lost territory is thought worse of (less when the holder is an ally). An AI power joins a war the holder is already fighting once the attitude is hostile, or declares war itself when its fleet is clearly stronger than the holder's. At war, its army attacks a lost province next to its own land. A won war returns up to two lost provinces at the peace, ports first.
+
+*Weights.* A core province counts in full, a colony half, a jewel in the crown such as India three quarters (the most developed quarter of the world's provinces). A single lost colony is a grievance, not a cause for war; two colonies or one core province are.
+
+*For you:* the same rules apply to your own lost provinces - your relations with the holder fall and your army attacks them when you are at war.
+
+## 18. Technology diffusion and catch-up
+
+*Known technologies spread.* A technology that other navies already have is researched faster, the more navies know it and the further behind the researcher is; a technology ten years ahead of what anyone else has is researched at half speed. This applies to you and to the AI.
+
+*Catch-up.* A great power far behind the average level of the fields (below 70 percent) receives a technology known to every other power each turn; one somewhat behind (below 85 percent) every second turn. The technology arrives fully researched.
+
+*Why.* In the period navies watched each other closely; what one fleet fielded, the others had within a few years. It also keeps the AI navies from fighting the 1930s with the hulls of 1905.
+
+*Research speed by nation* stays: each great power researches some fields faster and others slower, as its history had it.
+
+## 19. The AI's ship designs
+
+*Current hulls.* The AI designer uses only hulls whose technology is among the newest it has for the ship type, and designs it finished are kept and reused on later turns. A failure on a hull is remembered and that hull gets fewer attempts for a while.
+
+*Limits as history had them.* On a battleship or battlecruiser hull the designer's main calibre and the number of main turrets follow the hull's tonnage - 12-inch guns and six turrets on a 20,000-ton hull, 16-inch and four turrets on a 40,000-ton one - and the secondary battery is limited in number. Where a hull cannot take its full main battery, the next attempt may carry one turret fewer instead of giving the hull up.
+
+*Making weight.* A design that comes out overweight loses light guns first - smallest calibre first, in pairs, the secondary battery keeping at least four mounts - before the armour is cut, and a small weight asymmetry (under one percent of handling penalty) no longer throws the attempt away.
+
+*Shared designs.* The AI also draws on shared designs - Iron Admiral's historical classes and the Shippack - when one fits the nation and year; unknown technologies in a design are skipped on loading.
+
+*Historical weights.* Battleship machinery is heavier and cruiser machinery lighter per horsepower than in the base game, fuel for range follows real ships, secondary mounts and casemates weigh what the period's did.
+
+## 20. Ship trade and refits for buyers
+
+*Selling ships.* A ship you sell to another navy is remembered. After some years in foreign service the buyer may ask for a refit of that ship.
+
+*Three answers.* You can refit it in your own yards at a premium, sell the buyer a licence to do it in theirs for a share of the cost, or decline - a refused request costs a little goodwill, and a request left unanswered for three months lapses.
+
+*Yard work* is paid monthly while it lasts; the *Refits* tab of the ship trade window lists requests and jobs in progress.
+
+## 21. AI divisions in battle - spacing and doctrine
+
+*Spacing.* AI divisions keep a sea room between ships of one and a half times the game's default and avoid collisions, so a line of battle no longer fights board to board.
+
+*Doctrine.* Each navy and period fights by its own doctrine (Mods\battleDoctrines.csv): the battle line moves up first and the destroyers attack once the lines are engaged; a clearly weaker force sends its torpedoes first and withdraws its valuable ships under cover of the cheaper ones; destroyers with reload torpedoes turn away, reload and return; cruisers guard their battleships and pin your line from the other flank; fire is spread over several targets.
