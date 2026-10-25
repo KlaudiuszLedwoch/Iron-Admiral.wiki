@@ -1,6 +1,6 @@
 # Campaign guide
 
-_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 October 2026. Stable: 1.2.73, beta: 1.2.74-beta.11. The repository file is the source of truth._
+_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 October 2026. Stable: 1.2.74, beta: 1.2.74-beta.11. The repository file is the source of truth._
 
 
 _Guide as of 25 October 2026. Latest version: Iron Admiral 1.2.73. Updated with every release._
