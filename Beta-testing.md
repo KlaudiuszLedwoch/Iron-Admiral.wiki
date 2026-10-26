@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.75-beta.4** (26 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.75-beta.5** (26 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -16,6 +16,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.75-beta.1 / beta.2 | Battle log: hit lines and the battle summary carry the damage actually dealt by the mod's damage model and the pass-through rule, with the game's own figure in brackets when it differs (beta.1 was published with the previous DLL by mistake; beta.2 carries the fix) | in the logs since 25 October |
 | 1.2.75-beta.3 | Battle dispatches in the navies' own languages: German (Germany, Austria-Hungary), French, Italian, Russian, Japanese, Spanish, Chinese, Portuguese, Dutch, Swedish (Scandinavia), Greek (Byzantium); Britain and the USA in English; your own ships in English unless switched in F10; texts in `Mods\IronAdmiralLang`, replaceable from `UserData\IronAdmiral\Lang` | confirmed in a test battle: 12 languages loaded, German side reporting in German |
 | 1.2.75-beta.4 | 33 more historical classes in the class pack (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.75-beta.5 | Penetration on screen and in the AI's judgement from the same physics as the hit (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
