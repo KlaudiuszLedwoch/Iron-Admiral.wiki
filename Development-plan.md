@@ -1,6 +1,6 @@
 # Development plan
 
-_Reference: Iron Admiral 1.2.75-beta.13 (DIP_GG_Fixes 1.11.293) / stable 1.2.74, 26 October 2026._
+_Reference: Iron Admiral 1.2.75-beta.14 (DIP_GG_Fixes 1.11.294) / stable 1.2.74, 26 October 2026._
 
 _The order changes when player reports show something more urgent; bug fixes always go first and reach both lines._
 
