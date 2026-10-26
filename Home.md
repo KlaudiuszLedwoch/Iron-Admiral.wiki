@@ -11,6 +11,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 - **[In-game help](In-game-help)** — the chapter "Iron Admiral — new mechanics" of the game's built-in Help, mirrored here and updated with every release.
 - **[Development plan](Development-plan)** — what is being built, in which order, and what is still only an idea.
 - **[Beta testing](Beta-testing)** — what the current beta changes, what I am testing in it, and screenshots from the test sessions.
+- **Comparisons** (kept current with every beta; each table names the build it describes): [Differences from DIP](Differences-from-DIP), [Differences from vanilla](Differences-from-vanilla), [Differences from SMS](Differences-from-SMS).
 - **[Changes compared to DIP](https://github.com/KlaudiuszLedwoch/Iron-Admiral/blob/beta/DIP_CHANGES.md)** — the public list of combat values I changed against DIP, with a source for every value (repository, beta branch).
 
 ## Downloads and links

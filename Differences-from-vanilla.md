@@ -1,0 +1,66 @@
+# Differences from the base game (vanilla)
+
+Iron Admiral = DIP The Great Game 1.3.5 + my own layer. Compared with the unmodded game, some differences come from DIP and some from Iron Admiral; the column "From" says which. Where Iron Admiral replaced a DIP change, only the Iron Admiral result is listed. For the DIP side alone see [Differences from DIP](Differences-from-DIP).
+
+**Reference point:** the newest beta. Each table says which build it describes. "Stable since 1.2.N" means the feature is also in the stable line from that version on; "beta only" means it is so far only in the beta.
+
+## Content
+
+| Area | Vanilla | Iron Admiral | From | Status |
+|---|---|---|---|---|
+| Hulls and parts | Base game set | Several hundred more hulls and superstructures for new nations and eras | DIP | stable since 1.2.0 |
+| Playable nations | Base game majors | Eleven more nations playable | DIP | stable since 1.2.0 |
+| Technology tree | Base game tree | Reworked tree; national research profiles; technology diffusion and catch-up | DIP + Iron Admiral | stable since 1.2.0 (diffusion since 1.2.69) |
+| Ship designs supplied | The game's pregenerated designs | Historical classes rebuilt from real ships, plus the Shippack designs | Iron Admiral | stable since 1.2.48 |
+| Minor nations | Base game map | Historical territories restored, stronger minors | Iron Admiral | stable since 1.2.0 |
+
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+
+## Battle: ballistics, accuracy, damage
+
+| Area | Vanilla | Iron Admiral | From | Status |
+|---|---|---|---|---|
+| Shell flight | Game arcs | Physical arcs: real gravity, air drag by shell shape, historical muzzle velocity and shell weight | Iron Admiral | stable since 1.2.69 |
+| Gun range | Gun table | Distance the shell flies at the elevation of its mount generation | Iron Admiral | stable since 1.2.69 |
+| Hit rates | Game formula | Set by the fire-control equipment of the shooting ship, calibrated on historical battles | Iron Admiral | stable since 1.2.69 |
+| Dispersion | Game values | Game values, wider or tighter with the ship's fire-control technology | Iron Admiral | stable since 1.2.69 |
+| Penetration | Game penetration table and armour strengths | Penetration of every shot from physics, plate counted by its quality relative to Krupp cemented armour, angle of impact counted | Iron Admiral | stable since 1.2.74 (armour quality 1.2.70, angle 1.2.48) |
+| Damage | Game damage values | Historical damage model for penetrations; shells passing through damage by the place they went through; HE blows through thin plating | Iron Admiral | stable since 1.2.74 (pass-through 1.2.73, HE 1.2.69) |
+| Torpedo damage | Game base | Game base, scaled by the torpedo technologies of the firing ship | vanilla value restored by Iron Admiral | stable since 1.2.69 |
+| Ship weights | Game weights | Machinery, fuel and secondary mounts by the period's real ships | Iron Admiral | stable since 1.2.69 |
+| Hit log and battle report | - | Hit log for both sides, battle report panel | Iron Admiral | report since 1.2.50, hit log since 1.2.71; damage actually dealt in the log: beta only (1.2.75-beta.2) |
+
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+
+## Battle: AI and orders
+
+| Area | Vanilla | Iron Admiral | From | Status |
+|---|---|---|---|---|
+| Battle AI | Game AI | Torpedo charges by range and speed, reload and return, fleet doctrine by nation and period, no hopeless close-in, covered withdrawal | Iron Admiral | stable since 1.2.0, doctrines since 1.2.54 |
+| Orders for divisions | Game movement orders | Screen, Scout, Torpedo, Free action, Hunt; torpedo settings and target priorities; gun orders | Iron Admiral | stable since 1.2.69 (torpedo strips 1.2.72, gun orders 1.2.73) |
+| Crews | Game crew effects | Much wider gap between green and veteran crews; surrender and panic by training | Iron Admiral | stable since 1.2.0 |
+| Prizes | Game handling | Surrendered ships captured by the winner, with their design | Iron Admiral | stable since 1.2.24 |
+| Fog of war in battle | Game spotting | Ships detected first, identified later; night, weather and smoke shorten identification | Iron Admiral | stable since 1.2.31 |
+| Dispatches | - | Short reports above the ships, crews' voices | Iron Admiral | stable since 1.2.54; in each navy's language: beta only (1.2.75-beta.3) |
+
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+
+## Campaign
+
+| Area | Vanilla | Iron Admiral | From | Status |
+|---|---|---|---|---|
+| Economy | Game economy | DIP economy values underneath; inflation, credit rating, loans, savings, treasury panel (F8), monthly report | DIP + Iron Admiral | stable since 1.2.16 |
+| Series production | - | Prototype, learning curve, batches, shipyard workload | Iron Admiral | stable since 1.2.16 |
+| Treasury crisis | Game handling | War loan, money printing or fleet cuts; bankrupt navies build cheap ships | Iron Admiral | stable since 1.2.0 |
+| Diplomacy | Game diplomacy | Relations worsen faster than they improve; coalitions against a dominant power | Iron Admiral | stable since 1.2.20 |
+| Occupation and lost territory | Game handling | Decisions province by province for player and AI; great powers work to win back lost provinces | Iron Admiral | stable since 1.2.69 |
+| Strategic fog of war | Game visibility | Foreign forces shown as well as reconnaissance allows; contact reports can be wrong | Iron Admiral | stable since 1.2.31 |
+| Ship trade | Game handling | Buying and selling ships (F9), refits for buyers | Iron Admiral | stable since 1.2.48 |
+| AI shipbuilding | Game AI | Builds cruisers when short of money, newest hulls, designs kept and reused, limits by displacement | Iron Admiral | stable since 1.2.69 |
+| Settings and updates | - | F10 panel with a switch for every mechanic, in-game update check, problem report | Iron Admiral | stable since 1.2.22 |
+
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+
+## Sources
+
+The vanilla side comes from the base game's own data files compared file by file with DIP 1.3.5; the Iron Admiral side from the [changelog](Changelog-EN), the [in-game help](In-game-help) and [Changes vs DIP (sources)](Changes-vs-DIP), which lists the vanilla value next to the DIP and Iron Admiral values wherever I know it.
