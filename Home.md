@@ -14,6 +14,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 - **[In-game help](In-game-help)** — the chapter "Iron Admiral — new mechanics" of the game's built-in Help, regenerated from the newest beta at every release.
 - **[Campaign guide](Campaign-guide)** and **[Feature overview](Feature-overview)** — mirrors of the repository documents.
 - **Comparisons** (kept current with every beta; each table names the build it describes): [Differences from DIP](Differences-from-DIP), [Differences from vanilla](Differences-from-vanilla), [Differences from SMS](Differences-from-SMS).
+- **[Historical classes](Historical-classes)** — the real classes in the class pack and how each design compares with the historical ship (guns, belt, displacement, speed), regenerated at every release.
 - **[Changes vs DIP (sources)](Changes-vs-DIP)** — the combat values I changed against DIP, with a source for every value.
 - **[National tactics](National-tactics)** — the doctrines the battle AI follows by navy and period.
 - **[Development plan](Development-plan)** — what is being built, in which order, and what is still only an idea.

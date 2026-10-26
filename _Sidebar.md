@@ -6,6 +6,7 @@ stable 1.2.74 / beta 1.2.75-beta.4
 - [In-game help](In-game-help)
 - [Campaign guide](Campaign-guide)
 - [Feature overview](Feature-overview)
+- [Historical classes](Historical-classes)
 - [Changes vs DIP (sources)](Changes-vs-DIP)
 - [Differences from DIP](Differences-from-DIP)
 - [Differences from vanilla](Differences-from-vanilla)
