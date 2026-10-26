@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284) / stable 1.2.74, 26 October 2026._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285) / stable 1.2.74, 26 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 22 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -161,7 +161,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 ## 14. Division orders in battle
 
-*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+6*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target) and the game's own movement.
+*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+7*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies; with no crippled enemy in sight it waits by the main body) and the game's own movement.
 
 *Tags.* The order in force is shown above the division and on its card. A move or retreat order you give by hand takes command back from the mod until you set an order again.
 
