@@ -1,6 +1,6 @@
 # Development plan
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283) / stable 1.2.74, 26 October 2026._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284) / stable 1.2.74, 26 October 2026._
 
 _The order changes when player reports show something more urgent; bug fixes always go first and reach both lines._
 
@@ -24,8 +24,8 @@ Wherever a historical source exists, the historical value is used first — with
 
 ## Next
 
-1. **Penetration on screen = penetration in the hit.** The ship card and the gun tooltip are to show the same physical penetration the hit uses, for both lines. Guns of 6 inch and smaller are then recalibrated against published data.
-2. **AI estimate of penetration from the same physics.** The AI decides whether it can pierce a belt from the same numbers the shells use, so it no longer turns away from fights it would win.
+1. **Penetration on screen = penetration in the hit.** The gun window shows the physical penetration in every language since 1.2.75-beta.5; the penetration estimator on hovering an enemy ship is still the game's. Then into the stable line. Guns of 6 inch and smaller are then recalibrated against published data.
+2. **AI estimate of penetration from the same physics.** In the beta since 1.2.75-beta.5: the AI decides whether it can pierce a belt from the same numbers the shells use, with its largest gun, so it no longer turns away from fights it would win. Then into the stable line.
 3. **Damage of shells passing clean through** — still low against the war damage reports in most places; to be revisited with the battle logs.
 4. **AI ship designs: torpedo armament.** Destroyers with the torpedo tubes their period carried, light cruisers with the best torpedoes available.
 5. **AI retreat and ammunition** — whether running out of ammunition should be a reason to break off.

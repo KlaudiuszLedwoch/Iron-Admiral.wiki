@@ -14,7 +14,7 @@ Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I k
 | Refits | Same refit economy as the base game | Kept; a ship already above the current displacement limit can be refitted; treaty-era refit allowance | stable since 1.2.21 |
 | Fire spread, torpedo-tube explosions, torpedo flooding | DIP values | Kept - closer to the record than the base game | stable since 1.2.69 |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with DIP 1.3.5._
 
 ## Ballistics, accuracy and damage
 
@@ -26,6 +26,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Dispersion | Narrowed almost to a point | The game's own dispersion, wider or tighter with the fire-control technology of the ship | stable since 1.2.69 |
 | Guns and shells by generation | DIP gun table | Rate of fire, range, muzzle velocity and shell weight of every calibre and generation follow real guns of the period | stable since 1.2.69 |
 | Armour penetration | A simpler replacement table | Penetration of every shot from its physics (shell weight, striking velocity, angle of fall, plate quality), checked against historical range tables | stable since 1.2.74 |
+| Penetration on screen and in the AI's judgement | Game table and game estimate | The gun window (every game language) and the AI's "can I penetrate" use the same physics as the hit; the AI judges with its largest gun | beta only (since 1.2.75-beta.5) |
 | Armour quality | Each plate multiplied again by its armour technology on top of the penetration table | Plate counted by its quality relative to Krupp cemented armour | stable since 1.2.70 |
 | Angle of impact | Base game handling | Obliquity of the hit counts | stable since 1.2.48 |
 | Shells passing through | Almost harmless | Real damage, by the part of the ship the shell went through (calibration still in progress) | stable since 1.2.73 |
@@ -35,7 +36,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Aiming at close range | Base game aiming | With a flat trajectory gunners aim AP at the waterline | stable since 1.2.74 |
 | Hit log | - | Every hit logged with calibre, result, place struck and damage; battle summary | stable since 1.2.71; damage actually dealt: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with DIP 1.3.5._
 
 ## Ship weights and designs
 
@@ -49,7 +50,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Shippack designs | Not included | Included, with technologies unknown to DIP removed | stable since 1.2.47 |
 | Custom battles | Pregenerated step tries designs made for removed technologies | Historical classes first, the broken pregenerated step off by default | stable since 1.2.52 |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with DIP 1.3.5._
 
 ## AI and orders in battle
 
@@ -67,7 +68,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Prizes | Base game handling | Captured by the winner, with their design | stable since 1.2.24 |
 | Dispatches | - | Short reports above the ships; crews' voices | stable since 1.2.54 (voices since 1.2.74); in each navy's own language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with DIP 1.3.5._
 
 ## Campaign, economy and politics
 
@@ -85,7 +86,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Ship trade | - | Buying and selling ships (F9), refits for buyers | stable since 1.2.48 (refits since 1.2.69) |
 | Settings | - | Every mechanic switchable in the F10 panel; problem report button | stable since 1.2.22 |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with DIP 1.3.5._
 
 ## Sources
 

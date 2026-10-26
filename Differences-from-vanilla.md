@@ -14,7 +14,7 @@ Iron Admiral = DIP The Great Game 1.3.5 + my own layer. Compared with the unmodd
 | Ship designs supplied | The game's pregenerated designs | Historical classes rebuilt from real ships (180 classes of 14 navies in the beta since 1.2.75-beta.4; 147 classes of 11 navies in the stable line), plus the Shippack designs | Iron Admiral | stable since 1.2.48 |
 | Minor nations | Base game map | Historical territories restored, stronger minors | Iron Admiral | stable since 1.2.0 |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Battle: ballistics, accuracy, damage
 
@@ -25,12 +25,13 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Hit rates | Game formula | Set by the fire-control equipment of the shooting ship, calibrated on historical battles | Iron Admiral | stable since 1.2.69 |
 | Dispersion | Game values | Game values, wider or tighter with the ship's fire-control technology | Iron Admiral | stable since 1.2.69 |
 | Penetration | Game penetration table and armour strengths | Penetration of every shot from physics, plate counted by its quality relative to Krupp cemented armour, angle of impact counted | Iron Admiral | stable since 1.2.74 (armour quality 1.2.70, angle 1.2.48) |
+| Penetration on screen and in the AI's judgement | Game table and game estimate | The gun window (every game language) and the AI's "can I penetrate" use the same physics as the hit; the AI judges with its largest gun | Iron Admiral | beta only (since 1.2.75-beta.5) |
 | Damage | Game damage values | Historical damage model for penetrations; shells passing through damage by the place they went through; HE blows through thin plating | Iron Admiral | stable since 1.2.74 (pass-through 1.2.73, HE 1.2.69) |
 | Torpedo damage | Game base | Game base, scaled by the torpedo technologies of the firing ship | vanilla value restored by Iron Admiral | stable since 1.2.69 |
 | Ship weights | Game weights | Machinery, fuel and secondary mounts by the period's real ships | Iron Admiral | stable since 1.2.69 |
 | Hit log and battle report | - | Hit log for both sides, battle report panel | Iron Admiral | report since 1.2.50, hit log since 1.2.71; damage actually dealt in the log: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Battle: AI and orders
 
@@ -43,7 +44,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | Fog of war in battle | Game spotting | Ships detected first, identified later; night, weather and smoke shorten identification | Iron Admiral | stable since 1.2.31 |
 | Dispatches | - | Short reports above the ships, crews' voices | Iron Admiral | stable since 1.2.54; in each navy's language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Campaign
 
@@ -59,7 +60,7 @@ _Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026;
 | AI shipbuilding | Game AI | Builds cruisers when short of money, newest hulls, designs kept and reused, limits by displacement | Iron Admiral | stable since 1.2.69 |
 | Settings and updates | - | F10 panel with a switch for every mechanic, in-game update check, problem report | Iron Admiral | stable since 1.2.22 |
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Sources
 

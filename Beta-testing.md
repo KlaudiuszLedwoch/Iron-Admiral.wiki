@@ -1,6 +1,6 @@
 # Beta testing
 
-_Reference: Iron Admiral 1.2.75-beta.4 (DIP_GG_Fixes 1.11.283) / stable 1.2.74, 26 October 2026._
+_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284) / stable 1.2.74, 26 October 2026._
 
 _Current beta: **1.2.75-beta.5** (26 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
@@ -53,8 +53,8 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 
 ## What I am watching (newest beta)
 
-- **Penetration shown versus penetration used.** Since 1.2.74 the hit uses the physical penetration; the value on the ship card and in the gun tooltip can still come from the game's table, so the number on screen and the number used in the hit can differ. Making the display and the AI's own estimate use the same numbers as the hit is the next fix, for both lines. A player report shows a 15-inch Mark 2 gun with a belt penetration in the gun window several times lower than a 14-inch in the same setup — under investigation.
-- **AI estimate of penetration.** The AI decides whether it can pierce a belt from the game's estimate, not from the physics the shells use; in some battles that estimate ignored the angle and gave nothing for 5- and 6-inch guns at medium range, so the AI turned away from fights it would have won.
+- **Penetration shown versus penetration used.** Since 1.2.74 the hit uses the physical penetration. Since 1.2.75-beta.5 the gun window shows the same physical values in every game language (before, only the English game got them). Still open: the penetration estimator shown when hovering over an enemy ship comes from the game.
+- **AI estimate of penetration.** Since 1.2.75-beta.5 the battle AI judges whether its main guns can pierce a belt with the same physics as the hit, using the largest gun on the ship. I am watching the test battles for AI ships that still turn away from fights they would win.
 - **Damage of shells passing clean through.** A test battle on 1.2.75-beta.3 (26 October) showed the pass-through damage still a small share of a penetration in the same place, except at the ends of light ships. Guns of 6 inch and smaller are next for recalibration of penetration.
 - **AI ship designs and torpedoes.** AI destroyers with few torpedo tubes and light cruisers with poor torpedoes or none.
 - **Surrender.** Light cruisers surrendering at moderate damage in test battles.
