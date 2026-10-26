@@ -1,31 +1,24 @@
 # In-game help: Iron Admiral - new mechanics
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help). Updated with every release; current beta 1.2.69-beta.57. Source of truth: `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral)._
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283) / stable 1.2.74, 26 October 2026._
+
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 22 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
 *Iron Admiral* extends DIP The Great Game with a campaign and battle AI add-on, a deeper economy and historical data changes. This chapter outlines the new mechanics so that you can use them; the full list with reasons is in CHANGELOG_EN.txt in the Mods folder.
 
-[=] Battle AI - how the enemy fights
-[=] Your ships in battle
-[=] Crews, surrender and prizes
-[=] Campaign AI and diplomacy
-[=] Minor nations and conquest
-[=] Treasury crisis
-[=] Inflation, credit and growth
-[=] Series production - how to order ships
-[=] Research, ships and technology
-[=] Treasury panel, reports and settings
-[=] Fog of war
-[=] Custom battles: where the ships come from
-[=] Division orders in battle
-[=] Ballistics from physics and technology
-[=] Occupied lands - decisions
-[=] Lost territory
-[=] Technology diffusion and catch-up
-[=] The AI's ship designs
-[=] Ship trade and refits for buyers
-[=] AI divisions in battle - spacing and doctrine
+- Battle AI - how the enemy fights
+- Your ships in battle
+- Crews, surrender and prizes
+- Campaign AI and diplomacy
+- Minor nations and conquest
+- Treasury crisis
+- Inflation, credit and growth
+- Series production - how to order ships
+- Research, ships and technology
+- Treasury panel, reports and settings
+- Fog of war
 
 The add-on writes what it does to MelonLoader/Latest.log - useful when something looks odd.
 
@@ -190,6 +183,8 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Barrels* rise to the elevation of the shot you see.
 
+*Penetration from physics.* What a shell pierces follows from the speed and the angle at which it strikes: belts and turret sides by Okun's formula for face-hardened armour, decks by Thompson's F-formula with Okun's standard F, checked against the published figures of the US 8-inch gun. The gun window shows these values for every range, with the striking speed and angle.
+
 *What it means for you:* the range shown in the designer is the real range of your guns with your technologies; research of shells and mounts lengthens it, not the calendar.
 
 ## 16. Occupied lands - decisions
@@ -244,4 +239,9 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Spacing.* AI divisions keep a sea room between ships of one and a half times the game's default and avoid collisions, so a line of battle no longer fights board to board.
 
-*Doctrine.* Each navy and period fights by its own doctrine (Mods\battleDoctrines.csv): the battle line moves up first and the destroyers attack once the lines are engaged; a clearly weaker force sends its torpedoes first and withdraws its valuable ships under cover of the cheaper ones; destroyers with reload torpedoes turn away, reload and return; cruisers guard their battleships and pin your line from the other flank; fire is spread over several targets.
+*Doctrine.* Each navy and period fights by its own doctrine (Mods\\battleDoctrines.csv): the battle line moves up first and the destroyers attack once the lines are engaged; a clearly weaker force sends its torpedoes first and withdraws its valuable ships under cover of the cheaper ones; destroyers with reload torpedoes turn away, reload and return; cruisers guard their battleships and pin your line from the other flank; fire is spread over several targets.
+
+## 22. Torpedo settings and targets in battle
+
+*Settings.* Before it was fired, a torpedo of the period was set either for a short, fast run or for a long, slow one; from the First World War some navies added an extreme-range setting for firing into a battle line. Which settings a ship has depends on her navy and on the torpedo propulsion technology she carries - the numbers come from the navies' own torpedoes of each generation (some navies had a single setting for a long time). *Choosing.* AI ships, and your ships left on Auto, take the fastest setting that still reaches the point where the torpedo meets the target, with a safety allowance; the extreme-range setting is used only against a battle line beyond the long range. A ship with loaded tubes and a possible shot fires first and resets the tubes afterwards. *Your orders.* The torpedo setting strip below the division orders sets the selected ship's division; with Shift held it sets only that ship; Auto gives the choice back. *Cost.* A change resets the tubes: they are ready again about a minute later (F10, Battle AI). Every change is reported in the battle dispatches. *Modifiers.* The torpedo diameter and the propulsion type now multiply each other instead of adding up, so a setting keeps its share of the range whatever the diameter. The old Fast propulsion component works like the standard one. *Target priorities.* The torpedo targets strip below it lists the ship classes (BB, BC, CA, CL, DD, TB, TR); click them in order of importance - the first click is the most important. The tubes of the division then aim at the nearest enemy of the most important class within their range, and a division under the Torpedo attack order charges the nearest enemy of that class. With no listed class in reach the ship chooses as before; a target you give a ship yourself is kept. Shift sets one ship only, Clear removes the list. Classes are those of the contact reports, so a ship not yet identified may be of another class than reported. AI ships keep their own rules (F10, Battle AI: TorpedoTargetPriority).
+

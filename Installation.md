@@ -1,5 +1,7 @@
 # Installation
 
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283) / stable 1.2.74, 26 October 2026._
+
 Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam, Windows): MelonLoader 0.6.6, TweaksAndFixes 3.21.1, the DIP The Great Game 1.3.5 data with all changes, the DIP_GG_Fixes add-on and its source code. Close the game before installing. Internet access is needed during installation and on the first launch.
 
 Downloads: [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) (stable) · [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*).
@@ -34,27 +36,28 @@ Use this when you already have MelonLoader 0.6.6, or the installer cannot set it
 2. Install the [.NET Desktop Runtime 6.0 (Windows x64)](https://dotnet.microsoft.com/download/dotnet/6.0) (or `winget install Microsoft.DotNet.DesktopRuntime.6`).
 3. Install the [Microsoft Visual C++ Redistributable (x64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 4. Download MelonLoader.x64.zip from the official [MelonLoader 0.6.6 release](https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.6) (Assets). Only 0.6.6 is tested; TweaksAndFixes 3.21.1 needs it.
-5. Unzip it straight into the game folder (Steam: right-click the game > *Manage* > *Browse local files*), so that the MelonLoader folder, ersion.dll and dobby.dll sit next to Ultimate Admiral Dreadnoughts.exe.
+5. Unzip it straight into the game folder (Steam: right-click the game > *Manage* > *Browse local files*), so that the MelonLoader folder, version.dll and dobby.dll sit next to Ultimate Admiral Dreadnoughts.exe.
 6. Start the game once (a few minutes, internet needed), then close it.
 7. Unzip Iron_Admiral_<version>_Mods_only.zip into the game folder so that <game folder>\Mods\TweaksAndFixes.dll exists.
 8. Start the game.
 
 ## D. Updating
 
-- The game tells you when a newer version exists (in-game updater, F10 panel). The *Beta updates* switch in the F10 panel follows the beta line instead of the stable one.
+- Current versions: stable **1.2.74**, beta **1.2.75-beta.3**.
+- The game tells you when a newer version exists (in-game updater, F10 panel). The updater follows the line of the package you installed; the *Beta updates* switch in the F10 panel follows the beta line instead of the stable one.
 - By hand: install the new zip the same way; the installer backs up the previous Mods folder.
 - The beta is published only on [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (pre-release) and through the in-game updater, not on Nexus. See [Beta testing](Beta-testing).
 
 ## E. Uninstall
 
 1. Run Uninstall.bat from <game folder>\Iron_Admiral_backup\. It restores the previous Mods folder and, if the installer replaced it, the previous MelonLoader (or removes MelonLoader if there was none).
-2. Without the backup: delete ersion.dll, dobby.dll, the MelonLoader folder and the Mods folder from the game folder, then verify the game files in Steam.
+2. Without the backup: delete version.dll, dobby.dll, the MelonLoader folder and the Mods folder from the game folder, then verify the game files in Steam.
 
 ## F. Troubleshooting
 
 - **".NET 6.0 runtime" error at game start:** MelonLoader 0.6.6 runs on .NET 6. Install the [.NET Desktop Runtime 6.0 (Windows x64)](https://dotnet.microsoft.com/download/dotnet/6.0). The installer checks this since version 1.2.14.
 - **Mods-only zip extracted as loose files named Mods\...:** some unpackers did this with zips up to 1.2.13; use 1.2.14 or newer, or create the Mods folder yourself.
-- **The game starts without the mod:** check that <game folder>\Mods\TweaksAndFixes.dll and DIP_GG_Fixes.dll exist and that ersion.dll sits next to the game exe. The version label in the lower right corner of the main menu shows the installed Iron Admiral version.
+- **The game starts without the mod:** check that <game folder>\Mods\TweaksAndFixes.dll and DIP_GG_Fixes.dll exist and that version.dll sits next to the game exe. The version label in the lower right corner of the main menu shows the installed Iron Admiral version.
 - **Reporting a problem:** attach <game folder>\MelonLoader\Latest.log saved right after the problem, on the [Nexus Posts tab](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66?tab=posts) or in [GitHub Issues](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues).
 - Iron Admiral is a modification; do not report issues with the modded game to Game-Labs.
 

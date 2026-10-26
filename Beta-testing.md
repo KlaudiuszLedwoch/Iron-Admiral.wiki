@@ -1,10 +1,32 @@
 # Beta testing
 
-_Current beta: **1.2.69-beta.57** (25 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus). Switch *Beta updates* in the F10 panel to follow the line in-game._
+_Reference: Iron Admiral 1.2.75-beta.3 (DIP_GG_Fixes 1.11.283) / stable 1.2.74, 26 October 2026._
 
-Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, generator times), which is what I calibrate from.
+_Current beta: **1.2.75-beta.3** (26 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
-## What the 1.2.69 betas change
+Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
+
+**Two lines.** Until 1.2.74 (25 October 2026) every release went to the beta and the stable line together while the damage model was being finished; 1.2.74 was the last joint release and carries everything listed below up to 1.2.74-beta.11. Since 26 October new features go to the beta only; the stable line gets bug fixes and the features that have spent three days in the beta without reported problems.
+
+## What the 1.2.75 betas change (beta only)
+
+<!-- beta-rows: new rows are added here by wiki_sync.ps1 at every beta release -->
+| Build | Change | Status |
+|---|---|---|
+| 1.2.75-beta.1 / beta.2 | Battle log: hit lines and the battle summary carry the damage actually dealt by the mod's damage model and the pass-through rule, with the game's own figure in brackets when it differs (beta.1 was published with the previous DLL by mistake; beta.2 carries the fix) | in the logs since 25 October |
+| 1.2.75-beta.3 | Battle dispatches in the navies' own languages: German (Germany, Austria-Hungary), French, Italian, Russian, Japanese, Spanish, Chinese, Portuguese, Dutch, Swedish (Scandinavia), Greek (Byzantium); Britain and the USA in English; your own ships in English unless switched in F10; texts in `Mods\IronAdmiralLang`, replaceable from `UserData\IronAdmiral\Lang` | confirmed in a test battle: 12 languages loaded, German side reporting in German |
+
+## Earlier betas, now in the stable line
+
+| Betas | Main changes | In stable |
+|---|---|---|
+| 1.2.70-beta.1 | Armour quality measured against Krupp cemented armour; the player's target orders hold; a main battery split over twin and triple turrets is one battery; AI battleships that cannot pierce the enemy line stay in action; battle panels hidden over the result window | 1.2.70 |
+| 1.2.71-beta.1 | One physical gun for the gun window, the flight of the shells and the penetration; penetration from the physics of each shot; one log line per hit | 1.2.71 |
+| 1.2.72-beta.1 … beta.3 | Torpedo run settings by navy and torpedo technology, torpedo target priorities for the player; damage of AP shells passing clean through; escort first, transports after; gun window names the source of the muzzle velocity; scouts head for reported smoke | 1.2.72 |
+| 1.2.73-beta.1 … beta.9 | Pass-through damage by the place the shell went through; gun orders for the player's divisions; dispatches tell where shells struck; belt penetration recalibrated for all calibres from 5 to 16 inch; battle strips stay open; the Torpedo attack order goes in at once, holds off at launch distance instead of ramming and turns away on the course that opens the range; hit log for both sides | 1.2.73 |
+| 1.2.74-beta.2 … beta.11 | Shell nose from the AP shell fitted and the shell tree; physical penetration written into the game's own penetration table (beta.3 crashed at battle start, hotfixed in beta.4, new route in beta.5–6); historical AP shell weight; damage diagnostics; historical damage model (damage of a penetration from the shell's base damage and the place of the burst); deliberate aiming at close range; the crews' voices in the dispatches | 1.2.74 |
+
+## What the 1.2.69 betas changed (in the stable line since 1.2.69)
 
 | Build | Change | Status |
 |---|---|---|
@@ -24,8 +46,18 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | beta.46–beta.54 | Refits for the buyers of the player's ships (paid refit requests, licence or own yards); muzzle velocity taken from the gun with the ship's shell and barrel choices; shell nose shape from the fleet's researched technologies (the player's ships had been firing blunt shells, Cd 0.74, while the AI had 0.50); range tags above the class label and smaller; parts of a design found far below the sea at battle start put back at their design positions; custom-battle switch that forces the generator instead of shared designs (author's test tool); generator tolerates a small weight asymmetry | 279 mm Mk 4 range to be confirmed around 29–33 km in the next battle |
 | beta.55–beta.56 | Generator test harness (Spain vs China 1922, 20 attempts per hull): 26 of 27 failed attempts were **overweight** by 1–13 % — the game places 16 casemates and 40 light mounts, generates the armour, reduces it to the floor and still ends 1–5,000 t over. Now: an attempt with a side instability stat of at most 2 is accepted (under 1 % penalty); an overweight attempt has its light guns removed, smallest calibre first and in pairs, the secondary battery keeping 4 mounts, until the ship makes its tonnage; AI hull limits add the number of main turrets by tonnage (6 up to 28,000 t, 5 up to 33,000 t, 4 above) and a secondary-mount limit on every battleship hull; diagnosis switch logs why towers were not placed | after the change: bb_2_britain, bb_4_generic, bb_modernized_sideguns and the cruiser hulls succeed within 1–3 attempts; two hulls (ca_3_generic, bb_5_minor_c_elizabeth) still fail every attempt because the game places no main tower on them although 41–54 towers are available — under investigation |
 | beta.57 | Own `randParts.csv`: for the CA_Late2 and g4 battleship part sets the main tower, secondary tower and funnel rows come before the fore barbette (the game placed barbette and guns on the bow first and then had no room for the tower — DIP's tower mounts sit on the bow); two-stage trimming of overweight attempts (light battery beyond the period's numbers before the game cuts armour, the rest at the check); lost territory: a colony weighs half a core province, a jewel in the crown three quarters, one colony alone is no cause for war; in-game Help: eight new chapters on the mod's mechanics | test battle Spain vs China 1922 loaded for the first time with all six ships generated (bb_5_minor_c_elizabeth: main tower in 8 of 8 attempts, success after 8); open: no funnel on ca_5_generic2_C_class, secondary tower on g4 hulls |
+| beta.58 | AI designer limits follow the displacement the generator actually chose for the design (main calibre, number of main turrets, secondary mounts), restored after the design is finished — modern hulls have a very wide tonnage range, and a test of 1936 had produced 20-inch guns on a 40,000 t hull | in the stable line since 1.2.69 |
+| beta.59 | Politics window: exceptions thrown while the window draws its rows after a restored nation returns are caught and logged, so every row is drawn | in the stable line since 1.2.69 |
 
-## What I am watching
+## What I am watching (newest beta)
+
+- **Penetration shown versus penetration used.** Since 1.2.74 the hit uses the physical penetration; the value on the ship card and in the gun tooltip can still come from the game's table, so the number on screen and the number used in the hit can differ. Making the display and the AI's own estimate use the same numbers as the hit is the next fix, for both lines. A player report shows a 15-inch Mark 2 gun with a belt penetration in the gun window several times lower than a 14-inch in the same setup — under investigation.
+- **AI estimate of penetration.** The AI decides whether it can pierce a belt from the game's estimate, not from the physics the shells use; in some battles that estimate ignored the angle and gave nothing for 5- and 6-inch guns at medium range, so the AI turned away from fights it would have won.
+- **Damage of shells passing clean through.** A test battle on 1.2.75-beta.3 (26 October) showed the pass-through damage still a small share of a penetration in the same place, except at the ends of light ships. Guns of 6 inch and smaller are next for recalibration of penetration.
+- **AI ship designs and torpedoes.** AI destroyers with few torpedo tubes and light cruisers with poor torpedoes or none.
+- **Surrender.** Light cruisers surrendering at moderate damage in test battles.
+
+## What I watched in the 1.2.69 betas
 
 - **AI fleet age.** The monthly `[FleetAge]` report: in 1922 the AI powers had hull technologies of 1895–1919 against the player's 1936. Technology diffusion (beta.38) should close part of the gap; the report will show whether "newest hull unlocked" moves.
 - **Ranges after the physics rule.** 5-inch Mk 3 about 14 km, 8-inch Mk 4 about 22 km, 279 mm Mk 4 about 30 km instead of the game's 41–44 km; muzzle velocity and shell shape come from the technologies, the elevation from the gun generation.
