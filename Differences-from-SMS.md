@@ -15,20 +15,20 @@ SMS is another large overhaul of Ultimate Admiral: Dreadnoughts. The two mods ca
 | Warning about badly placed parts | Shown when a design is launched | No warning in the designer; parts out of place are put back on loaded ships | stable since 1.2.69 |
 | AI designs in custom battles | Predefined designs; the light cruisers in the test carried no torpedo tubes | Historical classes first, then shared designs, then the AI designer; AI light cruisers carried torpedoes in the recorded test (some with older torpedoes than available) | stable since 1.2.52 |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with SMS 1.7.3b (one recorded battle)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with SMS 1.7.3b (one recorded battle)._
 
 ## Battle AI and orders
 
 | Area | SMS 1.7.3b (as recorded) | Iron Admiral | Status |
 |---|---|---|---|
-| Handing a ship to the AI | The AI key is back | Division orders: Screen, Scout, Torpedo, Free action, Hunt, plus torpedo and gun strips | stable since 1.2.69 (strips 1.2.72-1.2.73) |
+| Handing a ship to the AI | The AI key is back | Division orders: Screen, Scout, Torpedo, Free action, Hunt, Finish off, plus torpedo and gun strips | stable since 1.2.69 (strips 1.2.72-1.2.73; Finish off beta only, since 1.2.75-beta.6) |
 | Destroyer attacks | Destroyers fired their deck tubes from the edge of torpedo range and were shot up; no reloads | Charge to an effective range, withdraw to reload and return; in the recorded Iron Admiral test the light cruisers attacked, reloaded and came back | stable since 1.2.0 |
 | Withdrawal | The whole AI force withdrew although its light ships were almost untouched; it did not return to finish a crippled bait ship | A force that cannot escape fights on; the AI stayed in the battle in the recorded Iron Admiral test | stable since 1.2.0 |
 | Battleship behaviour | AI battleship held back far behind its screen | AI battleships stay in action when they cannot pierce the enemy line (a passive AI battleship was seen in the recorded Iron Admiral test and fixed after it) | stable since 1.2.70 |
 | Fire on the lead ship | AI concentrated on the leading ship | The same tendency was seen in the recorded Iron Admiral test | - |
 | Battle speed | Up to x10 | Up to x10 | - |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with SMS 1.7.3b (one recorded battle)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with SMS 1.7.3b (one recorded battle)._
 
 ## Damage and crews
 
@@ -40,7 +40,7 @@ _Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026;
 | Identification | Enemy ship names shown in the battle report from first detection | Detected ships are unidentified until a ship closes in; then a probable type that can be wrong | stable since 1.2.31 |
 | Dispatches | Not seen in the recording | Short reports above the ships, crews' voices; each navy in its own language | stable since 1.2.54; languages: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with SMS 1.7.3b (one recorded battle)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with SMS 1.7.3b (one recorded battle)._
 
 ## Sources
 

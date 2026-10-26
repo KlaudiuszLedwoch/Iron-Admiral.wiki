@@ -14,7 +14,7 @@ Iron Admiral = DIP The Great Game 1.3.5 + my own layer. Compared with the unmodd
 | Ship designs supplied | The game's pregenerated designs | Historical classes rebuilt from real ships (180 classes of 14 navies in the beta since 1.2.75-beta.4; 147 classes of 11 navies in the stable line), plus the Shippack designs | Iron Admiral | stable since 1.2.48 |
 | Minor nations | Base game map | Historical territories restored, stronger minors | Iron Admiral | stable since 1.2.0 |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Battle: ballistics, accuracy, damage
 
@@ -31,20 +31,20 @@ _Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026;
 | Ship weights | Game weights | Machinery, fuel and secondary mounts by the period's real ships | Iron Admiral | stable since 1.2.69 |
 | Hit log and battle report | - | Hit log for both sides, battle report panel | Iron Admiral | report since 1.2.50, hit log since 1.2.71; damage actually dealt in the log: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Battle: AI and orders
 
 | Area | Vanilla | Iron Admiral | From | Status |
 |---|---|---|---|---|
 | Battle AI | Game AI | Torpedo charges by range and speed, reload and return, fleet doctrine by nation and period, no hopeless close-in, covered withdrawal | Iron Admiral | stable since 1.2.0, doctrines since 1.2.54 |
-| Orders for divisions | Game movement orders | Screen, Scout, Torpedo, Free action, Hunt; torpedo settings and target priorities; gun orders | Iron Admiral | stable since 1.2.69 (torpedo strips 1.2.72, gun orders 1.2.73) |
+| Orders for divisions | Game movement orders | Screen, Scout, Torpedo, Free action, Hunt, Finish off; torpedo settings and target priorities; gun orders | Iron Admiral | stable since 1.2.69 (torpedo strips 1.2.72, gun orders 1.2.73; Finish off beta only, since 1.2.75-beta.6) |
 | Crews | Game crew effects | Much wider gap between green and veteran crews; surrender and panic by training | Iron Admiral | stable since 1.2.0 |
 | Prizes | Game handling | Surrendered ships captured by the winner, with their design | Iron Admiral | stable since 1.2.24 |
 | Fog of war in battle | Game spotting | Ships detected first, identified later; night, weather and smoke shorten identification | Iron Admiral | stable since 1.2.31 |
 | Dispatches | - | Short reports above the ships, crews' voices | Iron Admiral | stable since 1.2.54; in each navy's language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Campaign
 
@@ -60,7 +60,7 @@ _Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026;
 | AI shipbuilding | Game AI | Builds cruisers when short of money, newest hulls, designs kept and reused, limits by displacement | Iron Admiral | stable since 1.2.69 |
 | Settings and updates | - | F10 panel with a switch for every mechanic, in-game update check, problem report | Iron Admiral | stable since 1.2.22 |
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Sources
 

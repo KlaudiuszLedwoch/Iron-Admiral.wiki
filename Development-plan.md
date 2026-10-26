@@ -1,6 +1,6 @@
 # Development plan
 
-_Reference: Iron Admiral 1.2.75-beta.5 (DIP_GG_Fixes 1.11.284) / stable 1.2.74, 26 October 2026._
+_Reference: Iron Admiral 1.2.75-beta.6 (DIP_GG_Fixes 1.11.285) / stable 1.2.74, 26 October 2026._
 
 _The order changes when player reports show something more urgent; bug fixes always go first and reach both lines._
 
@@ -14,7 +14,7 @@ Wherever a historical source exists, the historical value is used first — with
 - Hit chance and dispersion by fire-control and radar technology.
 - Penetration from physics in battle (belt and decks), written into the game's own penetration table; armour quality measured against Krupp cemented armour; belt penetration fitted to published data for guns from 5 to 16 inch.
 - Historical damage model: the damage of a penetration from the shell's bursting charge and the place it burst; shells passing clean through do a share of that by place; HE shells blow through thin plating.
-- Battle orders: division orders (Screen, Scout, Torpedo attack, Free action, Hunt), torpedo run settings and torpedo target priorities, gun orders for the main and secondary batteries, deliberate aiming at close range; scouts head for reported smoke; escort first, transports after.
+- Battle orders: division orders (Screen, Scout, Torpedo attack, Free action, Hunt; Finish off in the beta since 1.2.75-beta.6 - next: cover the retreat, keep formation with the flagship, autonomy limits), torpedo run settings and torpedo target priorities, gun orders for the main and secondary batteries, deliberate aiming at close range; scouts head for reported smoke; escort first, transports after.
 - Occupied lands, lost territory, technology diffusion and catch-up, refits for the buyers of the player's ships, AI ship designer limited by displacement.
 
 ## In the beta now (1.2.75 line)
