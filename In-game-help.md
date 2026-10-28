@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.7 (DIP_GG_Fixes 1.11.334) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.8 (DIP_GG_Fixes 1.11.335) / stable 1.2.75, 28 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 49 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -433,9 +433,9 @@ Continued from the previous chapter.
 [ON] AI ships hold torpedoes when the shot is hopeless: the target outruns the torpedo, the run to the intercept point exceeds the torpedo range, or the target is a small ship beyond close range.
 [OFF] AI ships fire torpedoes even when the shot cannot reach or hit.
 
-*#38 TorpedoSensePlayer* (default OFF)
-[ON] Apply the same torpedo check to the player's ships under automatic torpedo fire.
-[OFF] Your ships on automatic torpedo fire use the game's rules.
+*#38 TorpedoSensePlayer* (default ON)
+[ON] Your ships under automatic torpedo fire hold hopeless shots too - target beyond torpedo range, outrunning the torpedo, or a small ship far off and not closing (manual shots are never held)
+[OFF] Your ships on automatic torpedo fire launch by the game's rules, also at targets they cannot reach or hit (the rule then applies to AI ships only).
 
 *#39 TorpedoSideCheck* (default OFF)
 [ON] Experimental (off): drop a torpedo aim of one side's launchers whose target lies on the other side of the ship, player-set torpedo targets are never touched.

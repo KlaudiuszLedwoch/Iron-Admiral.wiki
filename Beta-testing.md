@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.76-beta.7 (DIP_GG_Fixes 1.11.334) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.76-beta.7** (28 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.76-beta.8** (28 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -57,6 +57,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.76-beta.5 | Prize crew, designer and builder error fixes (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.6 | Captured technology, shipyard log, map ghost check (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.7 | Hour of campaign battles (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.76-beta.8 | Torpedo check for your ships on by default (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
