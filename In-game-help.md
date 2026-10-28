@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.5 (DIP_GG_Fixes 1.11.332) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.6 (DIP_GG_Fixes 1.11.333) / stable 1.2.75, 28 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 47 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 48 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #161), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #162), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -713,9 +713,9 @@ Continued from the previous chapter.
 [ON] Technologies the other great powers already have are researched faster (the more of them know it and the further behind the researcher is, the faster), a technology nobody has, years ahead of the others, is researched slower.
 [OFF] Every technology is researched at its own speed, whoever already has it.
 
-## 38. Settings #98-105: Ship design (1/3)
+## 38. Settings #98-104: Ship design (1/4)
 
-Historical weights and parts in the designer, the AI ship generator, and the shared designs the mod installs. The tab has 24 switches.
+Historical weights and parts in the designer, the AI ship generator, and the shared designs the mod installs. The tab has 25 switches.
 
 *#98 DesignRecorder* (default ON)
 [ON] Constructor: every step of designing or refitting a ship (hull, sliders, components, armour, parts, tonnage reserve) is written to UserData\\IronAdmiral\\design_log.csv - local file only.
@@ -745,13 +745,13 @@ Historical weights and parts in the designer, the AI ship generator, and the sha
 [ON] Copy the player's campaign designs to shared designs when leaving the constructor.
 [OFF] Your campaign designs stay only in the campaign.
 
+## 39. Settings #105-111: Ship design (2/4)
+
+Continued from the previous chapter.
+
 *#105 BrokenDesignsObsolete* (default ON)
 [ON] An AI design whose ships come into battle with parts that have no mount on the hull (turrets and superstructure in the air or under the sea) is not built any more - the AI designs a new one, ships already built stay.
 [OFF] The AI keeps building designs whose parts float off the hull in battle.
-
-## 39. Settings #106-113: Ship design (2/3)
-
-Continued from the previous chapter.
 
 *#106 InstallModDesigns* (default ON)
 [ON] Copy the shared ship designs that come with the mod (Mods/IronAdmiralDesigns) into the game's shared design folder at start - existing files are never overwritten.
@@ -777,6 +777,10 @@ Continued from the previous chapter.
 [ON] Ship design: casemate mounts weigh a third to a quarter of a turret per gun, the ratio following the gun technology (Mk) of the ship instead of a flat half (applies to existing designs too)
 [OFF] A casemate mount weighs half a turret per gun, as in the game.
 
+## 40. Settings #112-118: Ship design (3/4)
+
+Continued from the previous chapter.
+
 *#112 HistoricalDesignsFirst* (default ON)
 [ON] Historical ship classes that come with the mod are chosen first when a nation picks a shared design (own nation, technology available)
 [OFF] Shared designs are chosen in the game's order, historical classes among the others.
@@ -784,10 +788,6 @@ Continued from the previous chapter.
 *#113 RepairMissingDesigns* (default ON)
 [ON] The player's ships whose design is missing from the design list (e.g. old prizes) get a copy of their design, so they can be refitted.
 [OFF] Ships with a missing design cannot be refitted.
-
-## 40. Settings #114-121: Ship design (3/3)
-
-Continued from the previous chapter.
 
 *#114 SharedDesignsSkipUnknownTech* (default ON)
 [ON] Shared designs: technologies, parts and components the mod does not have are skipped when a design is read, instead of the whole design being refused (Shippack battleships with submarine technologies)
@@ -809,6 +809,10 @@ Continued from the previous chapter.
 [ON] The AI designs new ships only on hulls whose unlocking technology is among the newest it has for that ship type (no obsolete hulls, fewer failed attempts)
 [OFF] The AI may design on old hulls.
 
+## 41. Settings #119-121, #162: Ship design (4/4)
+
+Continued from the previous chapter.
+
 *#119 ShipGenRelaxTurrets* (default ON)
 [ON] When the AI generator cannot fit the main battery a hull requires, the next attempt may carry one main turret fewer instead of giving the hull up (modern hulls stay in use)
 [OFF] A hull that cannot take its full main battery is given up.
@@ -821,7 +825,11 @@ Continued from the previous chapter.
 [ON] Ship generator: an attempt that comes out overweight has guns below the main calibre removed, smallest first and in pairs, until the ship makes its tonnage - instead of the whole attempt being thrown away (the 25.10 tests: 26 of 27 failed attempts were overweight)
 [OFF] An overweight attempt is thrown away.
 
-## 41. Settings #122-126: Economy (1/2)
+*#162 CapturedTechNotCopied* (default ON)
+[ON] Ship design: parts of a captured ship that your nation has not researched stay on that ship (refits keep them), but a new design or a copy of the prize design cannot use them until you research them.
+[OFF] A copy of a captured design gives you its guns, armour and fire control at once, whatever your own research.
+
+## 42. Settings #122-126: Economy (1/2)
 
 Budget, inflation and credit, series production, sale of old ships and the treasury panel. The tab has 10 switches.
 
@@ -845,7 +853,7 @@ Budget, inflation and credit, series production, sale of old ships and the treas
 [ON] Monthly treasury report after each turn.
 [OFF] No monthly treasury report.
 
-## 42. Settings #127-131: Economy (2/2)
+## 43. Settings #127-131: Economy (2/2)
 
 Continued from the previous chapter.
 
@@ -869,7 +877,7 @@ Continued from the previous chapter.
 [ON] Ship trade: navies that bought your ships come back for a paid refit as the ship ages - a refit licence, or the work in your yards at a premium (trade window)
 [OFF] Buyers of your ships never come back for refits.
 
-## 43. Settings #132-136: Diplomacy
+## 44. Settings #132-136: Diplomacy
 
 Coalitions, balance-of-power funding and relations between great powers. The tab has 5 switches.
 
@@ -893,7 +901,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] Restore missing relation records between great powers (a neutral relation is added for a pair with no record, existing relations are never changed)
 [OFF] Missing relations between great powers stay missing.
 
-## 44. Settings #137-142: Display (1/2)
+## 45. Settings #137-142: Display (1/2)
 
 What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 11 switches.
 
@@ -921,7 +929,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Gun barrels are raised to the elevation of the shot from the mod's ballistics (visual only)
 [OFF] Gun barrels keep the game's elevation.
 
-## 45. Settings #143-147: Display (2/2)
+## 46. Settings #143-147: Display (2/2)
 
 Continued from the previous chapter.
 
@@ -945,7 +953,7 @@ Continued from the previous chapter.
 [ON] Graphics: ReShade with the Iron Admiral naval film look (warm light, cool sea, film contrast and grain). Switched on, it is downloaded from the mod's GitHub page, switched off, its files go to a backup folder. Takes effect at the next game start, Home opens the ReShade menu, Scroll Lock switches the effects on and off.
 [OFF] No ReShade film look (default).
 
-## 46. Settings #148-153: Logs
+## 47. Settings #148-153: Logs
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 6 switches.
 
@@ -973,7 +981,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Write a [Perf] line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
 [OFF] No [Perf] lines in the log.
 
-## 47. Settings #154-160: Info & updates
+## 48. Settings #154-160: Info & updates
 
 Update check, beta channel, problem reports and save compatibility. The tab has 7 switches.
 
