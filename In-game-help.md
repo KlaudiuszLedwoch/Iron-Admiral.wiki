@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.6 (DIP_GG_Fixes 1.11.333) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.7 (DIP_GG_Fixes 1.11.334) / stable 1.2.75, 28 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 48 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 49 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #162), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #163), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -641,9 +641,9 @@ Crew training, morale, surrender and captured ships. The tab has 6 switches.
 [ON] Surrendered ships go to the side that won the battle: a ship whose own side won returns to its owner (damaged) instead of being lost.
 [OFF] A surrendered ship is lost even when her own side won.
 
-## 36. Settings #82-89: Campaign AI (1/2)
+## 36. Settings #82-87: Campaign AI (1/3)
 
-How the AI great powers run their navies, provinces and research on the campaign map. The tab has 16 switches.
+How the AI great powers run their navies, provinces and research on the campaign map. The tab has 17 switches.
 
 *#82 AiTechBudgetBalance* (default ON)
 [ON] An AI great power spends what it likes on research while its monthly income is positive, with a deficit the research budget is cut by the deficit so that income returns to zero (never below AiTechBudgetMinPercent)
@@ -669,6 +669,10 @@ How the AI great powers run their navies, provinces and research on the campaign
 [ON] Research speed per nation and technology category from Mods/techBonuses.csv, for the player and the AI (1.11.7)
 [OFF] Every nation researches at the same speed.
 
+## 37. Settings #88-93: Campaign AI (2/3)
+
+Continued from the previous chapter.
+
 *#88 OccupationEvents* (default ON)
 [ON] Holding another great power's core provinces in peacetime brings an event every turn (pay for garrisons, grant autonomy or rule with a hard hand) and worsens relations every month.
 [OFF] Holding foreign core provinces has no cost or event.
@@ -676,10 +680,6 @@ How the AI great powers run their navies, provinces and research on the campaign
 *#89 PortlessPowersWait* (default ON)
 [ON] A great power that loses all its ports is not dissolved: its fleet uses allied ports, it waits for a rising, a land offensive, peace terms or an ally to give it a port back, and joins the next war against the power holding its ports.
 [OFF] A great power that loses all its ports is dissolved, as in the game.
-
-## 37. Settings #90-97: Campaign AI (2/2)
-
-Continued from the previous chapter.
 
 *#90 UngovernedToSuccessors* (default ON)
 [ON] A province left without a government goes at once to its historical successor state (claim in provinces.csv), a dissolved great power may later unite again from its successor states.
@@ -697,6 +697,10 @@ Continued from the previous chapter.
 [ON] Campaign (beta): AI great powers at war give their idle task forces the same standing orders (needs FleetOrders)
 [OFF] The AI gives no standing orders.
 
+## 38. Settings #94-97, #163: Campaign AI (3/3)
+
+Continued from the previous chapter.
+
 *#94 LostTerritoryReconquest* (default ON)
 [ON] A great power tries to win back the provinces it held at the campaign start and its national cores - worse relations with the holder, war when it is strong enough or the holder is at war already, land offensives into lost provinces, lost provinces returned at peace.
 [OFF] Great powers do not try to win back lost provinces.
@@ -713,7 +717,11 @@ Continued from the previous chapter.
 [ON] Technologies the other great powers already have are researched faster (the more of them know it and the further behind the researcher is, the faster), a technology nobody has, years ahead of the others, is researched slower.
 [OFF] Every technology is researched at its own speed, whoever already has it.
 
-## 38. Settings #98-104: Ship design (1/4)
+*#163 BattleHourChoice* (default ON)
+[ON] Campaign battles: the faster and better informed side chooses the hour of the battle (you choose in a window over the battle screen, the AI by doctrine and balance of forces), with a large reconnaissance edge a dusk or night battle starts as an ambush at about 10 km.
+[OFF] The hour of a campaign battle is the game's choice for the mission, whoever is faster or better informed.
+
+## 39. Settings #98-104: Ship design (1/4)
 
 Historical weights and parts in the designer, the AI ship generator, and the shared designs the mod installs. The tab has 25 switches.
 
@@ -745,7 +753,7 @@ Historical weights and parts in the designer, the AI ship generator, and the sha
 [ON] Copy the player's campaign designs to shared designs when leaving the constructor.
 [OFF] Your campaign designs stay only in the campaign.
 
-## 39. Settings #105-111: Ship design (2/4)
+## 40. Settings #105-111: Ship design (2/4)
 
 Continued from the previous chapter.
 
@@ -777,7 +785,7 @@ Continued from the previous chapter.
 [ON] Ship design: casemate mounts weigh a third to a quarter of a turret per gun, the ratio following the gun technology (Mk) of the ship instead of a flat half (applies to existing designs too)
 [OFF] A casemate mount weighs half a turret per gun, as in the game.
 
-## 40. Settings #112-118: Ship design (3/4)
+## 41. Settings #112-118: Ship design (3/4)
 
 Continued from the previous chapter.
 
@@ -809,7 +817,7 @@ Continued from the previous chapter.
 [ON] The AI designs new ships only on hulls whose unlocking technology is among the newest it has for that ship type (no obsolete hulls, fewer failed attempts)
 [OFF] The AI may design on old hulls.
 
-## 41. Settings #119-121, #162: Ship design (4/4)
+## 42. Settings #119-121, #162: Ship design (4/4)
 
 Continued from the previous chapter.
 
@@ -829,7 +837,7 @@ Continued from the previous chapter.
 [ON] Ship design: parts of a captured ship that your nation has not researched stay on that ship (refits keep them), but a new design or a copy of the prize design cannot use them until you research them.
 [OFF] A copy of a captured design gives you its guns, armour and fire control at once, whatever your own research.
 
-## 42. Settings #122-126: Economy (1/2)
+## 43. Settings #122-126: Economy (1/2)
 
 Budget, inflation and credit, series production, sale of old ships and the treasury panel. The tab has 10 switches.
 
@@ -853,7 +861,7 @@ Budget, inflation and credit, series production, sale of old ships and the treas
 [ON] Monthly treasury report after each turn.
 [OFF] No monthly treasury report.
 
-## 43. Settings #127-131: Economy (2/2)
+## 44. Settings #127-131: Economy (2/2)
 
 Continued from the previous chapter.
 
@@ -877,7 +885,7 @@ Continued from the previous chapter.
 [ON] Ship trade: navies that bought your ships come back for a paid refit as the ship ages - a refit licence, or the work in your yards at a premium (trade window)
 [OFF] Buyers of your ships never come back for refits.
 
-## 44. Settings #132-136: Diplomacy
+## 45. Settings #132-136: Diplomacy
 
 Coalitions, balance-of-power funding and relations between great powers. The tab has 5 switches.
 
@@ -901,7 +909,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] Restore missing relation records between great powers (a neutral relation is added for a pair with no record, existing relations are never changed)
 [OFF] Missing relations between great powers stay missing.
 
-## 45. Settings #137-142: Display (1/2)
+## 46. Settings #137-142: Display (1/2)
 
 What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 11 switches.
 
@@ -929,7 +937,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Gun barrels are raised to the elevation of the shot from the mod's ballistics (visual only)
 [OFF] Gun barrels keep the game's elevation.
 
-## 46. Settings #143-147: Display (2/2)
+## 47. Settings #143-147: Display (2/2)
 
 Continued from the previous chapter.
 
@@ -953,7 +961,7 @@ Continued from the previous chapter.
 [ON] Graphics: ReShade with the Iron Admiral naval film look (warm light, cool sea, film contrast and grain). Switched on, it is downloaded from the mod's GitHub page, switched off, its files go to a backup folder. Takes effect at the next game start, Home opens the ReShade menu, Scroll Lock switches the effects on and off.
 [OFF] No ReShade film look (default).
 
-## 47. Settings #148-153: Logs
+## 48. Settings #148-153: Logs
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 6 switches.
 
@@ -981,7 +989,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Write a [Perf] line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
 [OFF] No [Perf] lines in the log.
 
-## 48. Settings #154-160: Info & updates
+## 49. Settings #154-160: Info & updates
 
 Update check, beta channel, problem reports and save compatibility. The tab has 7 switches.
 
