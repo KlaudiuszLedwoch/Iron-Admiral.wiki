@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.3 (DIP_GG_Fixes 1.11.330) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.4 (DIP_GG_Fixes 1.11.331) / stable 1.2.75, 28 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 47 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #160), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #161), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -267,7 +267,7 @@ The next chapters list every switch tab by tab: *[ON]* is the mechanic the switc
 
 ## 24. Settings #1-8: Battle AI (1/5)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 39 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 40 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -409,7 +409,7 @@ Continued from the previous chapter.
 [ON] AI divisions withdraw when the enemy is stronger and there are too few torpedo craft for a massed attack - if they are faster than every visible enemy (or no enemy can penetrate them)
 [OFF] AI divisions stay in a battle they cannot win.
 
-## 28. Settings #33-39: Battle AI (5/5)
+## 28. Settings #33-39, #161: Battle AI (5/5)
 
 Continued from the previous chapter.
 
@@ -440,6 +440,10 @@ Continued from the previous chapter.
 *#39 TorpedoSideCheck* (default OFF)
 [ON] Experimental (off): drop a torpedo aim of one side's launchers whose target lies on the other side of the ship, player-set torpedo targets are never touched.
 [OFF] Torpedo aims are not checked for the side of the ship (default).
+
+*#161 AiTorpedoCapitalsFirst* (default ON)
+[ON] AI torpedo boats, destroyers and light cruisers aim their tubes at the nearest enemy battleship, battlecruiser or heavy cruiser in torpedo reach instead of the game's choice (often a destroyer, for which the torpedoes were then held as a small target)
+[OFF] AI torpedo craft fire at the target the game picks for their tubes, when that is a destroyer far off, the torpedoes are held.
 
 ## 29. Settings #40-46: Gunnery & damage (1/4)
 
