@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.15 (DIP_GG_Fixes 1.11.345) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.16 (DIP_GG_Fixes 1.11.346) / stable 1.2.75, 28 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -462,7 +462,7 @@ Continued from the previous chapter.
 [OFF] AI flotillas run in through the defensive fire without smoke.
 
 *#167 AiWithdrawLowAmmo* (default ON)
-[ON] An AI division whose guns are almost out of ammunition (under 15 % left on average) and that has no loaded torpedo tubes withdraws from the battle.
+[ON] An AI division with no main-battery shells left on any ship and no loaded torpedo tubes withdraws from the battle.
 [OFF] AI ships stay in the battle with empty magazines.
 
 ## 30. Settings #40-46: Gunnery & damage (1/4)
