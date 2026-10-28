@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.13 (DIP_GG_Fixes 1.11.341) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.14 (DIP_GG_Fixes 1.11.344) / stable 1.2.75, 28 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #164), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #166), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -265,9 +265,9 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 The next chapters list every switch tab by tab: *[ON]* is the mechanic the switch turns on, *[OFF]* is what happens without it (DIP The Great Game, or the game itself).
 
-## 24. Settings #1-7: Battle AI (1/6)
+## 24. Settings #1-8: Battle AI (1/6)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 41 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 43 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -297,13 +297,13 @@ How the computer commands ships in battle - the enemy, and your own divisions wh
 [ON] When the AI torpedo attack has failed and the enemy is stronger, the most valuable ships (cost and build time) withdraw while the cheaper ones attack the pursuers or lay smoke between them.
 [OFF] After a failed torpedo attack all AI ships withdraw alike, nobody covers the valuable ships.
 
-## 25. Settings #8-14: Battle AI (2/6)
-
-Continued from the previous chapter.
-
 *#8 CruiserRoles* (default ON)
 [ON] AI cruisers (heavy always, light when the side has destroyers): defend the battle line against enemy flotillas, support own flotilla attacks, pin the enemy line from the opposite flank, keep out of the enemy line's concentrated fire, flying squadron where the doctrine has it.
 [OFF] AI cruisers fight as ordinary divisions, without escort or flank roles.
+
+## 25. Settings #9-16: Battle AI (2/6)
+
+Continued from the previous chapter.
 
 *#9 DetachSlowShips* (default ON)
 [ON] AI ships that slow their division down (damaged/slow) are detached into a new division that retreats on its own.
@@ -329,10 +329,6 @@ Continued from the previous chapter.
 [ON] Any retreating AI division that is slower than a visible pursuing enemy stops retreating and fights (light ships charge with torpedoes)
 [OFF] A slower AI division keeps retreating even when the pursuer catches it.
 
-## 26. Settings #15-21: Battle AI (3/6)
-
-Continued from the previous chapter.
-
 *#15 FireDistribution* (default ON)
 [ON] Main gun fire distribution (War Instructions 1944, 12164-12166): at most the doctrine's number of ships on one target (default 3), one ship per target when outnumbered, targets combining hitting power with weak protection first.
 [OFF] AI ships may all fire at one target.
@@ -340,6 +336,10 @@ Continued from the previous chapter.
 *#16 FleetTorpedoAttack* (default ON)
 [ON] When the enemy has more battleships/battlecruisers than the AI side, all AI torpedo craft attack the enemy capital ships at once, whatever the distance: a single ship would not get through, but part of a massed attack reaches torpedo or ramming range.
 [OFF] AI torpedo craft attack one by one, only when their own rules allow it.
+
+## 26. Settings #17-24: Battle AI (3/6)
+
+Continued from the previous chapter.
 
 *#17 FocusFire* (default ON)
 [ON] AI guns prefer already-damaged enemy ships in range (focus fire)
@@ -361,10 +361,6 @@ Continued from the previous chapter.
 [ON] AI light ships without torpedoes (or out of torpedoes) that cannot escape, or take part in a massed attack, steer into the nearest enemy ship within ramming range.
 [OFF] AI ships never ram.
 
-## 27. Settings #22-28: Battle AI (4/6)
-
-Continued from the previous chapter.
-
 *#22 ScoutTowardsSmoke* (default ON)
 [ON] A scouting division heads for smoke reported by the lookouts (an enemy ship sighted but not identified yet) and closes until she can be made out.
 [OFF] A scouting division ignores reported smoke.
@@ -376,6 +372,10 @@ Continued from the previous chapter.
 *#24 SmartTargetingAi* (default ON)
 [ON] Apply the same target selection to AI ships (replaces FocusFire)
 [OFF] AI ships use the simpler focus-fire rule (or the game's choice when FocusFire is off).
+
+## 27. Settings #25-32: Battle AI (4/6)
+
+Continued from the previous chapter.
 
 *#25 TorpedoFriendlyLane* (default ON)
 [ON] Player ships hold their torpedoes while a friendly ship is in the lane towards the torpedo target.
@@ -393,10 +393,6 @@ Continued from the previous chapter.
 [ON] Torpedo target priorities for the player's divisions - ship classes clicked in order of importance, the tubes aim at, and a division under the Torpedo attack order charges, the nearest enemy of the most important class (panel below the torpedo settings)
 [OFF] Your tubes aim at targets the game chooses.
 
-## 28. Settings #29-35: Battle AI (5/6)
-
-Continued from the previous chapter.
-
 *#29 TorpedoTurnAway* (default ON)
 [ON] AI divisions that are not charging turn away from sighted enemy torpedo tracks and steer parallel to them (combing the tracks, as the Grand Fleet did at Jutland), only tracks the leader can see and that would pass close to it count.
 [OFF] AI divisions do not turn away from torpedo tracks.
@@ -413,6 +409,10 @@ Continued from the previous chapter.
 [ON] AI divisions withdraw when the enemy is stronger and there are too few torpedo craft for a massed attack - if they are faster than every visible enemy (or no enemy can penetrate them)
 [OFF] AI divisions stay in a battle they cannot win.
 
+## 28. Settings #33-39, #161: Battle AI (5/6)
+
+Continued from the previous chapter.
+
 *#33 AiDivisionSpacing* (default ON)
 [ON] AI divisions keep their distance from each other (collision avoidance on, wider spacing between divisions) - ships side by side take every shell meant for either.
 [OFF] AI divisions keep the game's spacing (ships close together, collision avoidance as set by the game).
@@ -424,10 +424,6 @@ Continued from the previous chapter.
 *#35 GunOrders* (default ON)
 [ON] Gun orders for the player's divisions - target priorities by ship class for the main and the secondary battery (default: the greatest threat), split fire of the main battery (strips below the torpedo strips)
 [OFF] No gun order strips, the guns choose targets by the other rules.
-
-## 29. Settings #36-39, #161, #164: Battle AI (6/6)
-
-Continued from the previous chapter.
 
 *#36 HopelessEngageLighter* (default ON)
 [ON] An AI capital ship that cannot pierce the enemy battle line stays in action while it can hurt other enemy ships in range (cruisers, destroyers), and does not break off when no enemy can pierce its own belt either (1.11.250)
@@ -449,9 +445,21 @@ Continued from the previous chapter.
 [ON] AI torpedo boats, destroyers and light cruisers aim their tubes at the nearest enemy battleship, battlecruiser or heavy cruiser in torpedo reach instead of the game's choice (often a destroyer, for which the torpedoes were then held as a small target)
 [OFF] AI torpedo craft fire at the target the game picks for their tubes, when that is a destroyer far off, the torpedoes are held.
 
+## 29. Settings #164-166: Battle AI (6/6)
+
+Continued from the previous chapter.
+
 *#164 AiSmokeOnlyWhenNeeded* (default ON)
 [ON] The AI lays a smoke screen only when a visible enemy has the ship within its gun range, not as soon as it can (the mod's own smoke for torpedo turn-aways and covering retreats is not affected)
 [OFF] The AI lays smoke whenever the game allows it (vanilla)
+
+*#165 AiTorpedoPincer* (default ON)
+[ON] AI torpedo flotillas attack from ahead - a faster flotilla takes the leading ship of the enemy line from fine on its bow (narrow target, fastest closing), the rest or a slower one takes the last ship from its quarter, a flotilla of 4 or more ships splits in two to do both at once.
+[OFF] AI flotillas charge the nearest capital ship as one group, usually from abeam.
+
+*#166 AiApproachSmoke* (default ON)
+[ON] An AI torpedo flotilla that is hit during its approach lays a smoke screen at once (every 30 s at most while it keeps being hit)
+[OFF] AI flotillas run in through the defensive fire without smoke.
 
 ## 30. Settings #40-46: Gunnery & damage (1/4)
 
