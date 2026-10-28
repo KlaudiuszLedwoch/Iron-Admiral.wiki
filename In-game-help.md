@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.16 (DIP_GG_Fixes 1.11.346) / stable 1.2.75, 28 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.17 (DIP_GG_Fixes 1.11.353) / stable 1.2.75, 28 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #167), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #169), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -633,9 +633,9 @@ Continued from the previous chapter.
 [ON] Naval intelligence report (key below): other great powers' ships in service, building and designed, as accurate as your intelligence on each power allows.
 [OFF] No naval intelligence report.
 
-## 36. Settings #76-81: Crews & prizes
+## 36. Settings #76-81, #169: Crews & prizes
 
-Crew training, morale, surrender and captured ships. The tab has 6 switches.
+Crew training, morale, surrender and captured ships. The tab has 7 switches.
 
 *#76 CaptureSurrenderedShips* (default ON)
 [ON] Ships that surrendered in a campaign battle are transferred to the winner if it still has ships in the battle, they go to repair with a green crew.
@@ -660,6 +660,10 @@ Crew training, morale, surrender and captured ships. The tab has 6 switches.
 *#81 SurrenderedShipsToBattleWinner* (default ON)
 [ON] Surrendered ships go to the side that won the battle: a ship whose own side won returns to its owner (damaged) instead of being lost.
 [OFF] A surrendered ship is lost even when her own side won.
+
+*#169 PrizeScuttle* (default ON)
+[ON] Crews & prizes: a surrendered ship with damage of 90 % or more does not reach port as a prize (scuttled by her crew or founders on the way), below that her crew may scuttle her, the more likely the better trained it is.
+[OFF] Every ship that surrendered in a won battle is taken as a prize, however badly damaged.
 
 ## 37. Settings #82-87: Campaign AI (1/3)
 
@@ -931,7 +935,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 
 ## 47. Settings #137-142: Display (1/2)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 11 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 12 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -957,7 +961,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Gun barrels are raised to the elevation of the shot from the mod's ballistics (visual only)
 [OFF] Gun barrels keep the game's elevation.
 
-## 48. Settings #143-147: Display (2/2)
+## 48. Settings #143-147, #168: Display (2/2)
 
 Continued from the previous chapter.
 
@@ -980,6 +984,10 @@ Continued from the previous chapter.
 *#147 ReShadeNavalLook* (default OFF - applies after a game restart)
 [ON] Graphics: ReShade with the Iron Admiral naval film look (warm light, cool sea, film contrast and grain). Switched on, it is downloaded from the mod's GitHub page, switched off, its files go to a backup folder. Takes effect at the next game start, Home opens the ReShade menu, Scroll Lock switches the effects on and off.
 [OFF] No ReShade film look (default).
+
+*#168 BattleDispatchPanel* (default ON)
+[ON] During battle the last dispatches (hits, damage, torpedo attacks, identification, withdrawals) stay in a panel on the left of the screen, newest first, it folds to a tab (key F6)
+[OFF] Dispatches appear only for a few seconds above the ship they concern.
 
 ## 49. Settings #148-153: Logs
 
