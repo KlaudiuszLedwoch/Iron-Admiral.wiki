@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.62 (DIP_GG_Fixes 1.11.409) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.63 (DIP_GG_Fixes 1.11.410) / stable 1.2.75, 30 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 52 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 53 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -263,6 +263,8 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *In campaign battles* an air strike follows the research instead of the year: the attacking nation needs a seaplane carrier and an aerial torpedo; the carrier technologies decide the number of waves and aircraft, the aircraft types the aircraft and its attack, the aerial torpedo the warhead. The defending ships' anti-aircraft technologies decide how well their light guns shoot, and the splash barrage of the heavy guns needs the splash barrage technology. In custom battles the year still decides.
 
+*Spotting aircraft.* With the ship catapult, battleships and cruisers launch a spotter in daylight that reports the fall of shot: a better hit chance beyond 12 km, in full from 18 km, and more with air spotting procedures (switch #183; custom battles: catapult from 1922, spotting from 1925).
+
 ## 24. Your designs and their service record
 
 *Saved from custom battles.* Every ship you finish in the custom battle constructor is saved to the shared designs for its nation and year, as with the save button (switch #179). Designs you save, this way or with the button, are noted as yours (UserData/IronAdmiral/player_designs.csv).
@@ -279,7 +281,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #182), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #183), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -293,9 +295,9 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 The next chapters list every switch tab by tab: *[ON]* is the mechanic the switch turns on, *[OFF]* is what happens without it (DIP The Great Game, or the game itself).
 
-## 26. Settings #1-8: Battle AI (1/6)
+## 26. Settings #1-7: Battle AI (1/7)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 48 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 49 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -325,13 +327,13 @@ How the computer commands ships in battle - the enemy, and your own divisions wh
 [ON] When the AI torpedo attack has failed and the enemy is stronger, the most valuable ships (cost and build time) withdraw while the cheaper ones attack the pursuers or lay smoke between them.
 [OFF] After a failed torpedo attack all AI ships withdraw alike, nobody covers the valuable ships.
 
+## 27. Settings #8-14: Battle AI (2/7)
+
+Continued from the previous chapter.
+
 *#8 CruiserRoles* (default ON)
 [ON] AI cruisers (heavy always, light when the side has destroyers): defend the battle line against enemy flotillas, support own flotilla attacks, pin the enemy line from the opposite flank, keep out of the enemy line's concentrated fire, flying squadron where the doctrine has it.
 [OFF] AI cruisers fight as ordinary divisions, without escort or flank roles.
-
-## 27. Settings #9-16: Battle AI (2/6)
-
-Continued from the previous chapter.
 
 *#9 DetachSlowShips* (default ON)
 [ON] AI ships that slow their division down (damaged/slow) are detached into a new division that retreats on its own.
@@ -357,6 +359,10 @@ Continued from the previous chapter.
 [ON] Any retreating AI division that is slower than a visible pursuing enemy stops retreating and fights (light ships charge with torpedoes)
 [OFF] A slower AI division keeps retreating even when the pursuer catches it.
 
+## 28. Settings #15-21: Battle AI (3/7)
+
+Continued from the previous chapter.
+
 *#15 FireDistribution* (default ON)
 [ON] Main gun fire distribution (War Instructions 1944, 12164-12166): at most the doctrine's number of ships on one target (default 3), one ship per target when outnumbered, targets combining hitting power with weak protection first.
 [OFF] AI ships may all fire at one target.
@@ -364,10 +370,6 @@ Continued from the previous chapter.
 *#16 FleetTorpedoAttack* (default ON)
 [ON] When the enemy has more battleships/battlecruisers than the AI side, all AI torpedo craft attack the enemy capital ships at once, whatever the distance: a single ship would not get through, but part of a massed attack reaches torpedo or ramming range.
 [OFF] AI torpedo craft attack one by one, only when their own rules allow it.
-
-## 28. Settings #17-24: Battle AI (3/6)
-
-Continued from the previous chapter.
 
 *#17 FocusFire* (default ON)
 [ON] AI guns prefer already-damaged enemy ships in range (focus fire)
@@ -389,6 +391,10 @@ Continued from the previous chapter.
 [ON] AI light ships without torpedoes (or out of torpedoes) that cannot escape, or take part in a massed attack, steer into the nearest enemy ship within ramming range.
 [OFF] AI ships never ram.
 
+## 29. Settings #22-28: Battle AI (4/7)
+
+Continued from the previous chapter.
+
 *#22 ScoutTowardsSmoke* (default ON)
 [ON] A scouting division heads for smoke reported by the lookouts (an enemy ship sighted but not identified yet) and closes until she can be made out.
 [OFF] A scouting division ignores reported smoke.
@@ -400,10 +406,6 @@ Continued from the previous chapter.
 *#24 SmartTargetingAi* (default ON)
 [ON] Apply the same target selection to AI ships (replaces FocusFire)
 [OFF] AI ships use the simpler focus-fire rule (or the game's choice when FocusFire is off).
-
-## 29. Settings #25-32: Battle AI (4/6)
-
-Continued from the previous chapter.
 
 *#25 TorpedoFriendlyLane* (default ON)
 [ON] Player ships hold their torpedoes while a friendly ship is in the lane towards the torpedo target.
@@ -421,6 +423,10 @@ Continued from the previous chapter.
 [ON] Torpedo target priorities for the player's divisions - ship classes clicked in order of importance, the tubes aim at, and a division under the Torpedo attack order charges, the nearest enemy of the most important class (panel below the torpedo settings)
 [OFF] Your tubes aim at targets the game chooses.
 
+## 30. Settings #29-35: Battle AI (5/7)
+
+Continued from the previous chapter.
+
 *#29 TorpedoTurnAway* (default ON)
 [ON] AI divisions that are not charging turn away from sighted enemy torpedo tracks and steer parallel to them (combing the tracks, as the Grand Fleet did at Jutland), only tracks the leader can see and that would pass close to it count.
 [OFF] AI divisions do not turn away from torpedo tracks.
@@ -437,10 +443,6 @@ Continued from the previous chapter.
 [ON] AI divisions withdraw when the enemy is stronger and there are too few torpedo craft for a massed attack - if they are faster than every visible enemy (or no enemy can penetrate them)
 [OFF] AI divisions stay in a battle they cannot win.
 
-## 30. Settings #33-39, #161: Battle AI (5/6)
-
-Continued from the previous chapter.
-
 *#33 AiDivisionSpacing* (default ON)
 [ON] AI divisions keep their distance from each other (collision avoidance on, wider spacing between divisions) - ships side by side take every shell meant for either.
 [OFF] AI divisions keep the game's spacing (ships close together, collision avoidance as set by the game).
@@ -452,6 +454,10 @@ Continued from the previous chapter.
 *#35 GunOrders* (default ON)
 [ON] Gun orders for the player's divisions - target priorities by ship class for the main and the secondary battery (default: the greatest threat), split fire of the main battery (strips below the torpedo strips)
 [OFF] No gun order strips, the guns choose targets by the other rules.
+
+## 31. Settings #36-39, #161, #164-165: Battle AI (6/7)
+
+Continued from the previous chapter.
 
 *#36 HopelessEngageLighter* (default ON)
 [ON] An AI capital ship that cannot pierce the enemy battle line stays in action while it can hurt other enemy ships in range (cruisers, destroyers), and does not break off when no enemy can pierce its own belt either (1.11.250)
@@ -473,10 +479,6 @@ Continued from the previous chapter.
 [ON] AI torpedo boats, destroyers and light cruisers aim their tubes at the nearest enemy battleship, battlecruiser or heavy cruiser in torpedo reach instead of the game's choice (often a destroyer, for which the torpedoes were then held as a small target)
 [OFF] AI torpedo craft fire at the target the game picks for their tubes, when that is a destroyer far off, the torpedoes are held.
 
-## 31. Settings #164-167, #170, #172, #175, #177: Battle AI (6/6)
-
-Continued from the previous chapter.
-
 *#164 AiSmokeOnlyWhenNeeded* (default ON)
 [ON] The AI lays a smoke screen only when a visible enemy has the ship within its gun range, not as soon as it can (the mod's own smoke for torpedo turn-aways and covering retreats is not affected)
 [OFF] The AI lays smoke whenever the game allows it (vanilla)
@@ -484,6 +486,10 @@ Continued from the previous chapter.
 *#165 AiTorpedoPincer* (default ON)
 [ON] AI torpedo flotillas attack from ahead - a faster flotilla takes the leading ship of the enemy line from fine on its bow (narrow target, fastest closing), the rest or a slower one takes the last ship from its quarter, a flotilla of 4 or more ships splits in two to do both at once.
 [OFF] AI flotillas charge the nearest capital ship as one group, usually from abeam.
+
+## 32. Settings #166-167, #170, #172, #175, #177, #183: Battle AI (7/7)
+
+Continued from the previous chapter.
 
 *#166 AiApproachSmoke* (default ON)
 [ON] An AI torpedo flotilla that is hit during its approach lays a smoke screen at once (every 30 s at most while it keeps being hit)
@@ -509,7 +515,11 @@ Continued from the previous chapter.
 [ON] Battle (beta): in a custom battle of the aircraft model's years (CustomBattleCarrierFrom-To) the player has a carrier beyond the horizon - its torpedo aircraft attack the enemy's largest ship in waves by day.
 [OFF] No carrier of the player in custom battles.
 
-## 32. Settings #40-46: Gunnery & damage (1/4)
+*#183 NavalAviationSpotting* (default ON)
+[ON] Battleships and cruisers of a nation with the ship catapult launch spotting aircraft in daylight - better hit chance beyond 12 km (more with air spotting procedures), custom battles by the year (catapult 1922, spotting 1925)
+[OFF] No spotting aircraft - the hit chance does not depend on catapults and air spotting.
+
+## 33. Settings #40-46: Gunnery & damage (1/4)
 
 How shells fly, hit, pierce armour and do damage, and how many hits a ship of each size can take. These options replace the game's and DIP's numbers with historical ones. The tab has 26 switches.
 
@@ -541,7 +551,7 @@ How shells fly, hit, pierce armour and do damage, and how many hits a ship of ea
 [ON] Historical rate of fire and range of naval guns by calibre and gun generation (Mk) - each generation fires and reaches like real guns of its period (DIP compressed most ranges)
 [OFF] Rate of fire and range of every gun as in the game data (DIP compressed most ranges).
 
-## 33. Settings #47-53: Gunnery & damage (2/4)
+## 34. Settings #47-53: Gunnery & damage (2/4)
 
 Continued from the previous chapter.
 
@@ -573,7 +583,7 @@ Continued from the previous chapter.
 [ON] Apply the mod's belt obliquity factor in hits on top of the game's own sloping of the plate (off since 1.11.312 - the game already divides the plate by the cosines of the impact angles)
 [OFF] The mod's obliquity is not added in hits - the game already slopes the plate (default).
 
-## 34. Settings #54-60: Gunnery & damage (3/4)
+## 35. Settings #54-60: Gunnery & damage (3/4)
 
 Continued from the previous chapter.
 
@@ -605,7 +615,7 @@ Continued from the previous chapter.
 [ON] The physical belt penetration is the value at normal impact (the striking velocity itself), the game slopes the plate by the impact angles in the hit (1.11.312, #58). Off: the fall angle reduces the velocity as well (counted twice with the game's slope)
 [OFF] The angle of fall lowers the penetration and the game slopes the plate as well - the angle counts twice.
 
-## 35. Settings #61-64, #171: Gunnery & damage (4/4)
+## 36. Settings #61-64, #171: Gunnery & damage (4/4)
 
 Continued from the previous chapter.
 
@@ -629,7 +639,7 @@ Continued from the previous chapter.
 [ON] Gunnery: superposed guns (a gun mounted almost directly on top of another, as on the US Kearsarge class) - the upper gun trains with the lower one and aims worse, the hoists through the lower gunhouse slow its reload, and a hit that ruins the lower gun silences the upper one, ordinary superfiring turrets are not affected.
 [OFF] Guns mounted directly above other guns have no drawback (as in the unmodded game).
 
-## 36. Settings #65-70: Fog of war (1/2)
+## 37. Settings #65-70: Fog of war (1/2)
 
 What you and the AI know about the enemy on the strategic map and in battle. The tab has 12 switches.
 
@@ -657,7 +667,7 @@ What you and the AI know about the enemy on the strategic map and in battle. The
 [ON] Enemy fleets, contact reports and ships in battle are known only as well as reconnaissance allows (master switch for the options below)
 [OFF] No fog of war at all: every enemy fleet and ship is known exactly (all options below are off).
 
-## 37. Settings #71-75, #182: Fog of war (2/2)
+## 38. Settings #71-75, #182: Fog of war (2/2)
 
 Continued from the previous chapter.
 
@@ -685,7 +695,7 @@ Continued from the previous chapter.
 [ON] The Naval Aviation technologies (seaplane stations, airships, flying boats, long-range patrol, airborne radar) let a nation's air patrols find enemy forces within their range of its ports - not in bad weather.
 [OFF] Naval Aviation technologies do not affect the fog of war (apart from the game's own reconnaissance value).
 
-## 38. Settings #76-81, #169: Crews & prizes
+## 39. Settings #76-81, #169: Crews & prizes
 
 Crew training, morale, surrender and captured ships. The tab has 7 switches.
 
@@ -717,7 +727,7 @@ Crew training, morale, surrender and captured ships. The tab has 7 switches.
 [ON] Crews & prizes: a surrendered ship with damage of 90 % or more does not reach port as a prize (scuttled by her crew or founders on the way), below that her crew may scuttle her, the more likely the better trained it is.
 [OFF] Every ship that surrendered in a won battle is taken as a prize, however badly damaged.
 
-## 39. Settings #82-88: Campaign AI (1/3)
+## 40. Settings #82-88: Campaign AI (1/3)
 
 How the AI great powers run their navies, provinces and research on the campaign map. The tab has 19 switches.
 
@@ -749,7 +759,7 @@ How the AI great powers run their navies, provinces and research on the campaign
 [ON] Holding another great power's core provinces in peacetime brings an event every turn (pay for garrisons, grant autonomy or rule with a hard hand) and worsens relations every month.
 [OFF] Holding foreign core provinces has no cost or event.
 
-## 40. Settings #89-95: Campaign AI (2/3)
+## 41. Settings #89-95: Campaign AI (2/3)
 
 Continued from the previous chapter.
 
@@ -781,7 +791,7 @@ Continued from the previous chapter.
 [ON] Campaign map: ship parts left in the scene without their ship (green turrets and hulls drawn at map scale) are logged and hidden.
 [OFF] Parts left without their ship stay on the map.
 
-## 41. Settings #96-97, #163, #173, #176: Campaign AI (3/3)
+## 42. Settings #96-97, #163, #173, #176: Campaign AI (3/3)
 
 Continued from the previous chapter.
 
@@ -805,7 +815,7 @@ Continued from the previous chapter.
 [ON] An AI great power fits its building to its likely enemies - more torpedo craft against a slower or poorly screened battle line or a battleship race it would lose, more light cruisers against many torpedo craft, enemies and targets change slowly (no design is deleted because enemies change)
 [OFF] AI great powers build their usual mix whatever their likely enemies have (the profile stays in the log).
 
-## 42. Settings #98-105: Ship design (1/4)
+## 43. Settings #98-105: Ship design (1/4)
 
 Historical weights and parts in the designer, the AI ship generator, and the shared designs the mod installs. The tab has 29 switches.
 
@@ -841,7 +851,7 @@ Historical weights and parts in the designer, the AI ship generator, and the sha
 [ON] An AI design whose ships come into battle with parts that have no mount on the hull (turrets and superstructure in the air or under the sea) is not built any more - the AI designs a new one, ships already built stay.
 [OFF] The AI keeps building designs whose parts float off the hull in battle.
 
-## 43. Settings #106-113: Ship design (2/4)
+## 44. Settings #106-113: Ship design (2/4)
 
 Continued from the previous chapter.
 
@@ -877,7 +887,7 @@ Continued from the previous chapter.
 [ON] The player's ships whose design is missing from the design list (e.g. old prizes) get a copy of their design, so they can be refitted.
 [OFF] Ships with a missing design cannot be refitted.
 
-## 44. Settings #114-121: Ship design (3/4)
+## 45. Settings #114-121: Ship design (3/4)
 
 Continued from the previous chapter.
 
@@ -913,7 +923,7 @@ Continued from the previous chapter.
 [ON] Ship generator: an attempt that comes out overweight has guns below the main calibre removed, smallest first and in pairs, until the ship makes its tonnage - instead of the whole attempt being thrown away (the 25.10 tests: 26 of 27 failed attempts were overweight)
 [OFF] An overweight attempt is thrown away.
 
-## 45. Settings #162, #178-181: Ship design (4/4)
+## 46. Settings #162, #178-181: Ship design (4/4)
 
 Continued from the previous chapter.
 
@@ -937,7 +947,7 @@ Continued from the previous chapter.
 [ON] Nations prefer the designs with the best battle record: after your own designs a proven design is taken before the historical classes, and among equals the better record goes first.
 [OFF] Battle records do not affect which designs nations pick.
 
-## 46. Settings #122-126: Economy (1/2)
+## 47. Settings #122-126: Economy (1/2)
 
 Budget, inflation and credit, series production, sale of old ships and the treasury panel. The tab has 10 switches.
 
@@ -961,7 +971,7 @@ Budget, inflation and credit, series production, sale of old ships and the treas
 [ON] Monthly treasury report after each turn.
 [OFF] No monthly treasury report.
 
-## 47. Settings #127-131: Economy (2/2)
+## 48. Settings #127-131: Economy (2/2)
 
 Continued from the previous chapter.
 
@@ -985,7 +995,7 @@ Continued from the previous chapter.
 [ON] Ship trade: navies that bought your ships come back for a paid refit as the ship ages - a refit licence, or the work in your yards at a premium (trade window)
 [OFF] Buyers of your ships never come back for refits.
 
-## 48. Settings #132-136: Diplomacy
+## 49. Settings #132-136: Diplomacy
 
 Coalitions, balance-of-power funding and relations between great powers. The tab has 5 switches.
 
@@ -1009,7 +1019,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] Restore missing relation records between great powers (a neutral relation is added for a pair with no record, existing relations are never changed)
 [OFF] Missing relations between great powers stay missing.
 
-## 49. Settings #137-143: Display (1/2)
+## 50. Settings #137-143: Display (1/2)
 
 What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 13 switches.
 
@@ -1041,7 +1051,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] During battle a dispatch about a ship is also shown for a few seconds above that ship (only ships you can identify: your own and enemy ships already identified)
 [OFF] Dispatches only in the log and the battle report, not above the ships.
 
-## 50. Settings #144-147, #168, #174: Display (2/2)
+## 51. Settings #144-147, #168, #174: Display (2/2)
 
 Continued from the previous chapter.
 
@@ -1069,7 +1079,7 @@ Continued from the previous chapter.
 [ON] The main menu names the players who test, report and record for Iron Admiral (Mods\IronAdmiral_THANKS.txt)
 [OFF] No thanks line on the main menu (the list stays in the log and in Mods\IronAdmiral_THANKS.txt).
 
-## 51. Settings #148-153: Logs
+## 52. Settings #148-153: Logs
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 6 switches.
 
@@ -1097,7 +1107,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Write a [Perf] line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
 [OFF] No [Perf] lines in the log.
 
-## 52. Settings #154-160: Info & updates
+## 53. Settings #154-160: Info & updates
 
 Update check, beta channel, problem reports and save compatibility. The tab has 7 switches.
 
