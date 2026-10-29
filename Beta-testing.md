@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.76-beta.31 (DIP_GG_Fixes 1.11.375) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.76-beta.31** (29 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.76-beta.32** (29 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -81,6 +81,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.76-beta.29 | Thanks on the main menu, no 1891 hulls in 1916 custom battles (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.30 | Air strike prototype (test switch) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.31 | Ai fits its building to its enemies, quiet merchant transports, air strike tuning (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.76-beta.32 | Air strikes aim from the beam (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
