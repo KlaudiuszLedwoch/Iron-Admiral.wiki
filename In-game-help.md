@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.59 (DIP_GG_Fixes 1.11.406) / stable 1.2.75, 29 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.60 (DIP_GG_Fixes 1.11.407) / stable 1.2.75, 29 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 52 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -259,7 +259,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Cameras.* During a strike the buttons Aircraft, Torpedo (at the water) and Free camera follow a plane or its torpedo. A label over each wave and the pilots' radio talk show who is attacking; the same lines go to the dispatch log.
 
-*Naval Aviation research.* A technology type in the Tactics tab, 32 technologies from 1912 to 1944: reconnaissance (seaplane stations, airships, flying boats, long-range patrol, airborne radar), aircraft on ships, aerial torpedoes, carriers and aircraft types, and the defence against aircraft. The reconnaissance technologies add to the game's reconnaissance now; the others are being tied to the air strikes in the campaign.
+*Naval Aviation research.* A technology type in the Tactics tab, 32 technologies from 1912 to 1944: reconnaissance (seaplane stations, airships, flying boats, long-range patrol, airborne radar), aircraft on ships, aerial torpedoes, carriers and aircraft types, and the defence against aircraft. The reconnaissance technologies send air patrols from your ports: enemy forces within their range (about 100 km for seaplane stations, 400 km airships, 500 km flying boats, 900 km long-range patrol, 1000 km with airborne radar) are found more easily - but not when the weather grounds the aircraft (switch #182). The other technologies are being tied to the air strikes in the campaign.
 
 ## 24. Your designs and their service record
 
@@ -277,7 +277,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #181), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #182), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -629,7 +629,7 @@ Continued from the previous chapter.
 
 ## 36. Settings #65-70: Fog of war (1/2)
 
-What you and the AI know about the enemy on the strategic map and in battle. The tab has 11 switches.
+What you and the AI know about the enemy on the strategic map and in battle. The tab has 12 switches.
 
 *#65 FogAiPerception* (default ON)
 [ON] The AI judges the enemy in battle by the same uncertain picture (strength estimate for massed attacks and withdrawals, torpedo targets)
@@ -655,7 +655,7 @@ What you and the AI know about the enemy on the strategic map and in battle. The
 [ON] Enemy fleets, contact reports and ships in battle are known only as well as reconnaissance allows (master switch for the options below)
 [OFF] No fog of war at all: every enemy fleet and ship is known exactly (all options below are off).
 
-## 37. Settings #71-75: Fog of war (2/2)
+## 37. Settings #71-75, #182: Fog of war (2/2)
 
 Continued from the previous chapter.
 
@@ -678,6 +678,10 @@ Continued from the previous chapter.
 *#75 IntelReports* (default ON)
 [ON] Naval intelligence report (key below): other great powers' ships in service, building and designed, as accurate as your intelligence on each power allows.
 [OFF] No naval intelligence report.
+
+*#182 NavalAviationRecon* (default ON)
+[ON] The Naval Aviation technologies (seaplane stations, airships, flying boats, long-range patrol, airborne radar) let a nation's air patrols find enemy forces within their range of its ports - not in bad weather.
+[OFF] Naval Aviation technologies do not affect the fog of war (apart from the game's own reconnaissance value).
 
 ## 38. Settings #76-81, #169: Crews & prizes
 
