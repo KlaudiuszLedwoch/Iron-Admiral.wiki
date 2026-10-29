@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.60 (DIP_GG_Fixes 1.11.407) / stable 1.2.75, 29 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.61 (DIP_GG_Fixes 1.11.408) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 52 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -259,7 +259,9 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Cameras.* During a strike the buttons Aircraft, Torpedo (at the water) and Free camera follow a plane or its torpedo. A label over each wave and the pilots' radio talk show who is attacking; the same lines go to the dispatch log.
 
-*Naval Aviation research.* A technology type in the Tactics tab, 32 technologies from 1912 to 1944: reconnaissance (seaplane stations, airships, flying boats, long-range patrol, airborne radar), aircraft on ships, aerial torpedoes, carriers and aircraft types, and the defence against aircraft. The reconnaissance technologies send air patrols from your ports: enemy forces within their range (about 100 km for seaplane stations, 400 km airships, 500 km flying boats, 900 km long-range patrol, 1000 km with airborne radar) are found more easily - but not when the weather grounds the aircraft (switch #182). The other technologies are being tied to the air strikes in the campaign.
+*Naval Aviation research.* A technology type in the Tactics tab, 32 technologies from 1912 to 1944: reconnaissance (seaplane stations, airships, flying boats, long-range patrol, airborne radar), aircraft on ships, aerial torpedoes, carriers and aircraft types, and the defence against aircraft. The reconnaissance technologies send air patrols from your ports: enemy forces within their range (about 100 km for seaplane stations, 400 km airships, 500 km flying boats, 900 km long-range patrol, 1000 km with airborne radar) are found more easily - but not when the weather grounds the aircraft (switch #182). Air reports often mistake ship types: airships and seaplanes most, radar least.
+
+*In campaign battles* an air strike follows the research instead of the year: the attacking nation needs a seaplane carrier and an aerial torpedo; the carrier technologies decide the number of waves and aircraft, the aircraft types the aircraft and its attack, the aerial torpedo the warhead. The defending ships' anti-aircraft technologies decide how well their light guns shoot, and the splash barrage of the heavy guns needs the splash barrage technology. In custom battles the year still decides.
 
 ## 24. Your designs and their service record
 
