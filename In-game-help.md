@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.30 (DIP_GG_Fixes 1.11.372) / stable 1.2.75, 29 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.31 (DIP_GG_Fixes 1.11.375) / stable 1.2.75, 29 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #175), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #176), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -681,9 +681,9 @@ Crew training, morale, surrender and captured ships. The tab has 7 switches.
 [ON] Crews & prizes: a surrendered ship with damage of 90 % or more does not reach port as a prize (scuttled by her crew or founders on the way), below that her crew may scuttle her, the more likely the better trained it is.
 [OFF] Every ship that surrendered in a won battle is taken as a prize, however badly damaged.
 
-## 37. Settings #82-87: Campaign AI (1/3)
+## 37. Settings #82-88: Campaign AI (1/3)
 
-How the AI great powers run their navies, provinces and research on the campaign map. The tab has 18 switches.
+How the AI great powers run their navies, provinces and research on the campaign map. The tab has 19 switches.
 
 *#82 AiTechBudgetBalance* (default ON)
 [ON] An AI great power spends what it likes on research while its monthly income is positive, with a deficit the research budget is cut by the deficit so that income returns to zero (never below AiTechBudgetMinPercent)
@@ -709,13 +709,13 @@ How the AI great powers run their navies, provinces and research on the campaign
 [ON] Research speed per nation and technology category from Mods/techBonuses.csv, for the player and the AI (1.11.7)
 [OFF] Every nation researches at the same speed.
 
-## 38. Settings #88-93: Campaign AI (2/3)
-
-Continued from the previous chapter.
-
 *#88 OccupationEvents* (default ON)
 [ON] Holding another great power's core provinces in peacetime brings an event every turn (pay for garrisons, grant autonomy or rule with a hard hand) and worsens relations every month.
 [OFF] Holding foreign core provinces has no cost or event.
+
+## 38. Settings #89-95: Campaign AI (2/3)
+
+Continued from the previous chapter.
 
 *#89 PortlessPowersWait* (default ON)
 [ON] A great power that loses all its ports is not dissolved: its fleet uses allied ports, it waits for a rising, a land offensive, peace terms or an ally to give it a port back, and joins the next war against the power holding its ports.
@@ -737,10 +737,6 @@ Continued from the previous chapter.
 [ON] Campaign (beta): AI great powers at war give their idle task forces the same standing orders (needs FleetOrders)
 [OFF] The AI gives no standing orders.
 
-## 39. Settings #94-97, #163, #173: Campaign AI (3/3)
-
-Continued from the previous chapter.
-
 *#94 LostTerritoryReconquest* (default ON)
 [ON] A great power tries to win back the provinces it held at the campaign start and its national cores - worse relations with the holder, war when it is strong enough or the holder is at war already, land offensives into lost provinces, lost provinces returned at peace.
 [OFF] Great powers do not try to win back lost provinces.
@@ -748,6 +744,10 @@ Continued from the previous chapter.
 *#95 MapGhostParts* (default ON)
 [ON] Campaign map: ship parts left in the scene without their ship (green turrets and hulls drawn at map scale) are logged and hidden.
 [OFF] Parts left without their ship stay on the map.
+
+## 39. Settings #96-97, #163, #173, #176: Campaign AI (3/3)
+
+Continued from the previous chapter.
 
 *#96 TechCatchUp* (default ON)
 [ON] A great power far behind receives technologies that all the other great powers already know - Very Behind: one every second turn, Behind: one every fourth turn (AI and player alike)
@@ -764,6 +764,10 @@ Continued from the previous chapter.
 *#173 EnemyProfileLog* (default ON)
 [ON] Once a month every AI great power sizes up its likely enemies (at war or bad relations) - their largest guns, battle-line speed, cruisers and torpedo craft - and writes the design targets and build mix it would take (log, the basis for designs fitted against the enemy)
 [OFF] No [EnemyProfile] lines in the log.
+
+*#176 EnemyFitBuildMix* (default ON)
+[ON] An AI great power fits its building to its likely enemies - more torpedo craft against a slower or poorly screened battle line or a battleship race it would lose, more light cruisers against many torpedo craft, enemies and targets change slowly (no design is deleted because enemies change)
+[OFF] AI great powers build their usual mix whatever their likely enemies have (the profile stays in the log).
 
 ## 40. Settings #98-104: Ship design (1/4)
 
