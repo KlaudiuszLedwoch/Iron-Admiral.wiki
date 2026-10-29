@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.27 (DIP_GG_Fixes 1.11.367) / stable 1.2.75, 29 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.28 (DIP_GG_Fixes 1.11.369) / stable 1.2.75, 29 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #172), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #173), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -679,7 +679,7 @@ Crew training, morale, surrender and captured ships. The tab has 7 switches.
 
 ## 37. Settings #82-87: Campaign AI (1/3)
 
-How the AI great powers run their navies, provinces and research on the campaign map. The tab has 17 switches.
+How the AI great powers run their navies, provinces and research on the campaign map. The tab has 18 switches.
 
 *#82 AiTechBudgetBalance* (default ON)
 [ON] An AI great power spends what it likes on research while its monthly income is positive, with a deficit the research budget is cut by the deficit so that income returns to zero (never below AiTechBudgetMinPercent)
@@ -733,7 +733,7 @@ Continued from the previous chapter.
 [ON] Campaign (beta): AI great powers at war give their idle task forces the same standing orders (needs FleetOrders)
 [OFF] The AI gives no standing orders.
 
-## 39. Settings #94-97, #163: Campaign AI (3/3)
+## 39. Settings #94-97, #163, #173: Campaign AI (3/3)
 
 Continued from the previous chapter.
 
@@ -756,6 +756,10 @@ Continued from the previous chapter.
 *#163 BattleHourChoice* (default ON)
 [ON] Campaign battles: the faster and better informed side chooses the hour of the battle (you choose in a window over the battle screen, the AI by doctrine and balance of forces), with a large reconnaissance edge a dusk or night battle starts as an ambush at about 10 km.
 [OFF] The hour of a campaign battle is the game's choice for the mission, whoever is faster or better informed.
+
+*#173 EnemyProfileLog* (default ON)
+[ON] Once a month every AI great power sizes up its likely enemies (at war or bad relations) - their largest guns, battle-line speed, cruisers and torpedo craft - and writes the design targets and build mix it would take (log, the basis for designs fitted against the enemy)
+[OFF] No [EnemyProfile] lines in the log.
 
 ## 40. Settings #98-104: Ship design (1/4)
 
