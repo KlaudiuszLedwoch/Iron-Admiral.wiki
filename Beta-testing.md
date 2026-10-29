@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.76-beta.28 (DIP_GG_Fixes 1.11.369) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.76-beta.28** (29 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.76-beta.29** (29 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -78,6 +78,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.76-beta.26 | Mixed convoys (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.27 | Custom battles: no pre-dreadnoughts in 1916 (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.28 | Flooding through the bow, AI sizes up its enemies (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.76-beta.29 | Thanks on the main menu, no 1891 hulls in 1916 custom battles (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
