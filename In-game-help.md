@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.42 (DIP_GG_Fixes 1.11.389) / stable 1.2.75, 29 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.43 (DIP_GG_Fixes 1.11.390) / stable 1.2.75, 29 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -598,7 +598,7 @@ Continued from the previous chapter.
 [OFF] A part without a mount stays where the game put it (in the air or under the sea).
 
 *#171 StackedGunsPenalty* (default ON)
-[ON] Gunnery: a gun with another gun mounted almost directly above it (superposed turrets, as on the US Kearsarge and Virginia classes) reloads slower - the blast of the upper guns disturbs its crew, ordinary superfiring turrets are not affected.
+[ON] Gunnery: superposed guns (a gun mounted almost directly on top of another, as on the US Kearsarge class) - the upper gun trains with the lower one and aims worse, the hoists through the lower gunhouse slow its reload, and a hit that ruins the lower gun silences the upper one, ordinary superfiring turrets are not affected.
 [OFF] Guns mounted directly above other guns have no drawback (as in the unmodded game).
 
 ## 34. Settings #65-70: Fog of war (1/2)
