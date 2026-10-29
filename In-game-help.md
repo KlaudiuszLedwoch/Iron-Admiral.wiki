@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.24 (DIP_GG_Fixes 1.11.363) / stable 1.2.75, 29 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.25 (DIP_GG_Fixes 1.11.365) / stable 1.2.75, 29 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 50 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -251,7 +251,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #170), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #172), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -267,7 +267,7 @@ The next chapters list every switch tab by tab: *[ON]* is the mechanic the switc
 
 ## 24. Settings #1-8: Battle AI (1/6)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 45 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 46 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -445,7 +445,7 @@ Continued from the previous chapter.
 [ON] AI torpedo boats, destroyers and light cruisers aim their tubes at the nearest enemy battleship, battlecruiser or heavy cruiser in torpedo reach instead of the game's choice (often a destroyer, for which the torpedoes were then held as a small target)
 [OFF] AI torpedo craft fire at the target the game picks for their tubes, when that is a destroyer far off, the torpedoes are held.
 
-## 29. Settings #164-167, #170: Battle AI (6/6)
+## 29. Settings #164-167, #170, #172: Battle AI (6/6)
 
 Continued from the previous chapter.
 
@@ -469,9 +469,13 @@ Continued from the previous chapter.
 [ON] Under the Torpedo attack order a division of two or more ships splits in two and attacks from two sides (the detached part joins again after its salvo), the orders panel switches it for each division.
 [OFF] Under the Torpedo attack order the division attacks as one group (the panel button can still split it).
 
+*#172 TransportSpeedByYear* (default ON)
+[ON] Transports are as fast as cargo ships of their year (up to 1899 9 kn, 1900s 10, 1910s 11, 1920s 12, from 1930 14 kn, some up to 1 kn slower) instead of 11-14 kn in every era.
+[OFF] Transports keep the game speed of 11-14 kn in every era.
+
 ## 30. Settings #40-46: Gunnery & damage (1/4)
 
-How shells fly, hit, pierce armour and do damage, and how many hits a ship of each size can take. These options replace the game's and DIP's numbers with historical ones. The tab has 25 switches.
+How shells fly, hit, pierce armour and do damage, and how many hits a ship of each size can take. These options replace the game's and DIP's numbers with historical ones. The tab has 26 switches.
 
 *#40 DamageByTonnage* (default ON)
 [ON] Every ship takes damage in proportion to its tonnage, whatever its class - each hit is multiplied by the ship's structure per ton over that of the battleships in the battle (the game gives small ships far more structure per ton, and the historical damage model no longer multiplies hits on thin plates)
@@ -565,7 +569,7 @@ Continued from the previous chapter.
 [ON] The physical belt penetration is the value at normal impact (the striking velocity itself), the game slopes the plate by the impact angles in the hit (1.11.312, #58). Off: the fall angle reduces the velocity as well (counted twice with the game's slope)
 [OFF] The angle of fall lowers the penetration and the game slopes the plate as well - the angle counts twice.
 
-## 33. Settings #61-64: Gunnery & damage (4/4)
+## 33. Settings #61-64, #171: Gunnery & damage (4/4)
 
 Continued from the previous chapter.
 
@@ -584,6 +588,10 @@ Continued from the previous chapter.
 *#64 RepairUnmountedParts* (default ON)
 [ON] A part that found no mount on its hull and lies far from the ship (bare hulls, guns firing from under the sea) is put back at its design position.
 [OFF] A part without a mount stays where the game put it (in the air or under the sea).
+
+*#171 StackedGunsPenalty* (default ON)
+[ON] Gunnery: a gun with another gun mounted almost directly above it (superposed turrets, as on the US Kearsarge and Virginia classes) reloads slower - the blast of the upper guns disturbs its crew, ordinary superfiring turrets are not affected.
+[OFF] Guns mounted directly above other guns have no drawback (as in the unmodded game).
 
 ## 34. Settings #65-70: Fog of war (1/2)
 
