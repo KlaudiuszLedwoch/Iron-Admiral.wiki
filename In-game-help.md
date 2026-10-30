@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.86 (DIP_GG_Fixes 1.11.438) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.87 (DIP_GG_Fixes 1.11.440) / stable 1.2.75, 30 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 53 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 54 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #192), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #193), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1041,9 +1041,9 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] Restore missing relation records between great powers (a neutral relation is added for a pair with no record, existing relations are never changed)
 [OFF] Missing relations between great powers stay missing.
 
-## 50. Settings #137-144: Display (1/2)
+## 50. Settings #137-142: Display (1/3)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 16 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 17 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1069,6 +1069,10 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Gun barrels are raised to the elevation of the shot from the mod's ballistics (visual only)
 [OFF] Gun barrels keep the game's elevation.
 
+## 51. Settings #143-147, #168: Display (2/3)
+
+Continued from the previous chapter.
+
 *#143 BattleDispatchBubbles* (default ON)
 [ON] During battle a dispatch about a ship is also shown for a few seconds above that ship (only ships you can identify: your own and enemy ships already identified)
 [OFF] Dispatches only in the log and the battle report, not above the ships.
@@ -1076,10 +1080,6 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 *#144 BattleHitDispatches* (default ON)
 [ON] Battle dispatches also tell where notable shell hits struck and what they did (fires, flooding, machinery, turrets, shells passing through or stopped by the armour), at most one per ship every 25 s.
 [OFF] Dispatches do not tell where hits struck.
-
-## 51. Settings #145-147, #168, #174, #190-192: Display (2/2)
-
-Continued from the previous chapter.
 
 *#145 EnemyRangeTags* (default ON)
 [ON] A small tag under every identified enemy ship with its distance (km) from the ship you have selected.
@@ -1097,6 +1097,10 @@ Continued from the previous chapter.
 [ON] During battle the last dispatches (hits, damage, torpedo attacks, identification, withdrawals) stay in a panel on the left of the screen, newest first, it folds to a tab (key F6)
 [OFF] Dispatches appear only for a few seconds above the ship they concern.
 
+## 52. Settings #174, #190-193: Display (3/3)
+
+Continued from the previous chapter.
+
 *#174 ThanksOnMainMenu* (default ON)
 [ON] The main menu names the players who test, report and record for Iron Admiral (Mods\IronAdmiral_THANKS.txt)
 [OFF] No thanks line on the main menu (the list stays in the log and in Mods\IronAdmiral_THANKS.txt).
@@ -1113,7 +1117,11 @@ Continued from the previous chapter.
 [ON] Every screenshot of the mod also gets a JPG copy (UserData\IronAdmiral\screens\jpg, about 1 MB, under GitHub's 10 MB limit) - drag it straight into a GitHub comment, the problem report adds the newest ones.
 [OFF] Only the PNG files are written, the problem report has no screenshots.
 
-## 52. Settings #148-153: Logs
+*#193 TechLevelRelative* (default ON)
+[ON] Campaign, World tab: the technology level of a nation is relative to the other major nations (researched technologies against their average, with the place in the ranking) instead of the game's label against the year, which showed every nation as advanced.
+[OFF] The game's own label against the year (every nation shows as advanced with the mod's technology years).
+
+## 53. Settings #148-153: Logs
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 6 switches.
 
@@ -1141,7 +1149,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Write a [Perf] line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
 [OFF] No [Perf] lines in the log.
 
-## 53. Settings #154-160: Info & updates
+## 54. Settings #154-160: Info & updates
 
 Update check, beta channel, problem reports and save compatibility. The tab has 7 switches.
 
