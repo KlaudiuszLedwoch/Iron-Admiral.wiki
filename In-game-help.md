@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.105 (DIP_GG_Fixes 1.11.464) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.106 (DIP_GG_Fixes 1.11.465) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 56 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -1229,8 +1229,8 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Every battle writes the physical penetration of each gun in it (side and deck, 1-30 km) to UserData\IronAdmiral\penetration_reference.csv - the source of the penetration table on the wiki.
 [OFF] No penetration reference file is written.
 
-*#212 SlowCallProbe* (default OFF)
-[ON] Diagnostics: time the game's design, save and refit methods and log every call over 300 ms (to find what makes saving a design slow) - leave off in normal play.
+*#212 SlowCallProbe* (default ON)
+[ON] Diagnostics: time the game's design, save and refit methods and log every call over 300 ms (to find what makes saving a design and loading or refitting a ship slow)
 [OFF] Nothing is timed.
 
 ## 56. Settings #154-160: Info & updates
