@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.76-beta.94 (DIP_GG_Fixes 1.11.451) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.76-beta.94** (30 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.76-beta.95** (30 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -144,6 +144,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.76-beta.92 | Share screenshots and designs, author's designs (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.93 | Fixes: main battery targets, bow flooding, aerial torpedoes (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.94 | Distance to unidentified contacts, small gun armour, faster design loading (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.76-beta.95 | Battle weather by the real place (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
