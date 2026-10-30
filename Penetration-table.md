@@ -22,4 +22,19 @@ The armour your guns can pierce **in battle** - Iron Admiral works out every sho
 | 14 in | 2 | 1920s | 1 | 760.3 | 0.92 | 0.740 | 624 | 454 | 337 | 234 | - | - | - | - | 22 | 54 | - | - | - | - |
 | 15 in | 3 | 1920s | 1 | 950 | 0.92 | 0.740 | 748 | 663 | 513 | 371 | 279 | - | - | - | 19 | 48 | 81 | - | - | - |
 
+## Measured in battle
+
+Every shell that hit armour in a recorded battle - with its real striking velocity, angle of fall and the angle of the plate - averaged by calibre, decade and range: **average penetration at the hit (mm) / share of plates pierced / hits**. 186 hits so far; the more battles, the steadier the numbers.
+
+| Calibre | Years | Shell kg | Shell quality | 0-5 km | 5-10 km | 10-15 km | 15-20 km | 20-25 km | 25-30 km | 30+ km |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 75 mm | 1920s | 6 | 0.92 | 45 / 24% / 46 | 11 / 0% / 2 | - | - | - | - | - |
+| 4 in | 1920s | 17 | 0.92 | - | 4 / 0% / 3 | - | - | - | - | - |
+| 5 in | 1920s | 30 | 0.92 | 113 / 100% / 7 | 62 / 67% / 6 | - | - | - | - | - |
+| 5 in | 1920s | 36 | 0.92 | 15 / 0% / 1 | 11 / 0% / 1 | - | - | - | - | - |
+| 6 in | 1920s | 56 | 0.92 | 190 / 86% / 51 | 116 / 88% / 49 | 51 / 50% / 6 | 11 / 0% / 1 | - | - | - |
+| 9 in | 1920s | 133 | 0.92 | - | 217 / 0% / 1 | 190 / 0% / 1 | - | - | - | - |
+| 14 in | 1920s | 760 | 0.92 | - | 352 / 100% / 1 | - | - | - | - | - |
+| 15 in | 1920s | 950 | 0.92 | 550 / 67% / 3 | 496 / 100% / 6 | - | 22 / 0% / 1 | - | - | - |
+
 *Generated 2026-10-30 from the mod's battle physics. Questions and reports: [issue #103](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues/103).*
