@@ -1,6 +1,6 @@
 # National tactical doctrines of the battle AI
 
-_Mirror of `DOKTRYNY_TAKTYCZNE_NACJI.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 30 October 2026. Stable: 1.2.75, beta: 1.2.76-beta.85. The repository file is the source of truth._
+_Mirror of `DOKTRYNY_TAKTYCZNE_NACJI.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 30 October 2026. Stable: 1.2.75, beta: 1.2.76-beta.86. The repository file is the source of truth._
 
 
 Status: propozycja (asystenta) do dyskusji, NIE wdrożona. Źródła historyczne podane w kolumnie "Doktryna";

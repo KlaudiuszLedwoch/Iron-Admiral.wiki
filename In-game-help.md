@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.85 (DIP_GG_Fixes 1.11.436) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.86 (DIP_GG_Fixes 1.11.438) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 53 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #191), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #192), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1043,7 +1043,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 
 ## 50. Settings #137-144: Display (1/2)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 15 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 16 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1077,7 +1077,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Battle dispatches also tell where notable shell hits struck and what they did (fires, flooding, machinery, turrets, shells passing through or stopped by the armour), at most one per ship every 25 s.
 [OFF] Dispatches do not tell where hits struck.
 
-## 51. Settings #145-147, #168, #174, #190-191: Display (2/2)
+## 51. Settings #145-147, #168, #174, #190-192: Display (2/2)
 
 Continued from the previous chapter.
 
@@ -1108,6 +1108,10 @@ Continued from the previous chapter.
 *#191 AirStrikeScreenshots* (default ON)
 [ON] Screenshots of the spectacular moments - air strikes, spotting aircraft off the catapult, heavy hits, magazine explosions, sinkings (UserData\IronAdmiral\screens and the Steam screenshot library)
 [OFF] No screenshots of the spectacular moments.
+
+*#192 ScreenshotsJpg* (default ON)
+[ON] Every screenshot of the mod also gets a JPG copy (UserData\IronAdmiral\screens\jpg, about 1 MB, under GitHub's 10 MB limit) - drag it straight into a GitHub comment, the problem report adds the newest ones.
+[OFF] Only the PNG files are written, the problem report has no screenshots.
 
 ## 52. Settings #148-153: Logs
 

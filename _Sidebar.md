@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.75 / beta 1.2.76-beta.85
+stable 1.2.75 / beta 1.2.76-beta.86
 
 - [Home](Home)
 - [Installation](Installation)
@@ -11,11 +11,9 @@ stable 1.2.75 / beta 1.2.76-beta.85
 - [Differences from DIP](Differences-from-DIP)
 - [Differences from vanilla](Differences-from-vanilla)
 - [Differences from SMS](Differences-from-SMS)
-- [Naval aviation](Naval-aviation)
 - [National tactics](National-tactics)
 - [Development plan](Development-plan)
 - [Beta testing](Beta-testing)
-- [Reporting problems](Reporting-problems)
 - [Changelog EN](Changelog-EN) / [PL](Changelog-PL)
 - [Licence](Licence)
 - [Help wanted](Help-wanted)
