@@ -132,7 +132,7 @@ Press **F10** anywhere in the game – main menu, campaign map or battle – to 
 
 A player on the Steam thread asked for the battle AI, crew quality and surrendered ships without the economic layer. That is one panel away: open the *Economy* group and switch off series production, inflation and the treasury crisis, then the treasury panel and reports under *Information and updates*. Nothing else changes – the battle AI, crews, panic, surrender and prizes keep working. The economy never asked for micromanagement in the first place: it runs in the background and mostly decides what the AI can afford.
 
-**Something looks wrong?** Open F10, go to the *Tools* tab and click *Create problem report*. One zip appears on your desktop with the logs, your mod settings and a check of your Mods folder - attach it to your post on Nexus, Steam or GitHub and say what happened. The mod sends nothing by itself.
+**Something looks wrong?** Open F10, go to the *Tools* tab and click *Create problem report*. A folder appears on your desktop with Latest.log, the newest screenshots (JPG) and a zip with the logs, your mod settings and a check of your Mods folder - drag them into a GitHub comment and say what happened ([how](Reporting-problems)). The mod sends nothing by itself.
 
 ## 8. A short checklist for a new campaign
 
