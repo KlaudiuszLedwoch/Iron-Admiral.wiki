@@ -37,9 +37,20 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 ![A target under attack](images/naval-aviation-shore-wave-run-in.jpg)
 *A battleship under attack by a shore-based wave.*
 
-## Cost
+## Budget and number of aircraft (beta.108)
 
-Naval aviation has a monthly upkeep counted from the moment the carrier technology is researched: about 1.5%, 3.5%, 7% and 11.5% of the fleet maintenance as the aviation grows. It is shown in the economy report as "Naval Aviation".
+Naval aviation has a budget of its own - the fourth slider in the game's **Finances** window, next to Tech Budget (it appears once you have a carrier or shore aviation technology).
+
+- **100%** is the historical cost of the naval air arm: about 1.5%, 3.5%, 7% and 11.5% of the fleet maintenance as the carrier technology grows (from the British Navy Estimates and the US Navy aviation budgets). The slider goes from 0 to 200% in steps of 10; the cost appears in the expense list as "Naval Aviation".
+- The **aircraft strength** (100% = the standard air arm of your technologies) follows the budget by at most 10 points a month: aircraft and crews take time to buy and train, and an air arm without money wears out slowly.
+- The strength sets the strikes: aircraft per wave x the strength, fewer waves below 100%, a lower chance of shore strikes and weaker air reconnaissance. Below 10% there are no aircraft to send.
+- Every aircraft shot down in a campaign battle is lost from the strength.
+- The AI spends by doctrine: Japan 150%, USA 130%, Britain 100%, Italy 90%, France 80%, Germany 70%, the others 80%.
+- Switches: *NavalAviationBudget* (#214), *NavalAviationBudgetStep* (#215, 10 points a month), *NavalAviationBudgetPool* (#216), *NavalAviationBudgetAi* (#217).
+
+## Carriers as ships (planned)
+
+Today the carrier sails "beyond the horizon": a fleet has one with a chance that grows with the carrier technology, and it cannot be hit. The plan ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues/104)) is to build carriers as real ships - **floating air bases** with an air support radius around them on the campaign map, in the battle when their own task force is caught, and sinkable with their aircraft. It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
 
 ## Screenshots
 
