@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.63 (DIP_GG_Fixes 1.11.410) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.64 (DIP_GG_Fixes 1.11.411) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 53 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -253,7 +253,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *How they attack - as in the sources.* The waves come in high over their own fleet (the airmen rock their wings over our ships), glide down from about 8 km, level off 1.5 km short and make a straight, level run at wave-top height. The two halves of a wave attack on both bows, about 45 degrees off (the anvil attack). The torpedo is dropped at no more than 100 knots, from 10-15 m, 700-900 m from the ship, and runs the way the aircraft flies.
 
-*The defence.* Light guns of 2-3 in fire at the aircraft at any height (tracers, shell bursts); heavier guns fire into the sea ahead of aircraft running in low to bring them down with the splashes. The chance of a kill grows with the year.
+*The defence.* Light guns of 2-3 in fire at the aircraft at any height (tracers, shell bursts); heavier guns fire into the sea ahead of aircraft running in low to bring them down with the splashes. From 1930 secondary guns up to 5.5 in also fire as dual-purpose AA, and from 1937 every ship carries light automatic AA mountings the game does not show (one per 4000 t, up to 12). The chance of a kill grows with the year.
 
 *Aerial torpedoes* carry a smaller warhead than ship torpedoes: half before 1930, 0.6 to 1940, 0.75 after.
 
