@@ -1,20 +1,33 @@
 **Iron Admiral**
-stable 1.2.75 / beta 1.2.76-beta.112
+stable 1.2.75 / beta 1.2.76-beta.113
 
+**Start**
 - [Home](Home)
 - [Installation](Installation)
-- [In-game help](In-game-help)
-- [Campaign guide](Campaign-guide)
-- [Feature overview](Feature-overview)
-- [Historical classes](Historical-classes)
-- [Changes vs DIP (sources)](Changes-vs-DIP)
-- [Differences from DIP](Differences-from-DIP)
-- [Differences from vanilla](Differences-from-vanilla)
-- [Differences from SMS](Differences-from-SMS)
-- [National tactics](National-tactics)
-- [Development plan](Development-plan)
+- [Reporting problems](Reporting-problems)
 - [Beta testing](Beta-testing)
-- [Changelog EN](Changelog-EN) / [PL](Changelog-PL)
-- [Licence](Licence)
+
+**Playing**
+- [Campaign guide](Campaign-guide)
+- [In-game help](In-game-help)
+- [Naval aviation](Naval-aviation)
+- [Penetration table](Penetration-table)
+- [National tactics](National-tactics)
+- [Historical classes](Historical-classes)
+- [Gallery](Gallery)
+
+**About the mod**
+- [Feature overview](Feature-overview)
+- [Differences from vanilla](Differences-from-vanilla)
+- [Differences from DIP](Differences-from-DIP)
+- [Changes vs DIP (sources)](Changes-vs-DIP)
+- [Differences from SMS](Differences-from-SMS)
+- [Development plan](Development-plan)
+- [Changelog EN](Changelog-EN)
+- [Changelog PL](Changelog-PL)
+
+**Community**
 - [Help wanted](Help-wanted)
-- [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
+- [Licence](Licence)
+
+[Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
