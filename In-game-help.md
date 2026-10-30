@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.121 (DIP_GG_Fixes 1.11.484) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.122 (DIP_GG_Fixes 1.11.485) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 58 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #224), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #226), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1153,9 +1153,9 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] AI war reparations limited to the value of the peace terms - home claims, invaded, surrounded and bordering provinces, islands, capital ships, colonies, other ships, each kept with a 55% chance, the rest paid in money (TweaksAndFixes 3.22 logic, off until tested)
 [OFF] The game's own AI reparations.
 
-## 53. Settings #137-142: Display (1/3)
+## 53. Settings #137-143: Display (1/3)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 18 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 20 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1181,13 +1181,13 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Gun barrels are raised to the elevation of the shot from the mod's ballistics (visual only)
 [OFF] Gun barrels keep the game's elevation.
 
-## 54. Settings #143-147, #168: Display (2/3)
-
-Continued from the previous chapter.
-
 *#143 BattleDispatchBubbles* (default ON)
 [ON] During battle a dispatch about a ship is also shown for a few seconds above that ship (only ships you can identify: your own and enemy ships already identified)
 [OFF] Dispatches only in the log and the battle report, not above the ships.
+
+## 54. Settings #144-147, #168, #174, #190: Display (2/3)
+
+Continued from the previous chapter.
 
 *#144 BattleHitDispatches* (default ON)
 [ON] Battle dispatches also tell where notable shell hits struck and what they did (fires, flooding, machinery, turrets, shells passing through or stopped by the armour), at most one per ship every 25 s.
@@ -1209,10 +1209,6 @@ Continued from the previous chapter.
 [ON] During battle the last dispatches (hits, damage, torpedo attacks, identification, withdrawals) stay in a panel on the left of the screen, newest first, it folds to a tab (key F6)
 [OFF] Dispatches appear only for a few seconds above the ship they concern.
 
-## 55. Settings #174, #190-193, #211: Display (3/3)
-
-Continued from the previous chapter.
-
 *#174 ThanksOnMainMenu* (default ON)
 [ON] The main menu names the players who test, report and record for Iron Admiral (Mods\IronAdmiral_THANKS.txt)
 [OFF] No thanks line on the main menu (the list stays in the log and in Mods\IronAdmiral_THANKS.txt).
@@ -1220,6 +1216,10 @@ Continued from the previous chapter.
 *#190 ScreenshotsToSteam* (default ON)
 [ON] Screenshots of the mod (air strikes, spotting aircraft, highlights) are also added to the game's Steam screenshot library, as F12 does - upload them from Steam and link them in a post with a thumbnail.
 [OFF] The mod's screenshots stay only in UserData\IronAdmiral\screens.
+
+## 55. Settings #191-193, #211, #225-226: Display (3/3)
+
+Continued from the previous chapter.
 
 *#191 AirStrikeScreenshots* (default ON)
 [ON] Screenshots of the spectacular moments - air strikes, spotting aircraft off the catapult, heavy hits, magazine explosions, sinkings (UserData\IronAdmiral\screens and the Steam screenshot library)
@@ -1236,6 +1236,14 @@ Continued from the previous chapter.
 *#211 SpectacularSinking* (default ON)
 [ON] Large ships sink spectacularly - torpedoed on one side they capsize, a magazine hit blows them up (turrets thrown off, fires, bow-first plunge), others break their back or settle burning.
 [OFF] Ships sink with the game's own motion and effects.
+
+*#225 EraMap* (default ON)
+[ON] The campaign map looks like an atlas of the period - a map of each decade (1890, 1900 ... 1940) from Mods\\IronAdmiral_Maps replaces the game's map texture as the years pass (no map files = the game's own map)
+[OFF] The game's own campaign map.
+
+*#226 EraMapDump* (default ON)
+[ON] Campaign (once): write the campaign map's shader, texture properties and textures to UserData\\IronAdmiral\\mapdump - the reference for fitting the period maps (read only), switches itself off after the dump.
+[OFF] No dump of the campaign map.
 
 ## 56. Settings #148-153, #210, #212: Logs
 
