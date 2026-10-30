@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.72 (DIP_GG_Fixes 1.11.419) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.73 (DIP_GG_Fixes 1.11.420) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 53 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -134,6 +134,8 @@ Research is slower and the economy tighter than in the base game - choices matte
 *Settings* - press *F10* anywhere in the game to open the mod settings panel: every new mechanic, grouped by battle AI, crews and prizes, campaign AI, economy, diplomacy and information, with an ON/OFF switch and a short description. A click applies and saves at once. Fine tuning of the numbers stays in UserData/MelonPreferences.cfg, section [DIP_GG_Fixes].
 
 *Problem report* - F10, tab *Tools*, button *Create problem report*: one zip on your desktop with the logs, your mod settings and a check of your Mods folder. Attach it to your post when something goes wrong; the mod sends nothing by itself. Optional usage counters stay on your PC - the mod asks once at the first start.
+
+*Adding a report on GitHub* - 1. sign in at github.com (a free account is enough); 2. open github.com/KlaudiuszLedwoch/Iron-Admiral/issues (F10, Tools: *Open GitHub issues*) and pick the issue about your problem, or click *New issue*; 3. write what happened - nation, year, what you did and what you expected; 4. drag the report zip (or MelonLoader/Latest.log) from your desktop into the comment box, or click the attach line under it, and wait until the link to the file appears in the text; 5. click *Comment* (*Create* for a new issue). Files up to 25 MB. Nexus and Steam do not take files - attach them on GitHub and post the link there.
 
 ## 12. Fog of war
 
