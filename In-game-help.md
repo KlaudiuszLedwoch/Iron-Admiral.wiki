@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.77 (DIP_GG_Fixes 1.11.424) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.78 (DIP_GG_Fixes 1.11.425) / stable 1.2.75, 30 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 53 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #185), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #186), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -299,7 +299,7 @@ The next chapters list every switch tab by tab: *[ON]* is the mechanic the switc
 
 ## 26. Settings #1-8: Battle AI (1/7)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 50 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 51 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -513,7 +513,7 @@ Continued from the previous chapter.
 [ON] Battle (beta): in a custom battle of the aircraft model's years (CustomBattleCarrierFrom-To) the player has a carrier beyond the horizon - its torpedo aircraft attack the enemy's largest ship in waves by day.
 [OFF] No carrier of the player in custom battles.
 
-## 32. Settings #183, #185: Battle AI (7/7)
+## 32. Settings #183, #185-186: Battle AI (7/7)
 
 Continued from the previous chapter.
 
@@ -524,6 +524,10 @@ Continued from the previous chapter.
 *#185 NavalAviationSpotterPlanes* (default ON)
 [ON] The spotting aircraft are flown - fired off the catapult before the main battery opens, circling on the own side of the target, back to the ship's wake at dusk, the spotting bonus counts only while the aircraft is up.
 [OFF] No spotting aircraft drawn - the spotting bonus applies without them.
+
+*#186 NavalAviationAirRecon* (default ON)
+[ON] Aircraft in the air reconnoitre - an enemy ship near a spotting aircraft (up to the visibility, at most 20 km) or a torpedo aircraft (about 10 km) is seen by that side, in daylight.
+[OFF] Aircraft do not reconnoitre - ships are seen only from the ships.
 
 ## 33. Settings #40-46: Gunnery & damage (1/4)
 
