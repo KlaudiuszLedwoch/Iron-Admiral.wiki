@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.114 (DIP_GG_Fixes 1.11.476) / stable 1.2.75, 30 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.115 (DIP_GG_Fixes 1.11.477) / stable 1.2.75, 30 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 56 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 57 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #217), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #219), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1249,9 +1249,9 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Diagnostics: time the game's design, save and refit methods and log every call over 300 ms (to find what makes saving a design and loading or refitting a ship slow)
 [OFF] Nothing is timed.
 
-## 56. Settings #154-160: Info & updates
+## 56. Settings #154-158: Info & updates (1/2)
 
-Update check, beta channel, problem reports and save compatibility. The tab has 7 switches.
+Update check, beta channel, problem reports and save compatibility. The tab has 9 switches.
 
 *#154 BetaUpdates* (default OFF - applies after a game restart)
 [ON] Beta updates (for testers - needs Share logs on): the update check offers beta versions (new features under test), off = stable versions, also back from a beta to the latest stable. Takes effect at the next start.
@@ -1273,6 +1273,10 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
 [OFF] Nothing is sent (default).
 
+## 57. Settings #159-160, #218-219: Info & updates (2/2)
+
+Continued from the previous chapter.
+
 *#159 UpdateDownloadButton* (default ON - applies after a game restart)
 [ON] Show a Download button in the update message, the download starts only after the player clicks it (1.11.11). false = message with a link only.
 [OFF] The update message has a link only.
@@ -1280,4 +1284,12 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 *#160 UsageStatistics* (default OFF)
 [ON] Keep anonymous usage counters on this PC (sessions, turns, battles, nation and year) and add them to a problem report - nothing is ever sent, you send the report yourself.
 [OFF] No usage counters are kept (default).
+
+*#218 SaveBackup* (default ON)
+[ON] At every start of the game the campaign saves are copied to IronAdmiral_backups next to them (a copy only when they changed, the newest 30 kept)
+[OFF] No copies of the campaign saves are made.
+
+*#219 SaveBackupKeep* (default OFF)
+[ON] How many backups of the campaign saves are kept.
+[OFF] Used only when SaveBackup is on.
 
