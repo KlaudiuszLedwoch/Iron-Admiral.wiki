@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.75 / beta 1.2.76-beta.114
+stable 1.2.75.2 / beta 1.2.76-beta.130
 
 **Start**
 - [Home](Home)
@@ -77,7 +77,6 @@ stable 1.2.75 / beta 1.2.76-beta.114
 - [Penetration table](Penetration-table)
   - [Measured in battle](Penetration-table#measured-in-battle)
   - [Torpedoes](Penetration-table#torpedoes)
-- [Torpedo table](Torpedo-table)
 - [Armour layers](Armour-layers)
   - [The question](Armour-layers#the-question)
   - [What the game says today](Armour-layers#what-the-game-says-today)
@@ -160,5 +159,8 @@ stable 1.2.75 / beta 1.2.76-beta.114
 - [Licence](Licence)
   - [How to contribute](Licence#how-to-contribute)
   - [Terms for contributions](Licence#terms-for-contributions)
+
+**More**
+- [Torpedo table](Torpedo-table)
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)

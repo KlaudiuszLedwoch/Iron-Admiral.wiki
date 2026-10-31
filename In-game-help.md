@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.129 (DIP_GG_Fixes 1.11.494) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.130 (DIP_GG_Fixes 1.11.495) / stable 1.2.75.2, 31 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 59 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #228), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #229), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -775,7 +775,7 @@ Crew training, morale, surrender and captured ships. The tab has 7 switches.
 
 ## 41. Settings #82-88: Campaign AI (1/4)
 
-How the AI great powers run their navies, provinces and research on the campaign map. The tab has 26 switches.
+How the AI great powers run their navies, provinces and research on the campaign map. The tab has 27 switches.
 
 *#82 AiTechBudgetBalance* (default ON)
 [ON] An AI great power spends what it likes on research while its monthly income is positive, with a deficit the research budget is cut by the deficit so that income returns to zero (never below AiTechBudgetMinPercent)
@@ -869,7 +869,7 @@ Continued from the previous chapter.
 [ON] Campaign: chance (%) per turn that a player's task force within the enemy's reach is attacked from the air, it falls linearly to 0 at the edge of the reach.
 [OFF] Used only when AirOnlyBattles is on.
 
-## 44. Settings #207-209, #220-221: Campaign AI (4/4)
+## 44. Settings #207-209, #220-221, #229: Campaign AI (4/4)
 
 Continued from the previous chapter.
 
@@ -892,6 +892,10 @@ Continued from the previous chapter.
 *#221 ShipGenTurnHardStop* (default OFF)
 [ON] Seconds after the AI's first ship design of a turn after which the AI nations that have not ordered ships yet skip shipbuilding for that month (they build next month), 0 = no limit.
 [OFF] 0 = every AI nation builds every month however long the designs take.
+
+*#229 NavalAviationStationUpkeep* (default OFF)
+[ON] Monthly upkeep (percent of the fleet maintenance) of naval aviation with seaplane stations only, before the seaplane carrier (RNAS 1913: about 0.7 % of the Navy Estimates)
+[OFF] Seaplane stations without a carrier cost nothing.
 
 ## 45. Settings #98-105: Ship design (1/5)
 
