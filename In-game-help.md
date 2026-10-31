@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.148 (DIP_GG_Fixes 1.11.521) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.149 (DIP_GG_Fixes 1.11.528) / stable 1.2.75.2, 31 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 59 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 60 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -185,7 +185,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Barrels* rise to the elevation of the shot you see.
 
-*Penetration from physics.* What a shell pierces follows from the speed and the angle at which it strikes: belts and turret sides by Okun's formula for face-hardened armour, decks by Thompson's F-formula with Okun's standard F, checked against the published figures of the US 8-inch gun. The gun window shows these values for every range, with the striking speed and angle.
+*Penetration from physics.* What a shell pierces follows from the speed and the angle at which it strikes: up close a fast, flat shell meets the belt; at long range a shell falling steeply meets the deck. The values are checked against the published figures of real guns. The gun window shows them for every range, with the striking speed and angle.
 
 *What it means for you:* the range shown in the designer is the real range of your guns with your technologies; research of shells and mounts lengthens it, not the calendar.
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #234), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #240), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -654,7 +654,7 @@ Continued from the previous chapter.
 [OFF] Muzzle velocity from the game's own gun data.
 
 *#58 PhysicalPenetration* (default ON)
-[ON] Penetration from the physics of each shot - striking velocity and angle of fall of the shell's arc, Okun's face-hardened formula for belts and turret sides, Thompson's F-formula with Okun's standard F for decks.
+[ON] Penetration from the physics of each shot - the speed and the angle at which the shell strikes, for belts and turret sides as for decks.
 [OFF] The game's penetration table.
 
 *#59 PhysicalPenetrationByZoneTest* (default OFF)
@@ -670,8 +670,8 @@ Continued from the previous chapter.
 Continued from the previous chapter.
 
 *#61 PhysicalPenetrationRows* (default ON)
-[ON] The game's penetration value itself is replaced by the physical one (belt: DeMarre-type law, deck: Thompson F-formula) for the arriving shell, the AI's estimates and the gun window, and the plate is no longer scaled to it - the plate keeps only its quality (iron ... Krupp) and the obliquity. Off: the older method (plate scaled by game / physical penetration)
-[OFF] The older method: the plate is scaled by game / physical penetration.
+[ON] The game's own penetration values are replaced by the physical ones for the arriving shell, the AI's estimates and the gun window, the plate keeps only its quality (iron ... Krupp) and the angle of the hit. Off: the older method.
+[OFF] The older method: the game's table, corrected by the physical value.
 
 *#62 PhysicalShellHistoricalWeight* (default ON)
 [ON] Shell weight = historical AP shell of the calibre and gun generation (data/historical guns_mv_weight.csv, scaled by the cube of the bore) x the shell-weight choice of the ship (light / standard / heavy / super heavy), instead of the game's own shell weight (DIP data: 12 in 617-695 kg, 15 in 1004-1444 kg against 386-517 and 871-885 kg in history)
@@ -859,7 +859,7 @@ Continued from the previous chapter.
 
 *#173 EnemyProfileLog* (default ON)
 [ON] Once a month every AI great power sizes up its likely enemies (at war or bad relations) - their largest guns, battle-line speed, cruisers and torpedo craft - and writes the design targets and build mix it would take (log, the basis for designs fitted against the enemy)
-[OFF] No [EnemyProfile] lines in the log.
+[OFF] No enemy profiles in the log.
 
 *#176 EnemyFitBuildMix* (default ON)
 [ON] An AI great power fits its building to its likely enemies - more torpedo craft against a slower or poorly screened battle line or a battleship race it would lose, more light cruisers against many torpedo craft, enemies and targets change slowly (no design is deleted because enemies change)
@@ -1014,7 +1014,7 @@ Continued from the previous chapter.
 [OFF] A hull that cannot take its full main battery is given up.
 
 *#120 ShipGenShareDesigns* (default ON)
-[ON] A design the AI generator finished successfully is saved as a shared design of its nation ([gen] files) - on later turns the AI reuses it instead of running the generator.
+[ON] A design the AI generator finished successfully is saved as a shared design of its nation - on later turns the AI reuses it instead of running the generator.
 [OFF] The AI runs the generator again for every new ship.
 
 *#121 ShipGenTrimOverweight* (default ON)
@@ -1141,9 +1141,9 @@ Continued from the previous chapter.
 [ON] Naval aviation budget (%) of the AI nations by doctrine, nation:percent, * for the rest.
 [OFF] Used only when NavalAviationBudget is on.
 
-## 52. Settings #132-136, #205, #222: Diplomacy
+## 52. Settings #132-136, #205: Diplomacy (1/2)
 
-Coalitions, balance-of-power funding and relations between great powers. The tab has 7 switches.
+Coalitions, balance-of-power funding and relations between great powers. The tab has 11 switches.
 
 *#132 BalanceGrantOnlyWhenSolvent* (default ON)
 [ON] Balance-of-power grants go only to nations with a non-negative monthly income and are sized to lift them just over the AI's shipbuilding reserve (aiShipbuilding x revenue) instead of a flat 3 months of budget.
@@ -1169,13 +1169,33 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] A new war between two nations starts with no victory points - the points left over from their previous war are not carried into it (they made an early peace cost a fortune)
 [OFF] A new war keeps the victory points left from the previous war between the same nations, as in the game.
 
+## 53. Settings #222, #237-240: Diplomacy (2/2)
+
+Continued from the previous chapter.
+
 *#222 AiReparationsLimit* (default OFF)
 [ON] AI war reparations limited to the value of the peace terms - home claims, invaded, surrounded and bordering provinces, islands, capital ships, colonies, other ships, each kept with a 55% chance, the rest paid in money (TweaksAndFixes 3.22 logic, off until tested)
 [OFF] The game's own AI reparations.
 
-## 53. Settings #137-143: Display (1/3)
+*#237 DiplomacyThreatScaling* (default ON)
+[ON] Relations between two nations (you included) worsen less when one navy is much weaker than the other and the two are far apart - a small distant fleet is not seen as a threat, strong navies next door as before.
+[OFF] Relations worsen the same whatever the size and distance of the navies.
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 21 switches.
+*#238 DiplomacyThreatMin* (default OFF)
+[ON] The least share of the usual monthly worsening of relations that a weak and distant nation still gets (0.25 = a quarter, 1 = always the full worsening)
+[OFF] 1 = no reduction of the monthly worsening.
+
+*#239 ArmsRace* (default ON)
+[ON] Naval arms race - a great power that lays down far more ships than its rivals (as Germany did against Britain before 1914) is seen as a threat: relations with the nations within its reach worsen, and AI rivals answer by building sooner from their own money.
+[OFF] Building ships has no effect on relations, AI rivals keep their usual reserve.
+
+*#240 ArmsRaceStrength* (default OFF)
+[ON] How strongly an arms race worsens relations and pushes AI rivals to build (1 = normal, 0.5 = half, 2 = double)
+[OFF] 0 = no arms race effect.
+
+## 54. Settings #137-144: Display (1/3)
+
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 23 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1205,13 +1225,13 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] During battle a dispatch about a ship is also shown for a few seconds above that ship (only ships you can identify: your own and enemy ships already identified)
 [OFF] Dispatches only in the log and the battle report, not above the ships.
 
-## 54. Settings #144-147, #168, #174, #190: Display (2/3)
-
-Continued from the previous chapter.
-
 *#144 BattleHitDispatches* (default ON)
 [ON] Battle dispatches also tell where notable shell hits struck and what they did (fires, flooding, machinery, turrets, shells passing through or stopped by the armour), at most one per ship every 25 s.
 [OFF] Dispatches do not tell where hits struck.
+
+## 55. Settings #145-147, #168, #174, #190-192: Display (2/3)
+
+Continued from the previous chapter.
 
 *#145 EnemyRangeTags* (default ON)
 [ON] A small tag under every identified enemy ship with its distance (km) from the ship you have selected.
@@ -1237,10 +1257,6 @@ Continued from the previous chapter.
 [ON] Screenshots of the mod (air strikes, spotting aircraft, highlights) are also added to the game's Steam screenshot library, as F12 does - upload them from Steam and link them in a post with a thumbnail.
 [OFF] The mod's screenshots stay only in UserData\IronAdmiral\screens.
 
-## 55. Settings #191-193, #211, #225-226, #230: Display (3/3)
-
-Continued from the previous chapter.
-
 *#191 AirStrikeScreenshots* (default ON)
 [ON] Screenshots of the spectacular moments - air strikes, spotting aircraft off the catapult, heavy hits, magazine explosions, sinkings (UserData\IronAdmiral\screens and the Steam screenshot library)
 [OFF] No screenshots of the spectacular moments.
@@ -1248,6 +1264,10 @@ Continued from the previous chapter.
 *#192 ScreenshotsJpg* (default ON)
 [ON] Every screenshot of the mod also gets a JPG copy (UserData\IronAdmiral\screens\jpg, about 1 MB, under GitHub's 10 MB limit) - drag it straight into a GitHub comment, the problem report adds the newest ones.
 [OFF] Only the PNG files are written, the problem report has no screenshots.
+
+## 56. Settings #193, #211, #225-226, #230, #235-236: Display (3/3)
+
+Continued from the previous chapter.
 
 *#193 TechLevelRelative* (default ON)
 [ON] Campaign, World tab: the technology level of a nation is relative to the other major nations (researched technologies against their average, with the place in the ranking) instead of the game's label against the year, which showed every nation as advanced.
@@ -1269,13 +1289,21 @@ Continued from the previous chapter.
 [ON] Immune zone: the band of range in which the citadel (main belt and deck) defeats a gun - shown in the designer against a calibre you pick and in battle in the range tag of every identified enemy (our ship against his main battery)
 [OFF] No immune zone in the designer or in the range tags.
 
-## 56. Settings #148-152: Logs (1/2)
+*#235 MapReconCircles* (default ON)
+[ON] Campaign map: a light blue circle around each of your task forces shows how far it helps you see enemy forces (500 km under way, 900 km on station)
+[OFF] No reconnaissance circle around your task forces.
+
+*#236 MapControlCircles* (default ON)
+[ON] Campaign map: an amber circle around each of your task forces shows the sea area it controls (the game's zone of the task force)
+[OFF] No area control circle around your task forces.
+
+## 57. Settings #148-152: Logs (1/2)
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 9 switches.
 
 *#148 ArmorDiagnostics* (default OFF)
-[ON] Log only: tests whether the game's penetration depends on target aspect, records impact angles, side/deck hit chances and hit types per battle ([Armor] lines). No effect on gameplay.
-[OFF] No [Armor] lines in the log.
+[ON] Log only: tests whether the game's penetration depends on target aspect, records impact angles, side/deck hit chances and hit types per battle. No effect on gameplay.
+[OFF] No armour diagnostics in the log.
 
 *#149 BallisticsLog* (default ON)
 [ON] Write the shells' time of flight, elevation and angle of fall per calibre and range to the log (for checking the ballistics against real range tables)
@@ -1293,13 +1321,13 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] One log line per shell hit - calibre, weight, striking velocity, angle of fall, armour zone, plate, physical and game penetration, result and damage.
 [OFF] No hit lines in the log.
 
-## 57. Settings #153, #210, #212, #228: Logs (2/2)
+## 58. Settings #153, #210, #212, #228: Logs (2/2)
 
 Continued from the previous chapter.
 
 *#153 PerformanceLog* (default ON)
-[ON] Write a [Perf] line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
-[OFF] No [Perf] lines in the log.
+[ON] Write a performance line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
+[OFF] No performance lines in the log.
 
 *#210 PenetrationReference* (default ON)
 [ON] Every battle writes the physical penetration of each gun in it (side and deck, 1-30 km) to UserData\IronAdmiral\penetration_reference.csv - the source of the penetration table on the wiki.
@@ -1313,7 +1341,7 @@ Continued from the previous chapter.
 [ON] Every battle writes the range and speed of each ship's torpedoes on every setting to UserData\IronAdmiral\torpedo_reference.csv - the source of the torpedo table on the wiki.
 [OFF] No torpedo reference file is written.
 
-## 58. Settings #154-158: Info & updates (1/2)
+## 59. Settings #154-158: Info & updates (1/2)
 
 Update check, beta channel, problem reports and save compatibility. The tab has 10 switches.
 
@@ -1337,7 +1365,7 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
 [OFF] Nothing is sent (default).
 
-## 59. Settings #159-160, #218-219, #227: Info & updates (2/2)
+## 60. Settings #159-160, #218-219, #227: Info & updates (2/2)
 
 Continued from the previous chapter.
 
