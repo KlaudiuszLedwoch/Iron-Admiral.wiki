@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.75.2 / beta 1.2.76-beta.127
+stable 1.2.75 / beta 1.2.76-beta.114
 
 **Start**
 - [Home](Home)
@@ -76,6 +76,15 @@ stable 1.2.75.2 / beta 1.2.76-beta.127
   - [Switches](Naval-aviation#switches)
 - [Penetration table](Penetration-table)
   - [Measured in battle](Penetration-table#measured-in-battle)
+- [Armour layers](Armour-layers)
+  - [The question](Armour-layers#the-question)
+  - [What the game says today](Armour-layers#what-the-game-says-today)
+  - [What physics says](Armour-layers#what-physics-says)
+  - [Where layers do pay](Armour-layers#where-layers-do-pay)
+  - [Historical schemes](Armour-layers#historical-schemes)
+  - [Weight](Armour-layers#weight)
+  - [What I am preparing (not in the game yet)](Armour-layers#what-i-am-preparing-not-in-the-game-yet)
+  - [Measurements from the game](Armour-layers#measurements-from-the-game)
 - [National tactics](National-tactics)
   - [Znaczenie parametrów](National-tactics#znaczenie-parametrów)
   - [Źródła](National-tactics#źródła)
