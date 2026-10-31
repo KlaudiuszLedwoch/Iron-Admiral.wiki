@@ -14,6 +14,7 @@ The designer's tooltips give the game's rule:
 
 - **1st inner belt:** "counts as being 2.2 times thicker than the set value, and forces the game to re-roll a successful penetration of the main belt against this layer."
 - **2nd inner belt:** "counts as 3 times thicker than the set value, and forces the game to re-roll a successful penetration of the first inner belt against this layer."
+- **1st and 2nd inner deck:** the same rule for the decks - the 1st inner deck counts 2.2 times, the 2nd inner deck 3 times its set value, each with a re-roll of a successful penetration of the deck above it.
 
 So in the game a millimetre of inner belt is worth 2.2 or 3 millimetres of main belt, and every layer gives the defender another roll. Under these rules thick inner layers are the better buy. Iron Admiral does not change this yet: its physical penetration (see [Penetration table](Penetration-table)) works on the main belt and the deck; the citadel layers are still decided by the game's rule.
 
@@ -74,7 +75,7 @@ German heavy cruiser *Kormoran* (design of November 1921, 17 974 t), measured wi
 | Main belt | 200 mm | 53.7 t | 1x | 0.19 |
 | 1st inner belt | 90 mm | 25.0 t | 2.2x | 0.88 |
 | Main deck | 45 mm | 35.9 t | 1x | 0.28 |
-| 1st inner deck | 20 mm | 23.8 t | (tooltip to check) | 0.42 at 1x |
+| 1st inner deck | 20 mm | 23.8 t | 2.2x | 0.92 |
 | Fore belt | 120 mm | 40.9 t | 1x | 0.24 |
 | Aft belt | 120 mm | 43.7 t | 1x | 0.23 |
 
