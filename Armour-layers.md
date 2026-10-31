@@ -65,7 +65,22 @@ Expected result: layers still pay - a thin decapping plate in front of a thick b
 
 ## Measurements from the game
 
-*To be filled in from the test logs ([Layers] and [ArmorWeight] lines).*
+### Weight per 10 mm (designer, Iron Admiral 1.2.76-beta.127)
+
+German heavy cruiser *Kormoran* (design of November 1921, 17 974 t), measured with the game's own weight function:
+
+| Zone | Thickness | +10 mm costs | Game factor | Effective mm per ton |
+|---|---|---|---|---|
+| Main belt | 200 mm | 53.7 t | 1x | 0.19 |
+| 1st inner belt | 90 mm | 25.0 t | 2.2x | 0.88 |
+| Main deck | 45 mm | 35.9 t | 1x | 0.28 |
+| 1st inner deck | 20 mm | 23.8 t | (tooltip to check) | 0.42 at 1x |
+| Fore belt | 120 mm | 40.9 t | 1x | 0.24 |
+| Aft belt | 120 mm | 43.7 t | 1x | 0.23 |
+
+In the current game a millimetre of the 1st inner belt costs less than half the weight of a millimetre of the main belt, and then counts 2.2 times: ton for ton it gives about **4.7 times** the protection of the main belt. Even with no bonus factor at all it would still give about twice the millimetres per ton - the inner belt is a smaller plate - but against physics those millimetres would be worth less than the same in the main plate (see above).
+
+*Hits on ships with inner layers ([Layers] lines) will be added after the battles.*
 
 ---
 Sources: [NavWeaps - Nathan Okun's technical articles](https://navweaps.com/index_nathan/index_nathan.php), [NavWeaps tech-045 (decapping)](https://navweaps.com/index_tech/tech-045.php), [Wikipedia - Littorio-class battleship](https://en.wikipedia.org/wiki/Littorio-class_battleship), [Wikipedia - Spaced armour](https://en.wikipedia.org/wiki/Spaced_armour).
