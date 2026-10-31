@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.75.2 / beta 1.2.76-beta.148
+stable 1.2.75 / beta 1.2.76-beta.114
 
 **Start**
 - [Home](Home)
@@ -78,6 +78,7 @@ stable 1.2.75.2 / beta 1.2.76-beta.148
   - [Measured in battle](Penetration-table#measured-in-battle)
   - [Torpedoes](Penetration-table#torpedoes)
 - [Torpedo table](Torpedo-table)
+  - [Measured in battle](Torpedo-table#measured-in-battle)
 - [Armour layers](Armour-layers)
   - [The question](Armour-layers#the-question)
   - [What the game says today](Armour-layers#what-the-game-says-today)
@@ -85,6 +86,12 @@ stable 1.2.75.2 / beta 1.2.76-beta.148
   - [Where layers do pay](Armour-layers#where-layers-do-pay)
   - [Historical schemes](Armour-layers#historical-schemes)
   - [What I am preparing (not in the game yet)](Armour-layers#what-i-am-preparing-not-in-the-game-yet)
+- [Immune zone](Immune-zone)
+  - [Why there is a zone at all](Immune-zone#why-there-is-a-zone-at-all)
+  - [Where you see it in the game](Immune-zone#where-you-see-it-in-the-game)
+  - [What the AI does with it](Immune-zone#what-the-ai-does-with-it)
+  - [How to use it](Immune-zone#how-to-use-it)
+  - [Sources](Immune-zone#sources)
 - [Historical classes](Historical-classes)
   - [Summary by navy](Historical-classes#summary-by-navy)
   - [How close the designs are](Historical-classes#how-close-the-designs-are)
@@ -146,6 +153,5 @@ stable 1.2.75.2 / beta 1.2.76-beta.148
 - [Licence](Licence)
   - [How to contribute](Licence#how-to-contribute)
   - [Terms for contributions](Licence#terms-for-contributions)
-
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
