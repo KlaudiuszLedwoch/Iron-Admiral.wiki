@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.128 (DIP_GG_Fixes 1.11.493) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.129 (DIP_GG_Fixes 1.11.494) / stable 1.2.75.2, 31 October 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 58 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 59 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -163,7 +163,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 ## 14. Division orders in battle
 
-*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+7*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies; with no crippled enemy in sight it waits by the main body) and the game's own movement.
+*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+8*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies; with no crippled enemy in sight it waits by the main body), *Keep range* (hold a set distance from the nearest enemy warship in sight: the division steers round him on that circle, broadside on, closing in or opening the range as needed; the distance starts at the range when you give the order and is changed with the *-1 km* / *+1 km* buttons of the panel) and the game's own movement.
 
 *Tags.* The order in force is shown above the division and on its card. A move or retreat order you give by hand takes command back from the mod until you set an order again.
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #227), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #228), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1245,9 +1245,9 @@ Continued from the previous chapter.
 [ON] Campaign (once): write the campaign map's shader, texture properties and textures to UserData\\IronAdmiral\\mapdump - the reference for fitting the period maps (read only), switches itself off after the dump.
 [OFF] No dump of the campaign map.
 
-## 56. Settings #148-153, #210, #212: Logs
+## 56. Settings #148-152: Logs (1/2)
 
-Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 8 switches.
+Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 9 switches.
 
 *#148 ArmorDiagnostics* (default OFF)
 [ON] Log only: tests whether the game's penetration depends on target aspect, records impact angles, side/deck hit chances and hit types per battle ([Armor] lines). No effect on gameplay.
@@ -1269,6 +1269,10 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] One log line per shell hit - calibre, weight, striking velocity, angle of fall, armour zone, plate, physical and game penetration, result and damage.
 [OFF] No hit lines in the log.
 
+## 57. Settings #153, #210, #212, #228: Logs (2/2)
+
+Continued from the previous chapter.
+
 *#153 PerformanceLog* (default ON)
 [ON] Write a [Perf] line every 30 s with the frame rate and the time the mod takes per frame (for finding slowdowns in large battles)
 [OFF] No [Perf] lines in the log.
@@ -1281,7 +1285,11 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] Diagnostics: time the game's design, save and refit methods and log every call over 300 ms (to find what makes saving a design and loading or refitting a ship slow)
 [OFF] Nothing is timed.
 
-## 57. Settings #154-158: Info & updates (1/2)
+*#228 TorpedoReference* (default ON)
+[ON] Every battle writes the range and speed of each ship's torpedoes on every setting to UserData\IronAdmiral\torpedo_reference.csv - the source of the torpedo table on the wiki.
+[OFF] No torpedo reference file is written.
+
+## 58. Settings #154-158: Info & updates (1/2)
 
 Update check, beta channel, problem reports and save compatibility. The tab has 10 switches.
 
@@ -1305,7 +1313,7 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
 [OFF] Nothing is sent (default).
 
-## 58. Settings #159-160, #218-219, #227: Info & updates (2/2)
+## 59. Settings #159-160, #218-219, #227: Info & updates (2/2)
 
 Continued from the previous chapter.
 
