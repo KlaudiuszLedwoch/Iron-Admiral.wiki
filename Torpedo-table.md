@@ -2,12 +2,12 @@
 
 The torpedoes your ships carry in battle - each navy's settings by propulsion technology, and the ranges and speeds measured in the battles. The same table is part of the [Penetration table](Penetration-table#torpedoes) page.
 
-Torpedoes of the period had more than one setting of the same weapon: a fast, short run and a slower, long one; from about 1916 some navies added an extreme-range setting for firing into a battle line. In Iron Admiral the settings a ship has follow its **navy** and its **torpedo propulsion technology** (the technology year is the anchor, never the calendar), with the ratios of that navy's own torpedoes of the period (NavWeaps). The table shows only the technologies where a navy's settings change.
+Torpedoes of the period had more than one setting of the same weapon: a fast, short run and a slower, long one; from about 1916 some navies added an extreme-range setting for firing into a battle line. In Iron Admiral the settings a ship has follow its **navy** and its **torpedo propulsion technology** following that navy's own torpedoes of the period ([NavWeaps](https://navweaps.com/index_tech/tech-000.php)). The table shows only the technologies where a navy's settings change.
 
 **How to read it**
 - **Long range**: the technology's base setting, before the torpedo diameter bonus (a bigger torpedo runs further and faster; the designer shows your torpedo's exact values).
 - **High speed** and **Extreme range**: the same torpedo on the other settings, from the navy's ratios. "-" = the navy had no such setting with that technology.
-- In battle the AI and your ships on Auto pick the fastest setting whose run to the target fits within 75 % of its range; extreme range only against a battle line. Changing the setting takes the tubes 60 s.
+- In battle the AI and your ships on Auto pick a setting that suits the distance to the target, the extreme range only against a battle line. Changing the setting takes the tubes a while, as it did in reality.
 
 | Navy | Propulsion generation | Year | Settings | Long range | High speed | Extreme range | Historical torpedoes |
 |---|---|---|---|---|---|---|---|
@@ -88,5 +88,20 @@ Torpedoes of the period had more than one setting of the same weapon: a fast, sh
 | Other navies (median) | 8 | 1925 | 2 | 6.1 km at 27.8 kn | 4.3 km at 33.9 kn | - | median of all navies |
 | Other navies (median) | 9 | 1930 | 2 | 7 km at 27.8 kn | 5 km at 33.4 kn | - | median of all navies |
 | Other navies (median) | 10 | 1935 | 2 | 7 km at 27.8 kn | 3.5 km at 35.9 kn | - | median of all navies |
+
+## Measured in battle
+
+Every ship with torpedoes in a recorded battle: the range and speed the battle actually uses on each setting, with the diameter and propulsion of that ship (averaged; "Ships" = how many).
+
+| Navy | Propulsion generation | Year | Diameter | Ships | High speed | Long range | Extreme range |
+|---|---|---|---|---|---|---|---|
+| Britain | 6 | 1915 | 20-inch | 1 | 6.5 km at 36.1 kn | 8.2 km at 29.9 kn | 11 km at 25.8 kn |
+| France | 6 | 1915 | 19-inch | 1 | - | 7.8 km at 29.4 kn | - |
+| Germany | 4 | 1905 | 20-inch | 1 | 2 km at 35.6 kn | 4.1 km at 29.9 kn | - |
+| Germany | 5 | 1910 | 20-inch | 1 | 2.7 km at 38.8 kn | 6.3 km at 29.9 kn | - |
+| Germany | 5 | 1910 | 21-inch | 1 | 2.8 km at 39.8 kn | 6.6 km at 30.7 kn | - |
+| Russia | 5 | 1910 | 18-inch | 1 | 2.8 km at 38.5 kn | 5.7 km at 28.6 kn | - |
+| Russia | 6 | 1915 | 20-inch | 1 | 4.1 km at 40.2 kn | 8.2 km at 29.9 kn | - |
+| Russia | 6 | 1915 | 21-inch | 1 | 4.3 km at 41.3 kn | 8.6 km at 30.7 kn | - |
 
 *Generated 2026-10-31 from the mod's data and battles. Questions and reports: [issue #103](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues/103).*

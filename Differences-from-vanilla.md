@@ -64,4 +64,4 @@ _Reference: Iron Admiral 1.2.76-beta.148 (DIP_GG_Fixes 1.11.521), 26 October 202
 
 ## Sources
 
-The vanilla side comes from the base game's own data files compared file by file with DIP 1.3.5; the Iron Admiral side from the [changelog](Changelog-EN), the [in-game help](In-game-help) and [Changes vs DIP (sources)](Changes-vs-DIP), which lists the vanilla value next to the DIP and Iron Admiral values wherever I know it.
+The vanilla side comes from the base game's own data files compared file by file with DIP 1.3.5; the Iron Admiral side from the [changelog](Changelog-EN) and the [in-game help](In-game-help), which lists the vanilla value next to the DIP and Iron Admiral values wherever I know it.

@@ -1,6 +1,6 @@
 # Differences from DIP
 
-Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I keep DIP's content - hulls, parts, playable nations, the map and the technology tree - and change how battles, the AI and the campaign work. This page compares the two at feature level. The value-by-value list of the combat numbers I changed, with a source for every value, is on [Changes vs DIP (sources)](Changes-vs-DIP).
+Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I keep DIP's content - hulls, parts, playable nations, the map and the technology tree - and change how battles, the AI and the campaign work. This page compares the two at feature level. The historical sources behind the changes are listed at the end of the page.
 
 **Reference point:** the newest beta. Each table says which build it describes. "Stable since 1.2.N" means the feature is also in the stable line from that version on; "beta only" means it is so far only in the beta. Every Iron Admiral mechanic has its own switch in the F10 panel.
 
@@ -90,4 +90,4 @@ _Reference: Iron Admiral 1.2.76-beta.148 (DIP_GG_Fixes 1.11.521), 26 October 202
 
 ## Sources
 
-The DIP side comes from a file-by-file comparison of DIP 1.3.5 with the base game data and from test battles with DIP values. The Iron Admiral side comes from the [changelog](Changelog-EN), the [in-game help](In-game-help) and [Changes vs DIP (sources)](Changes-vs-DIP), where every changed combat value has its historical source.
+The DIP side comes from a file-by-file comparison of DIP 1.3.5 with the base game data and from test battles with DIP values. The Iron Admiral side comes from the [changelog](Changelog-EN) and the [in-game help](In-game-help), where every changed combat value has its historical source.
