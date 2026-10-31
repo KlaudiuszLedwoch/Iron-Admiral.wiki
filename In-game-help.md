@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.130 (DIP_GG_Fixes 1.11.495) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.131 (DIP_GG_Fixes 1.11.497) / stable 1.2.75.2, 31 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 59 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -163,13 +163,13 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 ## 14. Division orders in battle
 
-*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+8*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies; with no crippled enemy in sight it waits by the main body), *Keep range* (hold a set distance from the nearest enemy warship in sight: the division steers round him on that circle, broadside on, closing in or opening the range as needed; the distance starts at the range when you give the order and is changed with the *-1 km* / *+1 km* buttons of the panel) and the game's own movement.
+*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+8*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies; with no crippled enemy in sight it waits by the main body), *Keep range* (hold a set distance from the nearest enemy warship in sight: the division steers round him on that circle, broadside on, closing in or opening the range as needed; the distance starts at the range when you give the order and is changed with the *-1 km* / *+1 km* buttons of the panel; the *IZ* button sets it inside your leader's immune zone against that enemy's main battery) and the game's own movement.
 
 *Tags.* The order in force is shown above the division and on its card. A move or retreat order you give by hand takes command back from the mod until you set an order again.
 
 *Torpedo evasion.* Your ships turn away from torpedoes they have sighted, timed by their turning circle and speed - not before the torpedoes are seen.
 
-*Range tags.* With a division selected, identified enemy ships carry a small distance tag above their class label, measured from that division.
+*Range tags.* With a division selected, identified enemy ships carry a small distance tag above their class label, measured from that division. The tag also shows your ship's *immune zone* against that enemy's main battery (*IZ 13-18*: between 13 and 18 km neither your belt nor your deck is pierced by his shells; *+* = up to the limit of his gun's range; *no IZ* = there is no such range). The zone holds against that one gun only, and it is not invulnerability: superstructure, guns and fire control are still hit. In the designer a line under the top bar gives the zone of the design against a calibre you pick (*<* / *>*), beam-on and at 60 degrees.
 
 *Dispatches.* A short dispatch about a ship appears above it when something happens to it - torpedoes launched, a division breaking off, a surrender.
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #229), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #230), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1159,7 +1159,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 
 ## 53. Settings #137-143: Display (1/3)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 20 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 21 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1221,7 +1221,7 @@ Continued from the previous chapter.
 [ON] Screenshots of the mod (air strikes, spotting aircraft, highlights) are also added to the game's Steam screenshot library, as F12 does - upload them from Steam and link them in a post with a thumbnail.
 [OFF] The mod's screenshots stay only in UserData\IronAdmiral\screens.
 
-## 55. Settings #191-193, #211, #225-226: Display (3/3)
+## 55. Settings #191-193, #211, #225-226, #230: Display (3/3)
 
 Continued from the previous chapter.
 
@@ -1248,6 +1248,10 @@ Continued from the previous chapter.
 *#226 EraMapDumpTexture* (default ON)
 [ON] Campaign (once): write the campaign map's shader, texture properties and textures to UserData\\IronAdmiral\\mapdump - the reference for fitting the period maps (read only), switches itself off after the dump.
 [OFF] No dump of the campaign map.
+
+*#230 ImmuneZone* (default ON)
+[ON] Immune zone: the band of range in which the citadel (main belt and deck) defeats a gun - shown in the designer against a calibre you pick and in battle in the range tag of every identified enemy (our ship against his main battery)
+[OFF] No immune zone in the designer or in the range tags.
 
 ## 56. Settings #148-152: Logs (1/2)
 
