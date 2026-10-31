@@ -81,6 +81,31 @@ German heavy cruiser *Kormoran* (design of November 1921, 17 974 t), measured wi
 
 In the current game a millimetre of the 1st inner belt costs less than half the weight of a millimetre of the main belt, and then counts 2.2 times: ton for ton it gives about **4.7 times** the protection of the main belt. Even with no bonus factor at all it would still give about twice the millimetres per ton - the inner belt is a smaller plate - but against physics those millimetres would be worth less than the same in the main plate (see above).
 
+German battlecruiser *Bayern* (42 661 t, Iron Admiral 1.2.76-beta.128). The last column uses the spaced-plate formula below:
+
+| Zone | Thickness | +10 mm costs | Protection per ton vs main zone, game rule | Same, physics |
+|---|---|---|---|---|
+| Main belt | 310 mm | 123.6 t | 1.0x | 1.0x |
+| 1st inner belt | 153 mm | 125.2 t | 2.2x | 0.74x |
+| 2nd inner belt | 122 mm | 95.1 t | 3.9x | 0.90x |
+| Main deck | 100 mm | 95.6 t | 1.0x | 1.0x |
+| 1st inner deck | 60 mm | 120.8 t | 1.7x | 0.65x |
+| 2nd inner deck | 48 mm | 93.4 t | 3.1x | 0.76x |
+
+On *Bayern* a millimetre of the 1st inner belt weighs as much as a millimetre of the main belt; on *Kormoran* it weighed less than half. The weight of a layer is therefore not a fixed share of the main belt. Whether it depends on the hull, the ship type or the thickness is being measured.
+
+### The formula behind the "physics" column
+
+For homogeneous plate, the de Marre fit gives the velocity needed to defeat a plate as roughly V ~ T^0.7, so the energy needed grows as T^1.4. If the energies of the plates add up, plates T1, T2, T3 act like one plate of
+
+`T_equivalent = (T1^1.4 + T2^1.4 + T3^1.4)^(1/1.4)`
+
+This is the spaced-plate formula Nathan Okun uses for the de Marre case ([NavWeaps: multiple vs single plate](https://navweaps.com/index_nathan/multiVsSinglePlate.php)).
+
+- *Bayern's* belt of 310 + 153 + 122 = 585 mm of steel acts like about 442 mm of single plate. The game values the inner layers at 153 × 2.2 = 337 mm and 122 × 3 = 366 mm, each with its own roll.
+- One extra millimetre on layer i adds (Ti / T_equivalent)^0.4 mm of equivalent plate. For *Bayern* that is 0.87 for the main belt, 0.65 for the 1st inner belt and 0.60 for the 2nd; the game's factors are 1, 2.2 and 3. The physics column is this value divided by the weight per millimetre, relative to the main zone.
+- In Okun's 5 in + 2 in example against a solid 7 in plate, the pure spaced de Marre case gives about 85 % of the solid plate, his laminated-plate formula about 93 % and the older US Navy rule about 79 %.
+
 *Hits on ships with inner layers ([Layers] lines) will be added after the battles.*
 
 ---
