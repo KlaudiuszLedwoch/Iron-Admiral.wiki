@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.76-beta.125 (DIP_GG_Fixes 1.11.489) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.76-beta.125** (31 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.76-beta.126** (31 October 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -175,6 +175,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.76-beta.123 | Destroyer charges go in close, no circling while reloading, automatic updates (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.124 | The whole torpedo attack cycle keeps off extreme range (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.76-beta.125 | A ship torpedoed on one side lists to that side (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.76-beta.126 | Period map: the game's map texture written for fitting (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 

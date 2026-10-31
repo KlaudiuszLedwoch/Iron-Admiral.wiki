@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.125 (DIP_GG_Fixes 1.11.489) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.126 (DIP_GG_Fixes 1.11.491) / stable 1.2.75.2, 31 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 58 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -1241,7 +1241,7 @@ Continued from the previous chapter.
 [ON] The campaign map looks like an atlas of the period - a map of each decade (1890, 1900 ... 1940) from Mods\\IronAdmiral_Maps replaces the game's map texture as the years pass (no map files = the game's own map)
 [OFF] The game's own campaign map.
 
-*#226 EraMapDump* (default ON)
+*#226 EraMapDumpTexture* (default ON)
 [ON] Campaign (once): write the campaign map's shader, texture properties and textures to UserData\\IronAdmiral\\mapdump - the reference for fitting the period maps (read only), switches itself off after the dump.
 [OFF] No dump of the campaign map.
 
