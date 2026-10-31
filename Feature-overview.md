@@ -1,6 +1,6 @@
 # Feature overview (EN / PL)
 
-_Mirror of `OPIS_FUNKCJI_PL_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 31 October 2026. Stable: 1.2.75.2, beta: 1.2.76-beta.149. The repository file is the source of truth._
+_Mirror of `OPIS_FUNKCJI_PL_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 31 October 2026. Stable: 1.2.75.2, beta: 1.2.76-beta.150. The repository file is the source of truth._
 
 ```text
 Iron Admiral 1.2.75.3.2.1 (DIP_GG_Fixes 1.11.287) - CO DAJE TEN MOD

@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.149 (DIP_GG_Fixes 1.11.528) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.150 (DIP_GG_Fixes 1.11.529) / stable 1.2.75.2, 31 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 60 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #240), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #241), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1143,7 +1143,7 @@ Continued from the previous chapter.
 
 ## 52. Settings #132-136, #205: Diplomacy (1/2)
 
-Coalitions, balance-of-power funding and relations between great powers. The tab has 11 switches.
+Coalitions, balance-of-power funding and relations between great powers. The tab has 12 switches.
 
 *#132 BalanceGrantOnlyWhenSolvent* (default ON)
 [ON] Balance-of-power grants go only to nations with a non-negative monthly income and are sized to lift them just over the AI's shipbuilding reserve (aiShipbuilding x revenue) instead of a flat 3 months of budget.
@@ -1169,7 +1169,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] A new war between two nations starts with no victory points - the points left over from their previous war are not carried into it (they made an early peace cost a fortune)
 [OFF] A new war keeps the victory points left from the previous war between the same nations, as in the game.
 
-## 53. Settings #222, #237-240: Diplomacy (2/2)
+## 53. Settings #222, #237-241: Diplomacy (2/2)
 
 Continued from the previous chapter.
 
@@ -1192,6 +1192,10 @@ Continued from the previous chapter.
 *#240 ArmsRaceStrength* (default OFF)
 [ON] How strongly an arms race worsens relations and pushes AI rivals to build (1 = normal, 0.5 = half, 2 = double)
 [OFF] 0 = no arms race effect.
+
+*#241 ArmsRaceMessages* (default ON)
+[ON] After an end of turn in which your naval build-up alarmed other great powers, a report tells you who answered, what they ordered (as far as your intelligence knows) and how relations changed.
+[OFF] No arms race reports, the arms race itself still works.
 
 ## 54. Settings #137-144: Display (1/3)
 
