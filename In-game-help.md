@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.150 (DIP_GG_Fixes 1.11.529) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.151 (DIP_GG_Fixes 1.11.533) / stable 1.2.75.2, 31 October 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 60 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #241), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #247), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -299,7 +299,7 @@ The next chapters list every switch tab by tab: *[ON]* is the mechanic the switc
 
 ## 26. Settings #1-8: Battle AI (1/8)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 60 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 63 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -549,7 +549,7 @@ Continued from the previous chapter.
 [ON] The player's divisions start with the automatic change of the division leader off - the leader stays the ship the player put at the head.
 [OFF] Divisions start with the game's automatic leader change on.
 
-## 33. Settings #201, #223-224, #231: Battle AI (8/8)
+## 33. Settings #201, #223-224, #231, #242-244: Battle AI (8/8)
 
 Continued from the previous chapter.
 
@@ -568,6 +568,18 @@ Continued from the previous chapter.
 *#231 ImmuneZoneAi* (default ON)
 [ON] AI capital divisions whose guns are adequate seek the range inside their own immune zone against the nearest identified enemy capital ship, and outside his zone against their guns where possible.
 [OFF] AI capital divisions leave the range to the game when their guns are adequate.
+
+*#242 BattleAiWithdraw* (default ON)
+[ON] Badly damaged AI ships leave the battle instead of staying in the line, and AI destroyers whose heavy ships are gone pull back.
+[OFF] Badly damaged AI ships stay in the battle as in the game.
+
+*#243 BattleAiWithdrawDamage* (default OFF)
+[ON] Damage (percent of the ship's structure) from which an AI ship leaves the battle.
+[OFF] 95 = only wrecks withdraw.
+
+*#244 AiWithdrawSmoke* (default ON)
+[ON] A withdrawing AI division lays smoke while the enemy can see it within gun range, unseen it slips away without smoke.
+[OFF] Withdrawing AI ships lay no smoke of their own.
 
 ## 34. Settings #40-46: Gunnery & damage (1/4)
 
@@ -779,7 +791,7 @@ Crew training, morale, surrender and captured ships. The tab has 7 switches.
 
 ## 41. Settings #82-89: Campaign AI (1/4)
 
-How the AI great powers run their navies, provinces and research on the campaign map. The tab has 30 switches.
+How the AI great powers run their navies, provinces and research on the campaign map. The tab has 32 switches.
 
 *#82 AiTechBudgetBalance* (default ON)
 [ON] An AI great power spends what it likes on research while its monthly income is positive, with a deficit the research budget is cut by the deficit so that income returns to zero (never below AiTechBudgetMinPercent)
@@ -854,7 +866,7 @@ Continued from the previous chapter.
 Continued from the previous chapter.
 
 *#163 BattleHourChoice* (default ON)
-[ON] Campaign battles: the faster and better informed side chooses the hour of the battle (you choose in a window over the battle screen, the AI by doctrine and balance of forces), with a large reconnaissance edge a dusk or night battle starts as an ambush at about 10 km.
+[ON] Campaign battles: the side that is faster, or that made the contact when the speeds are close, chooses the hour of the battle if its scouting is not worse (you choose in a window over the battle screen, the AI by doctrine and balance of forces), with a large reconnaissance edge a dusk or night battle starts as an ambush at about 10 km.
 [OFF] The hour of a campaign battle is the game's choice for the mission, whoever is faster or better informed.
 
 *#173 EnemyProfileLog* (default ON)
@@ -885,7 +897,7 @@ Continued from the previous chapter.
 [ON] The most of the damage received that can be repaired at sea (%) - the rest needs a dockyard.
 [OFF] Used only when SeaRepair is on.
 
-## 44. Settings #220-221, #229, #232-234: Campaign AI (4/4)
+## 44. Settings #220-221, #229, #232-234, #245-246: Campaign AI (4/4)
 
 Continued from the previous chapter.
 
@@ -912,6 +924,14 @@ Continued from the previous chapter.
 *#234 DesignAheadLoad* (default OFF)
 [ON] The share of time (percent, 5-100) the background ship design may take on the map. After each design step the game runs freely for the rest, e.g. 15 = a 1 s step is followed by about 6 s of free play.
 [OFF] 100 = no pauses between design steps (fastest, most stutter).
+
+*#245 NightShortRange* (default ON)
+[ON] Campaign battles: a battle at night opens at short range - lookouts, searchlights and star shells find the enemy only a few kilometres away (closer before 1910, further once radar comes)
+[OFF] Night battles open at the game's usual distance.
+
+*#246 NightRangeKm* (default OFF)
+[ON] Campaign battles: opening distance (km) of a night battle around 1910-1939 (before 1910 three quarters of it, from 1940 half again more)
+[OFF] Larger values = night battles open further away.
 
 ## 45. Settings #98-105: Ship design (1/5)
 
@@ -1199,7 +1219,7 @@ Continued from the previous chapter.
 
 ## 54. Settings #137-144: Display (1/3)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 23 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 24 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1269,7 +1289,7 @@ Continued from the previous chapter.
 [ON] Every screenshot of the mod also gets a JPG copy (UserData\IronAdmiral\screens\jpg, about 1 MB, under GitHub's 10 MB limit) - drag it straight into a GitHub comment, the problem report adds the newest ones.
 [OFF] Only the PNG files are written, the problem report has no screenshots.
 
-## 56. Settings #193, #211, #225-226, #230, #235-236: Display (3/3)
+## 56. Settings #193, #211, #225-226, #230, #235-236, #247: Display (3/3)
 
 Continued from the previous chapter.
 
@@ -1300,6 +1320,10 @@ Continued from the previous chapter.
 *#236 MapControlCircles* (default ON)
 [ON] Campaign map: an amber circle around each of your task forces shows the sea area it controls (the game's zone of the task force)
 [OFF] No area control circle around your task forces.
+
+*#247 FogReportNames* (default ON)
+[ON] Display: enemy ships that were never identified during a battle stay unidentified in the after-battle report (no name, class, tonnage or picture)
+[OFF] After the battle the report names every enemy ship, identified or not.
 
 ## 57. Settings #148-152: Logs (1/2)
 
