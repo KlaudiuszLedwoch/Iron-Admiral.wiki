@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.76-beta.155 (DIP_GG_Fixes 1.11.540) / stable 1.2.75.2, 31 October 2026._
+_Reference: Iron Admiral 1.2.76-beta.156 (DIP_GG_Fixes 1.11.543) / stable 1.2.75.2, 1 November 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 61 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 62 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #253), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #254), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1246,9 +1246,9 @@ Continued from the previous chapter.
 aval rivals\ button shows, for your nation and every great power, its main naval rivals (navies of similar strength within reach) - the rivalries the diplomacy takes into account.
 [OFF] No "Naval rivals" button on the campaign map.
 
-## 55. Settings #137-144: Display (1/3)
+## 55. Settings #137-143: Display (1/4)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 24 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 25 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1278,13 +1278,13 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] During battle a dispatch about a ship is also shown for a few seconds above that ship (only ships you can identify: your own and enemy ships already identified)
 [OFF] Dispatches only in the log and the battle report, not above the ships.
 
+## 56. Settings #144-147, #168, #174, #190: Display (2/4)
+
+Continued from the previous chapter.
+
 *#144 BattleHitDispatches* (default ON)
 [ON] Battle dispatches also tell where notable shell hits struck and what they did (fires, flooding, machinery, turrets, shells passing through or stopped by the armour), at most one per ship every 25 s.
 [OFF] Dispatches do not tell where hits struck.
-
-## 56. Settings #145-147, #168, #174, #190-192: Display (2/3)
-
-Continued from the previous chapter.
 
 *#145 EnemyRangeTags* (default ON)
 [ON] A small tag under every identified enemy ship with its distance (km) from the ship you have selected.
@@ -1310,6 +1310,10 @@ Continued from the previous chapter.
 [ON] Screenshots of the mod (air strikes, spotting aircraft, highlights) are also added to the game's Steam screenshot library, as F12 does - upload them from Steam and link them in a post with a thumbnail.
 [OFF] The mod's screenshots stay only in UserData\IronAdmiral\screens.
 
+## 57. Settings #191-193, #211, #225-226, #230: Display (3/4)
+
+Continued from the previous chapter.
+
 *#191 AirStrikeScreenshots* (default ON)
 [ON] Screenshots of the spectacular moments - air strikes, spotting aircraft off the catapult, heavy hits, magazine explosions, sinkings (UserData\IronAdmiral\screens and the Steam screenshot library)
 [OFF] No screenshots of the spectacular moments.
@@ -1317,10 +1321,6 @@ Continued from the previous chapter.
 *#192 ScreenshotsJpg* (default ON)
 [ON] Every screenshot of the mod also gets a JPG copy (UserData\IronAdmiral\screens\jpg, about 1 MB, under GitHub's 10 MB limit) - drag it straight into a GitHub comment, the problem report adds the newest ones.
 [OFF] Only the PNG files are written, the problem report has no screenshots.
-
-## 57. Settings #193, #211, #225-226, #230, #235-236, #247: Display (3/3)
-
-Continued from the previous chapter.
 
 *#193 TechLevelRelative* (default ON)
 [ON] Campaign, World tab: the technology level of a nation is relative to the other major nations (researched technologies against their average, with the place in the ranking) instead of the game's label against the year, which showed every nation as advanced.
@@ -1342,6 +1342,10 @@ Continued from the previous chapter.
 [ON] Immune zone: the band of range in which the citadel (main belt and deck) defeats a gun - shown in the designer against a calibre you pick and in battle in the range tag of every identified enemy (our ship against his main battery)
 [OFF] No immune zone in the designer or in the range tags.
 
+## 58. Settings #235-236, #247, #254: Display (4/4)
+
+Continued from the previous chapter.
+
 *#235 MapReconCircles* (default ON)
 [ON] Campaign map: a light blue circle around each of your task forces shows how far it helps you see enemy forces (500 km under way, 900 km on station)
 [OFF] No reconnaissance circle around your task forces.
@@ -1354,7 +1358,11 @@ Continued from the previous chapter.
 [ON] Display: enemy ships that were never identified during a battle stay unidentified in the after-battle report (no name, class, tonnage or picture)
 [OFF] After the battle the report names every enemy ship, identified or not.
 
-## 58. Settings #148-152: Logs (1/2)
+*#254 MapFogUnscouted* (default ON)
+[ON] Campaign map: the parts of the map outside your reconnaissance (your task forces, your ports and home waters, your allies) are delicately darkened.
+[OFF] The whole map is shown evenly, scouted or not.
+
+## 59. Settings #148-152: Logs (1/2)
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 9 switches.
 
@@ -1378,7 +1386,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] One log line per shell hit - calibre, weight, striking velocity, angle of fall, armour zone, plate, physical and game penetration, result and damage.
 [OFF] No hit lines in the log.
 
-## 59. Settings #153, #210, #212, #228: Logs (2/2)
+## 60. Settings #153, #210, #212, #228: Logs (2/2)
 
 Continued from the previous chapter.
 
@@ -1398,7 +1406,7 @@ Continued from the previous chapter.
 [ON] Every battle writes the range and speed of each ship's torpedoes on every setting to UserData\IronAdmiral\torpedo_reference.csv - the source of the torpedo table on the wiki.
 [OFF] No torpedo reference file is written.
 
-## 60. Settings #154-158: Info & updates (1/2)
+## 61. Settings #154-158: Info & updates (1/2)
 
 Update check, beta channel, problem reports and save compatibility. The tab has 10 switches.
 
@@ -1422,7 +1430,7 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
 [OFF] Nothing is sent (default).
 
-## 61. Settings #159-160, #218-219, #227: Info & updates (2/2)
+## 62. Settings #159-160, #218-219, #227: Info & updates (2/2)
 
 Continued from the previous chapter.
 
