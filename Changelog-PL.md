@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 1 November 2026. Stable: 1.2.75.2, beta: 1.2.76-beta.156. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 1 November 2026. Stable: 1.2.76, beta: 1.2.76-beta.156. The repository file is the source of truth._
 
 ```text
 ==========================================================================
