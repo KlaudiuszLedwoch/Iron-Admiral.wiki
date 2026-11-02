@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.12 (DIP_GG_Fixes 1.11.556) / stable 1.2.76, 2 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.13 (DIP_GG_Fixes 1.11.557) / stable 1.2.76, 2 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 64 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #264), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #266), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1141,9 +1141,9 @@ Continued from the previous chapter.
 [ON] Pressing Refit in the dockyard enters refit mode at once, without TweaksAndFixes' 'Are you sure you want to enter Refit Mode?' question (other confirmations stay, takes effect after a restart)
 [OFF] TweaksAndFixes asks 'Are you sure you want to enter Refit Mode?' before refit mode.
 
-## 52. Settings #122-128: Economy (1/2)
+## 52. Settings #122-129: Economy (1/2)
 
-Budget, inflation and credit, series production, sale of old ships and the treasury panel. The tab has 14 switches.
+Budget, inflation and credit, series production, sale of old ships and the treasury panel. The tab has 16 switches.
 
 *#122 FinancialCrisis* (default ON)
 [ON] Treasury crisis for great powers whose cash stays below zero: war loan, money printing (inflation) or fleet cuts. AI chooses by situation, the player gets a dialog.
@@ -1173,13 +1173,13 @@ Budget, inflation and credit, series production, sale of old ships and the treas
 [ON] Messages for important treasury events (inflation jumps, loans, bankruptcy, repayment) - inside the monthly report, or on their own when the report is off.
 [OFF] No messages for treasury events.
 
-## 53. Settings #129-131, #214-217: Economy (2/2)
-
-Continued from the previous chapter.
-
 *#129 ShipTrade* (default ON)
 [ON] Ship trade: used ships for sale instead of scrapping, and ships ordered from foreign shipyards (trade window, key below)
 [OFF] Old ships are only scrapped, no foreign orders.
+
+## 53. Settings #130-131, #214-217, #265-266: Economy (2/2)
+
+Continued from the previous chapter.
 
 *#130 ShipTradeAiSells* (default ON)
 [ON] AI great powers sell obsolete ships to other states instead of only scrapping them.
@@ -1204,6 +1204,14 @@ Continued from the previous chapter.
 *#217 NavalAviationBudgetAi* (default OFF)
 [ON] Naval aviation budget (%) of the AI nations by doctrine, nation:percent, * for the rest.
 [OFF] Used only when NavalAviationBudget is on.
+
+*#265 MaintenanceByShipType* (default ON)
+[ON] Ship maintenance multiplied by ship type after historical upkeep as a share of build cost (battleships cheap to run for their price, carriers dear) - see MaintenanceTypeMultipliers.
+[OFF] Every ship type pays the game's flat maintenance (1% of its cost a month).
+
+*#266 MaintenanceTypeMultipliers* (default OFF)
+[ON] Maintenance multiplier per ship type (type=value, comma separated, missing types 1.0)
+[OFF] Used only when MaintenanceByShipType is on.
 
 ## 54. Settings #132-136, #205: Diplomacy (1/3)
 
