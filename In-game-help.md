@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.15 (DIP_GG_Fixes 1.11.562) / stable 1.2.76, 2 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.16 (DIP_GG_Fixes 1.11.564) / stable 1.2.76, 2 November 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 64 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 65 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #272), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #276), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1217,9 +1217,9 @@ Continued from the previous chapter.
 [ON] Maintenance multiplier per ship type (type=value, comma separated, missing types 1.0)
 [OFF] Used only when MaintenanceByShipType is on.
 
-## 54. Settings #132-136, #205, #222, #237: Diplomacy (1/3)
+## 54. Settings #132-136, #205, #222: Diplomacy (1/4)
 
-Coalitions, balance-of-power funding and relations between great powers. The tab has 22 switches.
+Coalitions, balance-of-power funding and relations between great powers. The tab has 25 switches.
 
 *#132 BalanceGrantOnlyWhenSolvent* (default ON)
 [ON] Balance-of-power grants go only to nations with a non-negative monthly income and are sized to lift them just over the AI's shipbuilding reserve (aiShipbuilding x revenue) instead of a flat 3 months of budget.
@@ -1249,13 +1249,13 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] AI war reparations limited to the value of the peace terms - home claims, invaded, surrounded and bordering provinces, islands, capital ships, colonies, other ships, each kept with a 55% chance, the rest paid in money (TweaksAndFixes 3.22 logic, off until tested)
 [OFF] The game's own AI reparations.
 
+## 55. Settings #237-241, #251-252: Diplomacy (2/4)
+
+Continued from the previous chapter.
+
 *#237 DiplomacyThreatScaling* (default ON)
 [ON] Relations between two nations (you included) worsen less when one navy is much weaker than the other and the two are far apart - a small distant fleet is not seen as a threat, strong navies next door as before.
 [OFF] Relations worsen the same whatever the size and distance of the navies.
-
-## 55. Settings #238-241, #251-253, #255: Diplomacy (2/3)
-
-Continued from the previous chapter.
 
 *#238 DiplomacyThreatMin* (default OFF)
 [ON] The least share of the usual monthly worsening of relations that a weak and distant nation still gets (0.25 = a quarter, 1 = always the full worsening)
@@ -1281,6 +1281,10 @@ Continued from the previous chapter.
 [ON] Largest monthly improvement of relations for a naval reduction (reached when a quarter of the battle fleet is scrapped)
 [OFF] 0 = no relations gained for scrapping battleships.
 
+## 56. Settings #253, #255-257, #268-270: Diplomacy (3/4)
+
+Continued from the previous chapter.
+
 *#253 NavalRivalsPanel* (default ON)
 [ON] Campaign map: a 
 aval rivals\ button shows, for your nation and every great power, its main naval rivals (navies of similar strength within reach) - the rivalries the diplomacy takes into account.
@@ -1289,10 +1293,6 @@ aval rivals\ button shows, for your nation and every great power, its main naval
 *#255 AirStrikeNoticeBefore* (default ON)
 [ON] The pre-battle screen tells whether your or the enemy's torpedo aircraft (shore-based or from a carrier) can reach the battle by day.
 [OFF] No word on the pre-battle screen about aircraft that can reach the battle.
-
-## 56. Settings #256-257, #268-271: Diplomacy (3/3)
-
-Continued from the previous chapter.
 
 *#256 AirStrikeReportAfter* (default ON)
 [ON] After a battle with air strikes a short report - waves, aircraft sent and lost, torpedoes dropped, hits and the ships hit, for each side.
@@ -1314,11 +1314,27 @@ Continued from the previous chapter.
 [ON] The weary side must have lost at least this much more of its fleet than the enemy.
 [OFF] Used only when WarWeariness is on.
 
+## 57. Settings #271, #273-275: Diplomacy (4/4)
+
+Continued from the previous chapter.
+
 *#271 WarWearinessMonths* (default OFF)
 [ON] Months between two peace requests from war weariness in the same war.
 [OFF] Used only when WarWeariness is on.
 
-## 57. Settings #137-143: Display (1/4)
+*#273 PeaceTerm* (default ON)
+[ON] After a war the two nations are bound by a peace treaty for PeaceTermYears - no new war between them and relations held (little worsening)
+[OFF] A war can start again right after the peace, as in the game.
+
+*#274 PeaceTermYears* (default OFF)
+[ON] Years a peace treaty binds the former enemies.
+[OFF] Used only when PeaceTerm is on.
+
+*#275 PeaceTermWorsening* (default OFF)
+[ON] During a peace term, worsening of relations between the former enemies is multiplied by this.
+[OFF] Used only when PeaceTerm is on.
+
+## 58. Settings #137-143: Display (1/4)
 
 What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 26 switches.
 
@@ -1350,7 +1366,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] During battle a dispatch about a ship is also shown for a few seconds above that ship (only ships you can identify: your own and enemy ships already identified)
 [OFF] Dispatches only in the log and the battle report, not above the ships.
 
-## 58. Settings #144-147, #168, #174, #190: Display (2/4)
+## 59. Settings #144-147, #168, #174, #190: Display (2/4)
 
 Continued from the previous chapter.
 
@@ -1382,7 +1398,7 @@ Continued from the previous chapter.
 [ON] Screenshots of the mod (air strikes, spotting aircraft, highlights) are also added to the game's Steam screenshot library, as F12 does - upload them from Steam and link them in a post with a thumbnail.
 [OFF] The mod's screenshots stay only in UserData\IronAdmiral\screens.
 
-## 59. Settings #191-193, #211, #225-226, #230: Display (3/4)
+## 60. Settings #191-193, #211, #225-226, #230: Display (3/4)
 
 Continued from the previous chapter.
 
@@ -1414,7 +1430,7 @@ Continued from the previous chapter.
 [ON] Immune zone: the band of range in which the citadel (main belt and deck) defeats a gun - shown in the designer against a calibre you pick and in battle in the range tag of every identified enemy (our ship against his main battery)
 [OFF] No immune zone in the designer or in the range tags.
 
-## 60. Settings #235-236, #247, #254, #267: Display (4/4)
+## 61. Settings #235-236, #247, #254, #267: Display (4/4)
 
 Continued from the previous chapter.
 
@@ -1438,7 +1454,7 @@ Continued from the previous chapter.
 [ON] An aircraft shot down bursts in the air, falls burning with a trail of smoke and splashes into the sea (game effects)
 [OFF] An aircraft shot down spins down and disappears into the sea without fire or splash.
 
-## 61. Settings #148-152: Logs (1/2)
+## 62. Settings #148-152: Logs (1/2)
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 10 switches.
 
@@ -1462,7 +1478,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] One log line per shell hit - calibre, weight, striking velocity, angle of fall, armour zone, plate, physical and game penetration, result and damage.
 [OFF] No hit lines in the log.
 
-## 62. Settings #153, #210, #212, #228, #264: Logs (2/2)
+## 63. Settings #153, #210, #212, #228, #264: Logs (2/2)
 
 Continued from the previous chapter.
 
@@ -1486,7 +1502,7 @@ Continued from the previous chapter.
 [ON] Diagnostics: once a year write the build cost per ton of every great power's ships to the log ([Cost] lines)
 [OFF] No [Cost] lines in the log, the game is not affected either way.
 
-## 63. Settings #154-158: Info & updates (1/2)
+## 64. Settings #154-158: Info & updates (1/2)
 
 Update check, beta channel, problem reports and save compatibility. The tab has 10 switches.
 
@@ -1510,7 +1526,7 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
 [OFF] Nothing is sent (default).
 
-## 64. Settings #159-160, #218-219, #227: Info & updates (2/2)
+## 65. Settings #159-160, #218-219, #227: Info & updates (2/2)
 
 Continued from the previous chapter.
 
