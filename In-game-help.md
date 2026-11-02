@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.3 (DIP_GG_Fixes 1.11.547) / stable 1.2.76, 1 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.4 (DIP_GG_Fixes 1.11.548) / stable 1.2.76, 2 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 64 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #258), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #259), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -299,7 +299,7 @@ The next chapters list every switch tab by tab: *[ON]* is the mechanic the switc
 
 ## 26. Settings #1-8: Battle AI (1/9)
 
-How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 65 switches.
+How the computer commands ships in battle - the enemy, and your own divisions when you leave them to the AI or give them division orders. The tab has 66 switches.
 
 *#1 AiCrossTorpedo* (default ON)
 [ON] AI divisions attacking the same target with torpedoes approach 45 degrees either side of its bow so the tracks cross, and a division whose tubes on one side are empty turns to fire the other side before going off to reload.
@@ -585,13 +585,17 @@ Continued from the previous chapter.
 [ON] A ship never fires torpedoes it would overrun - with the target within 60 deg of its bow and its own speed within 3 kn of the torpedo setting, it switches at once to a setting at least 5 kn faster than itself (high speed), or holds its torpedoes until the shot is safe, for the AI and the player's ships alike.
 [OFF] A fast ship may fire ahead on a torpedo setting slower than itself and run into its own torpedoes.
 
-## 34. Settings #258: Battle AI (9/9)
+## 34. Settings #258-259: Battle AI (9/9)
 
 Continued from the previous chapter.
 
 *#258 AiCoveringCharge* (default ON)
 [ON] AI (beta): a clearly outmatched AI side decides early - its main ships withdraw at once, its torpedo craft charge the enemy capital ships together to cover them.
 [OFF] An outmatched AI side fights on with all its ships, its main ships withdraw only when they are faster or the attack has failed.
+
+*#259 ShipListModel* (default ON)
+[ON] Battle (beta): hits below the waterline on one side give the ship a list to that side, guns firing to the low side lose range, past the capsizing angle of the design's stability the ship rolls over - only from accumulated flooding, not from one or two torpedoes.
+[OFF] Ships do not list from hits on one side, capsizing is chosen only when a big ship sinks.
 
 ## 35. Settings #40-46: Gunnery & damage (1/4)
 
@@ -729,9 +733,9 @@ What you and the AI know about the enemy on the strategic map and in battle. The
 [ON] Battle decision window and enemy group window show the enemy as reported: misidentified types and unreported ships are possible, fewer with scouts and better technology.
 [OFF] Battle windows show the enemy exactly.
 
-*#67 FogHideEnemyDetails* (default OFF)
+*#67 FogHideEnemyDetails* (default ON)
 [ON] Enemy ships never show their details - an identified enemy shows only its name and type, no armament, armour, crew or damage picture (1.11.119)
-[OFF] An identified enemy shows its details (default).
+[OFF] An identified enemy ship shows its armament, armour, crew and damage picture.
 
 *#68 FogInterceptions* (default ON)
 [ON] A battle at sea needs the attacker to find the enemy force: poor intelligence on that force can prevent the battle (player and AI alike)
@@ -905,9 +909,9 @@ Continued from the previous chapter.
 
 Continued from the previous chapter.
 
-*#207 SeaRepair* (default OFF)
+*#207 SeaRepair* (default ON)
 [ON] Campaign (experimental until tested): ships at sea make makeshift repairs - their damage falls a little every turn, but never below half of the worst damage since their last repair in port.
-[OFF] Damaged ships at sea stay as they are until they reach a port, as in the game.
+[OFF] Damaged ships stay as damaged as they are until they reach a port.
 
 *#208 SeaRepairPerTurn* (default OFF)
 [ON] Damage repaired at sea per turn (% of the ship)
