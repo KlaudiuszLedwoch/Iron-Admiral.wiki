@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.13 (DIP_GG_Fixes 1.11.557) / stable 1.2.76, 2 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.14 (DIP_GG_Fixes 1.11.560) / stable 1.2.76, 2 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 64 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #266), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #267), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1300,7 +1300,7 @@ aval rivals\ button shows, for your nation and every great power, its main naval
 
 ## 57. Settings #137-143: Display (1/4)
 
-What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 25 switches.
+What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 26 switches.
 
 *#137 BattleDispatches* (default ON)
 [ON] During fought battles the log also tells the story as dramatic dispatches from the officers and lookouts involved (Latest.log '[Dispatch]' lines and one file per battle in UserData\\IronAdmiral\\Dispatches)
@@ -1394,7 +1394,7 @@ Continued from the previous chapter.
 [ON] Immune zone: the band of range in which the citadel (main belt and deck) defeats a gun - shown in the designer against a calibre you pick and in battle in the range tag of every identified enemy (our ship against his main battery)
 [OFF] No immune zone in the designer or in the range tags.
 
-## 60. Settings #235-236, #247, #254: Display (4/4)
+## 60. Settings #235-236, #247, #254, #267: Display (4/4)
 
 Continued from the previous chapter.
 
@@ -1413,6 +1413,10 @@ Continued from the previous chapter.
 *#254 MapFogUnscouted* (default ON)
 [ON] Campaign map: the parts of the map outside your reconnaissance (your task forces, your ports and home waters, your allies) are delicately darkened.
 [OFF] The whole map is shown evenly, scouted or not.
+
+*#267 AirStrikeShotDownFx* (default ON)
+[ON] An aircraft shot down bursts in the air, falls burning with a trail of smoke and splashes into the sea (game effects)
+[OFF] An aircraft shot down spins down and disappears into the sea without fire or splash.
 
 ## 61. Settings #148-152: Logs (1/2)
 
