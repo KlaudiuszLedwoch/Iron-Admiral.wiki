@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.41 (DIP_GG_Fixes 1.11.608) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.77-beta.41** (3 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.42** (3 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -247,6 +247,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.39 | Map speed diagnostics (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.40 | Smoother campaign map (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.41 | Ammunition withdrawal test (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.42 | Ai fleet size check (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
