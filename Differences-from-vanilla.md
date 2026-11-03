@@ -14,7 +14,7 @@ Iron Admiral = DIP The Great Game 1.3.5 + my own layer. Compared with the unmodd
 | Ship designs supplied | The game's pregenerated designs | Historical classes rebuilt from real ships (180 classes of 14 navies in the beta since 1.2.75-beta.4; 147 classes of 11 navies in the stable line), plus the Shippack designs | Iron Admiral | stable since 1.2.48 |
 | Minor nations | Base game map | Historical territories restored, stronger minors | Iron Admiral | stable since 1.2.0 |
 
-_Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.47 (DIP_GG_Fixes 1.11.614), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Battle: ballistics, accuracy, damage
 
@@ -31,7 +31,7 @@ _Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026
 | Ship weights | Game weights | Machinery, fuel and secondary mounts by the period's real ships | Iron Admiral | stable since 1.2.69 |
 | Hit log and battle report | - | Hit log for both sides, battle report panel | Iron Admiral | report since 1.2.50, hit log since 1.2.71; damage actually dealt in the log: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.47 (DIP_GG_Fixes 1.11.614), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Battle: AI and orders
 
@@ -44,7 +44,7 @@ _Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026
 | Fog of war in battle | Game spotting | Ships detected first, identified later; night, weather and smoke shorten identification | Iron Admiral | stable since 1.2.31 |
 | Dispatches | - | Short reports above the ships, crews' voices | Iron Admiral | stable since 1.2.54; in each navy's language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.47 (DIP_GG_Fixes 1.11.614), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Campaign
 
@@ -60,7 +60,7 @@ _Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026
 | AI shipbuilding | Game AI | Builds cruisers when short of money, newest hulls, designs kept and reused, limits by displacement | Iron Admiral | stable since 1.2.69 |
 | Settings and updates | - | F10 panel with a switch for every mechanic, in-game update check, problem report | Iron Admiral | stable since 1.2.22 |
 
-_Reference: Iron Admiral 1.2.77-beta.46 (DIP_GG_Fixes 1.11.613), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.47 (DIP_GG_Fixes 1.11.614), 26 October 2026; compared with vanilla (current Steam version)._
 
 ## Sources
 
