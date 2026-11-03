@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.48 (DIP_GG_Fixes 1.11.616) / stable 1.2.74, 26 October 2026._
 
-_Current beta: **1.2.77-beta.48** (3 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.49** (3 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -254,6 +254,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.46 | Random oil check (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.47 | Random oil kept after loading (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.48 | Ai battle lines and the immune zone (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.49 | State finances in the log (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
