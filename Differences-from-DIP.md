@@ -14,7 +14,7 @@ Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I k
 | Refits | Same refit economy as the base game | Kept; a ship already above the current displacement limit can be refitted; treaty-era refit allowance | stable since 1.2.21 |
 | Fire spread, torpedo-tube explosions, torpedo flooding | DIP values | Kept - closer to the record than the base game | stable since 1.2.69 |
 
-_Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.88 (DIP_GG_Fixes 1.11.659), 4 November 2026; compared with DIP 1.3.5._
 
 ## Ballistics, accuracy and damage
 
@@ -36,7 +36,7 @@ _Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026
 | Aiming at close range | Base game aiming | With a flat trajectory gunners aim AP at the waterline | stable since 1.2.74 |
 | Hit log | - | Every hit logged with calibre, result, place struck and damage; battle summary | stable since 1.2.71; damage actually dealt: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.88 (DIP_GG_Fixes 1.11.659), 4 November 2026; compared with DIP 1.3.5._
 
 ## Ship weights and designs
 
@@ -50,7 +50,7 @@ _Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026
 | Shippack designs | Not included | Included, with technologies unknown to DIP removed | stable since 1.2.47 |
 | Custom battles | Pregenerated step tries designs made for removed technologies | Historical classes first, the broken pregenerated step off by default | stable since 1.2.52 |
 
-_Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.88 (DIP_GG_Fixes 1.11.659), 4 November 2026; compared with DIP 1.3.5._
 
 ## AI and orders in battle
 
@@ -68,7 +68,7 @@ _Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026
 | Prizes | Base game handling | Captured by the winner, with their design | stable since 1.2.24 |
 | Dispatches | - | Short reports above the ships; crews' voices | stable since 1.2.54 (voices since 1.2.74); in each navy's own language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.88 (DIP_GG_Fixes 1.11.659), 4 November 2026; compared with DIP 1.3.5._
 
 ## Campaign, economy and politics
 
@@ -97,7 +97,7 @@ _Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026
 | Admiral command limit | - | 12 ships until 1909, 16 from 1910, 24 from 1930; ships beyond it shoot worse and obey orders late (better crews halve both) | beta only (1.2.77) |
 | Control zone | 20-100 km by tonnage (as in DIP) | Grows with the speed of the slowest ship and the shortest range in the force, up to 300 km | beta only (1.2.77) |
 
-_Reference: Iron Admiral 1.2.77-beta.87 (DIP_GG_Fixes 1.11.658), 4 November 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.88 (DIP_GG_Fixes 1.11.659), 4 November 2026; compared with DIP 1.3.5._
 
 ## Sources
 
