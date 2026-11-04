@@ -1,8 +1,8 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.91 (DIP_GG_Fixes 1.11.662) / stable 1.2.76, 4 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.92 (DIP_GG_Fixes 1.11.663) / stable 1.2.76, 4 November 2026._
 
-_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 69 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
+_This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 70 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
@@ -283,7 +283,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
 
-*Numbers.* Every switch has a small grey number before its name (#1 to #312), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
+*Numbers.* Every switch has a small grey number before its name (#1 to #313), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
@@ -1057,9 +1057,9 @@ Continued from the previous chapter.
 [ON] Campaign (experimental, #191): war weeks - while your nation is at war, the end-turn button plays a week: the AI gives new orders, every fleet sails a part of its monthly distance, fleets that meet fight, and you give new orders before the next week, economy, research and diplomacy run once a month.
 [OFF] In war, as in peace, one press of the end-turn button plays a whole month.
 
-## 49. Settings #98-105: Ship design (1/5)
+## 49. Settings #98-104: Ship design (1/6)
 
-Historical weights and parts in the designer, the AI ship generator, and the shared designs the mod installs. The tab has 40 switches.
+Historical weights and parts in the designer, the AI ship generator, and the shared designs the mod installs. The tab has 41 switches.
 
 *#98 DesignRecorder* (default ON)
 [ON] Constructor: every step of designing or refitting a ship (hull, sliders, components, armour, parts, tonnage reserve) is written to UserData\\IronAdmiral\\design_log.csv - local file only.
@@ -1089,13 +1089,13 @@ Historical weights and parts in the designer, the AI ship generator, and the sha
 [ON] Copy the player's campaign designs to shared designs when leaving the constructor.
 [OFF] Your campaign designs stay only in the campaign.
 
+## 50. Settings #105-111: Ship design (2/6)
+
+Continued from the previous chapter.
+
 *#105 BrokenDesignsObsolete* (default ON)
 [ON] An AI design whose ships come into battle with parts that have no mount on the hull (turrets and superstructure in the air or under the sea) is not built any more - the AI designs a new one, ships already built stay.
 [OFF] The AI keeps building designs whose parts float off the hull in battle.
-
-## 50. Settings #106-113: Ship design (2/5)
-
-Continued from the previous chapter.
 
 *#106 InstallModDesigns* (default ON)
 [ON] Copy the shared ship designs that come with the mod (Mods/IronAdmiralDesigns) into the game's shared design folder at start - existing files are never overwritten.
@@ -1121,6 +1121,10 @@ Continued from the previous chapter.
 [ON] Ship design: casemate mounts weigh a third to a quarter of a turret per gun, the ratio following the gun technology (Mk) of the ship instead of a flat half (applies to existing designs too)
 [OFF] A casemate mount weighs half a turret per gun, as in the game.
 
+## 51. Settings #112-118: Ship design (3/6)
+
+Continued from the previous chapter.
+
 *#112 HistoricalDesignsFirst* (default ON)
 [ON] Historical ship classes that come with the mod are chosen first when a nation picks a shared design (own nation, technology available)
 [OFF] Shared designs are chosen in the game's order, historical classes among the others.
@@ -1128,10 +1132,6 @@ Continued from the previous chapter.
 *#113 RepairMissingDesigns* (default ON)
 [ON] The player's ships whose design is missing from the design list (e.g. old prizes) get a copy of their design, so they can be refitted.
 [OFF] Ships with a missing design cannot be refitted.
-
-## 51. Settings #114-121: Ship design (3/5)
-
-Continued from the previous chapter.
 
 *#114 SharedDesignsSkipUnknownTech* (default ON)
 [ON] Shared designs: technologies, parts and components the mod does not have are skipped when a design is read, instead of the whole design being refused (Shippack battleships with submarine technologies)
@@ -1153,6 +1153,10 @@ Continued from the previous chapter.
 [ON] The AI designs new ships only on hulls whose unlocking technology is among the newest it has for that ship type (no obsolete hulls, fewer failed attempts)
 [OFF] The AI may design on old hulls.
 
+## 52. Settings #119-121, #162, #178-180: Ship design (4/6)
+
+Continued from the previous chapter.
+
 *#119 ShipGenRelaxTurrets* (default ON)
 [ON] When the AI generator cannot fit the main battery a hull requires, the next attempt may carry one main turret fewer instead of giving the hull up (modern hulls stay in use)
 [OFF] A hull that cannot take its full main battery is given up.
@@ -1164,10 +1168,6 @@ Continued from the previous chapter.
 *#121 ShipGenTrimOverweight* (default ON)
 [ON] Ship generator: an attempt that comes out overweight has guns below the main calibre removed, smallest first and in pairs, until the ship makes its tonnage - instead of the whole attempt being thrown away (the 25.10 tests: 26 of 27 failed attempts were overweight)
 [OFF] An overweight attempt is thrown away.
-
-## 52. Settings #162, #178-181, #197-198, #202: Ship design (4/5)
-
-Continued from the previous chapter.
 
 *#162 CapturedTechNotCopied* (default ON)
 [ON] Ship design: parts of a captured ship that your nation has not researched stay on that ship (refits keep them), but a new design or a copy of the prize design cannot use them until you research them.
@@ -1185,6 +1185,10 @@ Continued from the previous chapter.
 [ON] Every design keeps a battle record - battles, victories, draws, defeats, ships lost - in campaign and custom battles, shown in the designer (UserData\IronAdmiral\design_stats.csv)
 [OFF] No battle record is kept for the designs.
 
+## 53. Settings #181, #197-198, #202-204, #206: Ship design (5/6)
+
+Continued from the previous chapter.
+
 *#181 DesignStatsPreferBest* (default ON)
 [ON] Nations prefer the designs with the best battle record: after your own designs a proven design is taken before the historical classes, and among equals the better record goes first.
 [OFF] Battle records do not affect which designs nations pick.
@@ -1201,10 +1205,6 @@ Continued from the previous chapter.
 [ON] Ship designer: small guns (2-4 in) for which the game allows no turret armour at all can have a light gun house or shield - walls up to SmallGunShieldSideMm, roof up to SmallGunShieldTopMm.
 [OFF] Small guns keep the game's limit: no turret armour.
 
-## 53. Settings #203-204, #206, #213, #272, #297-299: Ship design (5/5)
-
-Continued from the previous chapter.
-
 *#203 SmallGunShieldSideMm* (default OFF)
 [ON] Ship designer: the most wall armour (mm) of a small gun's shield or gun house (1.5 in, historical shields and light gun houses were 1/2-2 in)
 [OFF] Used only when SmallGunShieldArmor is on.
@@ -1216,6 +1216,10 @@ Continued from the previous chapter.
 *#206 MoveUnbuildableDesigns* (default ON)
 [ON] Shared designs: a design saved for a nation that may never use its hull is moved out of the design folder (to Designs_unbuildable_<date>, never deleted) - fewer files to read at every start and every saved design.
 [OFF] Designs a nation can never build stay in the design folder and are read at every start.
+
+## 54. Settings #213, #272, #297-299, #313: Ship design (6/6)
+
+Continued from the previous chapter.
 
 *#213 SkipRefitConfirm* (default ON)
 [ON] Pressing Refit in the dockyard enters refit mode at once, without TweaksAndFixes' 'Are you sure you want to enter Refit Mode?' question (other confirmations stay, takes effect after a restart)
@@ -1237,7 +1241,11 @@ Continued from the previous chapter.
 [ON] A ship can be laid down (and based) only in a port whose capacity covers her tonnage.
 [OFF] A ship of any size can be laid down in any building port, however small.
 
-## 54. Settings #122-128: Economy (1/3)
+*#313 RefitRules* (default OFF)
+[ON] Refits as in the period - a ship already in refit cannot be refitted again until the refit is finished, and refits take 50% longer.
+[OFF] A ship can be sent to a new refit while still in refit, and refits take the game's normal time.
+
+## 55. Settings #122-128: Economy (1/3)
 
 Budget, inflation and credit, series production, sale of old ships and the treasury panel. The tab has 20 switches.
 
@@ -1269,7 +1277,7 @@ Budget, inflation and credit, series production, sale of old ships and the treas
 [ON] Messages for important treasury events (inflation jumps, loans, bankruptcy, repayment) - inside the monthly report, or on their own when the report is off.
 [OFF] No messages for treasury events.
 
-## 55. Settings #129-131, #214-217: Economy (2/3)
+## 56. Settings #129-131, #214-217: Economy (2/3)
 
 Continued from the previous chapter.
 
@@ -1301,7 +1309,7 @@ Continued from the previous chapter.
 [ON] Naval aviation budget (%) of the AI nations by doctrine, nation:percent, * for the rest.
 [OFF] Used only when NavalAviationBudget is on.
 
-## 56. Settings #265-266, #300-303: Economy (3/3)
+## 57. Settings #265-266, #300-303: Economy (3/3)
 
 Continued from the previous chapter.
 
@@ -1329,7 +1337,7 @@ Continued from the previous chapter.
 [ON] An industrial fund - every month a share of the monthly revenue goes to the shipbuilding industry, it enlarges the shipyard step by step and the money above that raises economic growth.
 [OFF] No industrial fund, the largest dock grows only through the game's own shipyard projects.
 
-## 57. Settings #132-136, #205, #222: Diplomacy (1/5)
+## 58. Settings #132-136, #205, #222: Diplomacy (1/5)
 
 Coalitions, balance-of-power funding and relations between great powers. The tab has 33 switches.
 
@@ -1361,7 +1369,7 @@ Coalitions, balance-of-power funding and relations between great powers. The tab
 [ON] AI war reparations limited to the value of the peace terms - home claims, invaded, surrounded and bordering provinces, islands, capital ships, colonies, other ships, each kept with a 55% chance, the rest paid in money (TweaksAndFixes 3.22 logic, off until tested)
 [OFF] The game's own AI reparations.
 
-## 58. Settings #237-241, #251-252: Diplomacy (2/5)
+## 59. Settings #237-241, #251-252: Diplomacy (2/5)
 
 Continued from the previous chapter.
 
@@ -1393,7 +1401,7 @@ Continued from the previous chapter.
 [ON] Largest monthly improvement of relations for a naval reduction (reached when a quarter of the battle fleet is scrapped)
 [OFF] 0 = no relations gained for scrapping battleships.
 
-## 59. Settings #253, #255-257, #268-270: Diplomacy (3/5)
+## 60. Settings #253, #255-257, #268-270: Diplomacy (3/5)
 
 Continued from the previous chapter.
 
@@ -1426,7 +1434,7 @@ aval rivals\ button shows, for your nation and every great power, its main naval
 [ON] The weary side must have lost at least this much more of its fleet than the enemy.
 [OFF] Used only when WarWeariness is on.
 
-## 60. Settings #271, #273-275, #277-279: Diplomacy (4/5)
+## 61. Settings #271, #273-275, #277-279: Diplomacy (4/5)
 
 Continued from the previous chapter.
 
@@ -1458,7 +1466,7 @@ Continued from the previous chapter.
 [ON] The loser of a war (fewer victory points at the peace) may not lay down battleships or battlecruisers while the peace term lasts.
 [OFF] The loser of a war may build any ships after the peace.
 
-## 61. Settings #304-308: Diplomacy (5/5)
+## 62. Settings #304-308: Diplomacy (5/5)
 
 Continued from the previous chapter.
 
@@ -1482,7 +1490,7 @@ Continued from the previous chapter.
 [ON] The monthly report lists why your relations with each nation changed this month (by cause)
 [OFF] The monthly report does not say why relations changed.
 
-## 62. Settings #137-144: Display (1/4)
+## 63. Settings #137-144: Display (1/4)
 
 What the mod shows on screen in battle: dispatches above the ships, the battle report, range tags, splashes and the look of the game. The tab has 29 switches.
 
@@ -1518,7 +1526,7 @@ What the mod shows on screen in battle: dispatches above the ships, the battle r
 [ON] Battle dispatches also tell where notable shell hits struck and what they did (fires, flooding, machinery, turrets, shells passing through or stopped by the armour), at most one per ship every 25 s.
 [OFF] Dispatches do not tell where hits struck.
 
-## 63. Settings #145-147, #168, #174, #190-192: Display (2/4)
+## 64. Settings #145-147, #168, #174, #190-192: Display (2/4)
 
 Continued from the previous chapter.
 
@@ -1554,7 +1562,7 @@ Continued from the previous chapter.
 [ON] Every screenshot of the mod also gets a JPG copy (UserData\IronAdmiral\screens\jpg, about 1 MB, under GitHub's 10 MB limit) - drag it straight into a GitHub comment, the problem report adds the newest ones.
 [OFF] Only the PNG files are written, the problem report has no screenshots.
 
-## 64. Settings #193, #211, #225-226, #230, #235-236, #247: Display (3/4)
+## 65. Settings #193, #211, #225-226, #230, #235-236, #247: Display (3/4)
 
 Continued from the previous chapter.
 
@@ -1590,7 +1598,7 @@ Continued from the previous chapter.
 [ON] Display: enemy ships that were never identified during a battle stay unidentified in the after-battle report (no name, class, tonnage or picture)
 [OFF] After the battle the report names every enemy ship, identified or not.
 
-## 65. Settings #254, #267, #309-311: Display (4/4)
+## 66. Settings #254, #267, #309-311: Display (4/4)
 
 Continued from the previous chapter.
 
@@ -1614,7 +1622,7 @@ Continued from the previous chapter.
 [ON] Campaign map: with a task force selected, your ports are ringed green where it fits and red where it does not.
 [OFF] Selecting a task force does not colour your ports.
 
-## 66. Settings #148-152: Logs (1/2)
+## 67. Settings #148-152: Logs (1/2)
 
 Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. The tab has 10 switches.
 
@@ -1638,7 +1646,7 @@ Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not
 [ON] One log line per shell hit - calibre, weight, striking velocity, angle of fall, armour zone, plate, physical and game penetration, result and damage.
 [OFF] No hit lines in the log.
 
-## 67. Settings #153, #210, #212, #228, #264: Logs (2/2)
+## 68. Settings #153, #210, #212, #228, #264: Logs (2/2)
 
 Continued from the previous chapter.
 
@@ -1662,7 +1670,7 @@ Continued from the previous chapter.
 [ON] Diagnostics: once a year write the build cost per ton of every great power's ships to the log ([Cost] lines)
 [OFF] No [Cost] lines in the log, the game is not affected either way.
 
-## 68. Settings #154-158: Info & updates (1/2)
+## 69. Settings #154-158: Info & updates (1/2)
 
 Update check, beta channel, problem reports and save compatibility. The tab has 10 switches.
 
@@ -1686,7 +1694,7 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
 [OFF] Nothing is sent (default).
 
-## 69. Settings #159-160, #218-219, #227: Info & updates (2/2)
+## 70. Settings #159-160, #218-219, #227: Info & updates (2/2)
 
 Continued from the previous chapter.
 
