@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.76 / beta 1.2.77-beta.77
+stable 1.2.76 / beta 1.2.77-beta.78
 
 **Start**
 - [Home](Home)
@@ -42,6 +42,7 @@ stable 1.2.76 / beta 1.2.77-beta.77
   - [13. Fleet battle doctrine: who attacks first, and how each navy fights](Campaign-guide#13-fleet-battle-doctrine-who-attacks-first-and-how-each-navy-fights)
   - [14. New in the 1.2.76 betas](Campaign-guide#14-new-in-the-1276-betas)
   - [15. War and peace, invasions and torpedoes (1.2.77 betas)](Campaign-guide#15-war-and-peace-invasions-and-torpedoes-1277-betas)
+  - [16. Economy, armies, nations and fleets (1.2.77 betas 34-78)](Campaign-guide#16-economy-armies-nations-and-fleets-1277-betas-34-78)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
