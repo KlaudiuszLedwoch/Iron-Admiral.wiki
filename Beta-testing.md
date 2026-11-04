@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.91 (DIP_GG_Fixes 1.11.662) / stable 1.2.76, 4 November 2026._
 
-_Current beta: **1.2.77-beta.90** (4 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.91** (4 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -296,6 +296,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.88 | War phases test: fleets move in phases (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.89 | War weeks test (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.90 | War weeks (experimental) (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.91 | Escapes at night and in winter (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
