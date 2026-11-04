@@ -14,7 +14,7 @@ Iron Admiral = DIP The Great Game 1.3.5 + my own layer. Compared with the unmodd
 | Ship designs supplied | The game's pregenerated designs | Historical classes rebuilt from real ships (180 classes of 14 navies in the beta since 1.2.75-beta.4; 147 classes of 11 navies in the stable line), plus the Shippack designs | Iron Admiral | stable since 1.2.48 |
 | Minor nations | Base game map | Historical territories restored, stronger minors | Iron Admiral | stable since 1.2.0 |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with vanilla (current Steam version)._
 
 ## Battle: ballistics, accuracy, damage
 
@@ -31,7 +31,7 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Ship weights | Game weights | Machinery, fuel and secondary mounts by the period's real ships | Iron Admiral | stable since 1.2.69 |
 | Hit log and battle report | - | Hit log for both sides, battle report panel | Iron Admiral | report since 1.2.50, hit log since 1.2.71; damage actually dealt in the log: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with vanilla (current Steam version)._
 
 ## Battle: AI and orders
 
@@ -44,7 +44,7 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Fog of war in battle | Game spotting | Ships detected first, identified later; night, weather and smoke shorten identification | Iron Admiral | stable since 1.2.31 |
 | Dispatches | - | Short reports above the ships, crews' voices | Iron Admiral | stable since 1.2.54; in each navy's language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with vanilla (current Steam version)._
 
 ## Campaign
 
@@ -59,8 +59,19 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Ship trade | Game handling | Buying and selling ships (F9), refits for buyers | Iron Admiral | stable since 1.2.48 |
 | AI shipbuilding | Game AI | Builds cruisers when short of money, newest hulls, designs kept and reused, limits by displacement | Iron Admiral | stable since 1.2.69 |
 | Settings and updates | - | F10 panel with a switch for every mechanic, in-game update check, problem report | Iron Admiral | stable since 1.2.22 |
+| Great powers and nations | Base game set | Denmark (with Iceland, the Faroes, Greenland) replaces Scandinavia; Sweden is a minor with Norway until 1905; the Ottoman Empire in place of Byzantium; Panama Colombian until 1903 | Iron Admiral | beta only (1.2.77) |
+| Starting fleets | Some great powers start without ships | Every great power starts with a fleet; the starting crew pool follows the naval budget | Iron Admiral | beta only (1.2.77) |
+| Oil | Fixed deposits | Historical oil of Romania and Galicia from 1890; optional random distribution of deposits still to be discovered | Iron Admiral | beta only (1.2.77) |
+| Armies | Size by population, hidden budget | Capped by what the economy can pay; weaker far from home; army budget set by a slider in the Finances window; garrisons of occupied provinces paid from it, with their cost shown | Iron Admiral | beta only (1.2.77) |
+| Shipyards | Dock grows by research only | Industrial fund: a share of revenue goes to the industry and the largest dock grows when it covers the next step | Iron Admiral | beta only (1.2.77) |
+| Build times | Short for large ships | At least the historical yard times (light cruisers about two years, heavy ships 30-36 months), a quarter less in wartime; ships laid down only in a port large enough to hold them | Iron Admiral | beta only (1.2.77) |
+| Ports on the map | - | Selecting a task force rings your ports green where it fits and red where it does not | Iron Admiral | beta only (1.2.77) |
+| Relations | No explanation | Monthly report lists the net change of relations with each nation and its largest causes | Iron Admiral | beta only (1.2.77) |
+| Wars | No limit | An AI nation already fighting two wars declares no new war itself | Iron Admiral | beta only (1.2.77) |
+| Admiral command limit | - | 12 ships until 1909, 16 from 1910, 24 from 1930; ships beyond it shoot worse and obey orders late (better crews halve both) | Iron Admiral | beta only (1.2.77) |
+| Control zone | 20-100 km by tonnage | Grows with the speed of the slowest ship and the shortest range in the force, up to 300 km | Iron Admiral | beta only (1.2.77) |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with vanilla (current Steam version)._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with vanilla (current Steam version)._
 
 ## Sources
 

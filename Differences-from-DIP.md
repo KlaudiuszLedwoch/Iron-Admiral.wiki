@@ -14,7 +14,7 @@ Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I k
 | Refits | Same refit economy as the base game | Kept; a ship already above the current displacement limit can be refitted; treaty-era refit allowance | stable since 1.2.21 |
 | Fire spread, torpedo-tube explosions, torpedo flooding | DIP values | Kept - closer to the record than the base game | stable since 1.2.69 |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with DIP 1.3.5._
 
 ## Ballistics, accuracy and damage
 
@@ -36,7 +36,7 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Aiming at close range | Base game aiming | With a flat trajectory gunners aim AP at the waterline | stable since 1.2.74 |
 | Hit log | - | Every hit logged with calibre, result, place struck and damage; battle summary | stable since 1.2.71; damage actually dealt: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with DIP 1.3.5._
 
 ## Ship weights and designs
 
@@ -50,7 +50,7 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Shippack designs | Not included | Included, with technologies unknown to DIP removed | stable since 1.2.47 |
 | Custom battles | Pregenerated step tries designs made for removed technologies | Historical classes first, the broken pregenerated step off by default | stable since 1.2.52 |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with DIP 1.3.5._
 
 ## AI and orders in battle
 
@@ -68,7 +68,7 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Prizes | Base game handling | Captured by the winner, with their design | stable since 1.2.24 |
 | Dispatches | - | Short reports above the ships; crews' voices | stable since 1.2.54 (voices since 1.2.74); in each navy's own language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with DIP 1.3.5._
 
 ## Campaign, economy and politics
 
@@ -85,8 +85,19 @@ _Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026
 | Research | DIP research | National research profiles; technology diffusion and catch-up | stable since 1.2.0 (diffusion since 1.2.69) |
 | Ship trade | - | Buying and selling ships (F9), refits for buyers | stable since 1.2.48 (refits since 1.2.69) |
 | Settings | - | Every mechanic switchable in the F10 panel; problem report button | stable since 1.2.22 |
+| Great powers and nations | Scandinavia and Byzantium as great powers | Denmark (with Iceland, the Faroes, Greenland) replaces Scandinavia; Sweden is a minor with Norway until 1905; the Ottoman Empire in place of Byzantium; Panama Colombian until 1903 | beta only (1.2.77) |
+| Starting fleets | Some great powers start without ships (as in DIP) | Every great power starts with a fleet; the starting crew pool follows the naval budget | beta only (1.2.77) |
+| Oil | Fixed deposits (as in DIP) | Historical oil of Romania and Galicia from 1890; optional random distribution of deposits still to be discovered | beta only (1.2.77) |
+| Armies | Size by population, hidden budget (as in DIP) | Capped by what the economy can pay; weaker far from home; army budget set by a slider in the Finances window; garrisons of occupied provinces paid from it, with their cost shown | beta only (1.2.77) |
+| Shipyards | Dock grows by research only (as in DIP) | Industrial fund: a share of revenue goes to the industry and the largest dock grows when it covers the next step | beta only (1.2.77) |
+| Build times | Short for large ships (as in DIP) | At least the historical yard times (light cruisers about two years, heavy ships 30-36 months), a quarter less in wartime; ships laid down only in a port large enough to hold them | beta only (1.2.77) |
+| Ports on the map | - | Selecting a task force rings your ports green where it fits and red where it does not | beta only (1.2.77) |
+| Relations | No explanation (as in DIP) | Monthly report lists the net change of relations with each nation and its largest causes | beta only (1.2.77) |
+| Wars | No limit (as in DIP) | An AI nation already fighting two wars declares no new war itself | beta only (1.2.77) |
+| Admiral command limit | - | 12 ships until 1909, 16 from 1910, 24 from 1930; ships beyond it shoot worse and obey orders late (better crews halve both) | beta only (1.2.77) |
+| Control zone | 20-100 km by tonnage (as in DIP) | Grows with the speed of the slowest ship and the shortest range in the force, up to 300 km | beta only (1.2.77) |
 
-_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 26 October 2026; compared with DIP 1.3.5._
+_Reference: Iron Admiral 1.2.77-beta.78 (DIP_GG_Fixes 1.11.649), 4 November 2026; compared with DIP 1.3.5._
 
 ## Sources
 
