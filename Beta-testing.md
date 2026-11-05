@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.129 (DIP_GG_Fixes 1.11.703) / stable 1.2.76, 4 November 2026._
 
-_Current beta: **1.2.77-beta.129** (5 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.130** (5 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -335,6 +335,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.127 | Empty campaign saves fixed; design records name the player's own designs (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.128 | True balance on the map; red port names instead of rings; designs signed only when drawn by a person (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.129 | Smoother start of the turn (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.130 | No more shipyard jumps from an old error; readable army budget row (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
