@@ -281,7 +281,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 Ship designs made by players travel between all Iron Admiral players, together with their battle records and the names of their designers.
 
-*How a design gets in* - switch on *Share logs* (F10, Ministry of Logs; the game also asks at start). Then once a day your new shared designs and their battle record are sent to the author. Every file is signed and checked: a design must load and build in the game. Accepted designs are added to the exchange.
+*How a design gets in* - switch on *Share logs* (F10, Ministry of Logs; the game also asks at start). Then each time you close the game your new shared designs and their battle record are sent to the author. Every file is signed and checked: a design must load and build in the game. Accepted designs are added to the exchange.
 
 *How you get them* - at every game start the mod downloads the designs it does not have yet and adds them to your shared designs (F10: *DesignExchange*). No new beta is needed.
 

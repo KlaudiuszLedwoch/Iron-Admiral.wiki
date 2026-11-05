@@ -38,4 +38,4 @@ Updated 2026-11-05. Battle records sent by testers with *Share logs* on (F10, Mi
 
 ## How to get your design here
 
-Switch on *Share logs* (F10, Ministry of Logs) and set *ShareCreditName* to the name you want to be credited with. Your shared designs and their battle record are sent once a day; see [Shared designs](Shared-designs).
+Switch on *Share logs* (F10, Ministry of Logs) and set *ShareCreditName* to the name you want to be credited with. Your shared designs and their battle record are sent each time you close the game; see [Shared designs](Shared-designs).
