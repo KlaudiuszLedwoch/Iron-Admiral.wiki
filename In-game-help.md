@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.92 (DIP_GG_Fixes 1.11.663) / stable 1.2.76, 4 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.93 (DIP_GG_Fixes 1.11.664) / stable 1.2.76, 5 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 70 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -1242,8 +1242,8 @@ Continued from the previous chapter.
 [OFF] A ship of any size can be laid down in any building port, however small.
 
 *#313 RefitRules* (default OFF)
-[ON] Refits as in the period - a ship already in refit cannot be refitted again until the refit is finished, and refits take 50% longer.
-[OFF] A ship can be sent to a new refit while still in refit, and refits take the game's normal time.
+[ON] Refits as in the period - refits take 50% longer.
+[OFF] Refits take the game's normal time.
 
 ## 55. Settings #122-128: Economy (1/3)
 
