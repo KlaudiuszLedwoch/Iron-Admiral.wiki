@@ -18,6 +18,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 - **[Development plan](Development-plan)** — what is being built, in which order, and what is still only an idea.
 - **[Beta testing](Beta-testing)** — what the current beta changes, what I am testing in it, and screenshots from the test sessions.
 - **[Shared designs exchange](Shared-designs)** - how players' designs and their battle records reach every player: better designs, faster turns, your name on your design.
+- **[Design ranking](Design-ranking)** - the ten best designs by battle record, with their designers' names, and the exchange in numbers.
 - **[Changelog EN](Changelog-EN)** / **[PL](Changelog-PL)**, **[Licence](Licence)**, **[Help wanted](Help-wanted)**.
 
 ## Downloads and links

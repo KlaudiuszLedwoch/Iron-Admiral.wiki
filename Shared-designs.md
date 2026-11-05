@@ -25,3 +25,5 @@ Nothing is sent while *Share logs* is off. Only logs, `.bindesign` files and the
 ## Order of designs
 
 Historical classes come first; the players' designs follow them.
+
+See also the [Design ranking](Design-ranking) - the best designs by battle record, with their designers.
