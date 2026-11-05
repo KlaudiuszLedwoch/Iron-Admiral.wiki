@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.76 / beta 1.2.77-beta.169
+stable 1.2.76 / beta 1.2.77-beta.170
 
 **Start**
 - [Home](Home)
@@ -24,15 +24,6 @@ stable 1.2.76 / beta 1.2.77-beta.169
   - [What I am watching (newest beta)](Beta-testing#what-i-am-watching-newest-beta)
   - [What I watched in the 1.2.69 betas](Beta-testing#what-i-watched-in-the-1269-betas)
   - [Screenshots from the test sessions](Beta-testing#screenshots-from-the-test-sessions)
-- [Changes of 5 November](Changes-5-November-2026)
-  - [Naval aviation and anti-aircraft fire](Changes-5-November-2026#naval-aviation-and-anti-aircraft-fire)
-  - [Battle](Changes-5-November-2026#battle)
-  - [Campaign and economy](Changes-5-November-2026#campaign-and-economy)
-  - [Background ship design](Changes-5-November-2026#background-ship-design)
-  - [Shared designs and your name](Changes-5-November-2026#shared-designs-and-your-name)
-  - [Windows and settings](Changes-5-November-2026#windows-and-settings)
-  - [Updates](Changes-5-November-2026#updates)
-  - [Tried and withdrawn](Changes-5-November-2026#tried-and-withdrawn)
 
 **Playing**
 - [Campaign guide](Campaign-guide)
@@ -158,6 +149,11 @@ stable 1.2.76 / beta 1.2.77-beta.169
 - [Changelog PL](Changelog-PL)
 
 **Community**
+- [Shared designs exchange](Shared-designs)
+  - [How it works](Shared-designs#how-it-works)
+  - [What it changes in the game](Shared-designs#what-it-changes-in-the-game)
+  - [Privacy](Shared-designs#privacy)
+  - [Order of designs](Shared-designs#order-of-designs)
 - [Help wanted](Help-wanted)
   - [What would help most](Help-wanted#what-would-help-most)
   - [How it works](Help-wanted#how-it-works)
@@ -166,15 +162,19 @@ stable 1.2.76 / beta 1.2.77-beta.169
   - [Terms for contributions](Licence#terms-for-contributions)
 
 **More**
+- [Changes of 5 November 2026](Changes-5-November-2026)
+  - [Naval aviation and anti-aircraft fire](Changes-5-November-2026#naval-aviation-and-anti-aircraft-fire)
+  - [Battle](Changes-5-November-2026#battle)
+  - [Campaign and economy](Changes-5-November-2026#campaign-and-economy)
+  - [Background ship design](Changes-5-November-2026#background-ship-design)
+  - [Shared designs and your name](Changes-5-November-2026#shared-designs-and-your-name)
+  - [Windows and settings](Changes-5-November-2026#windows-and-settings)
+  - [Updates](Changes-5-November-2026#updates)
+  - [Tried and withdrawn](Changes-5-November-2026#tried-and-withdrawn)
 - [Design ranking](Design-ranking)
   - [In numbers](Design-ranking#in-numbers)
   - [Best of each type](Design-ranking#best-of-each-type)
   - [Most ships lost](Design-ranking#most-ships-lost)
   - [How to get your design here](Design-ranking#how-to-get-your-design-here)
-- [Shared designs exchange](Shared-designs)
-  - [How it works](Shared-designs#how-it-works)
-  - [What it changes in the game](Shared-designs#what-it-changes-in-the-game)
-  - [Privacy](Shared-designs#privacy)
-  - [Order of designs](Shared-designs#order-of-designs)
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
