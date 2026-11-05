@@ -17,6 +17,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 - **[Historical classes](Historical-classes)** — the real classes in the class pack and how each design compares with the historical ship (guns, belt, displacement, speed), regenerated at every release.
 - **[Development plan](Development-plan)** — what is being built, in which order, and what is still only an idea.
 - **[Beta testing](Beta-testing)** — what the current beta changes, what I am testing in it, and screenshots from the test sessions.
+- **[Shared designs exchange](Shared-designs)** - how players' designs and their battle records reach every player: better designs, faster turns, your name on your design.
 - **[Changelog EN](Changelog-EN)** / **[PL](Changelog-PL)**, **[Licence](Licence)**, **[Help wanted](Help-wanted)**.
 
 ## Downloads and links
