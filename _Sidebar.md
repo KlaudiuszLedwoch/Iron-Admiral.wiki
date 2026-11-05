@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.76 / beta 1.2.77-beta.126
+stable 1.2.76 / beta 1.2.77-beta.127
 
 **Start**
 - [Home](Home)
@@ -68,7 +68,7 @@ stable 1.2.76 / beta 1.2.77-beta.126
   - [22. Torpedo settings and targets in battle](In-game-help#22-torpedo-settings-and-targets-in-battle)
   - [23. Air strikes and naval aviation](In-game-help#23-air-strikes-and-naval-aviation)
   - [24. Your designs and their service record](In-game-help#24-your-designs-and-their-service-record)
-  - [25. Settings panel (F10)](In-game-help#25-settings-panel-f10)
+  - [25. Shared designs exchange and your name](In-game-help#25-shared-designs-exchange-and-your-name)
 - [Naval aviation](Naval-aviation)
   - [Spotting aircraft](Naval-aviation#spotting-aircraft)
   - [Air strikes in the campaign](Naval-aviation#air-strikes-in-the-campaign)
