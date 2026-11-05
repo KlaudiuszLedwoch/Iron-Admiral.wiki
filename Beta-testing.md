@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.124 (DIP_GG_Fixes 1.11.696) / stable 1.2.76, 4 November 2026._
 
-_Current beta: **1.2.77-beta.124** (5 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.125** (5 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -330,6 +330,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.122 | New campaigns in an occupied slot are saved again; coal and oil in the province info (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.123 | Tools for iron admiral's own predefined designs (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.124 | Test tools: new campaign with a chosen AI design usage (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.125 | Historical growth corrects large gaps harder; historical discovery years of coal and oil (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
