@@ -301,7 +301,7 @@ Nothing is sent while *Share logs* is off. No saves are sent - only logs, design
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
-*New version = defaults.* The first time a new version of the mod starts, every switch you changed goes back to its default once (except the Info & updates and Ministry of Spannerss), so that new and reworked mechanics get tried. The panel and Latest.log say which switches were reset - switch off again what you do not want.
+*New version = defaults.* The first time a new version of the mod starts, every switch you changed goes back to its default once (except the Ministry of News and the Ministry of Spanners), so that new and reworked mechanics get tried. The panel and Latest.log say which switches were reset - switch off again what you do not want.
 
 *Pages.* When a tab has more switches than fit, the arrows < and > at the bottom turn the pages.
 
