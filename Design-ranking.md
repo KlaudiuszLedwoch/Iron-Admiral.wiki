@@ -4,31 +4,31 @@ Updated 2026-11-05. Battle records sent by testers with *Share logs* on (F10, Mi
 
 | # | Design | Type | Nation | Designer | Battles | W / D / L | Ships lost | Score |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Hannover (Dec. 1922) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 14 | 11 / 3 / 0 | 0 | 84 % |
-| 2 | Hildebrand (Jun. 1932) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 3 | 3 / 0 / 0 | 0 | 80 % |
-| 3 | Berlin (Jul. 1925) | CL | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 25 | 14 / 11 / 0 | 1 | 74 % |
-| 4 | Friedrich der Grosse (Mar. 1927) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 5 | 3 / 2 / 0 | 0 | 71 % |
-| 5 | Oldenburg (Jun. 1926) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 8 | 4 / 4 / 0 | 0 | 70 % |
-| 6 | Hannover (Nov. 1926) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 20 | 8 / 12 / 0 | 0 | 68 % |
-| 7 | Dessau (Nov. 1925) | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 9 | 4 / 5 / 0 | 1 | 63 % |
-| 8 | Kormoran (Nov. 1921) | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 14 | 3 / 11 / 0 | 0 | 59 % |
-| 9 | Kormoran (Jun. 1926) | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 4 | 1 / 3 / 0 | 0 | 58 % |
-| 10 | Yorck (May 1926) | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 4 | 2 / 2 / 0 | 1 | 54 % |
+| 1 | Hannover (+1 refit) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 34 | 19 / 15 / 0 | 0 | 76 % |
+| 2 | Berlin | CL | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 25 | 14 / 11 / 0 | 1 | 74 % |
+| 3 | Oldenburg | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 8 | 4 / 4 / 0 | 0 | 70 % |
+| 4 | Hildebrand (+1 refit) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 6 | 3 / 3 / 0 | 0 | 69 % |
+| 5 | Friedrich der Grosse (+1 refit) | BB | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 9 | 3 / 6 / 0 | 0 | 64 % |
+| 6 | Dessau | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 9 | 4 / 5 / 0 | 1 | 63 % |
+| 7 | Kormoran (+1 refit) | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 18 | 4 / 14 / 0 | 0 | 60 % |
+| 8 | Yorck | CA | Germany | klod76_szpieg_Z_krainy_deszczowcÓw | 4 | 2 / 2 / 0 | 1 | 54 % |
+| 9 | Sviatoi Nikolai | BB | Russia | campaign design (designer not recorded) | 5 | 0 / 5 / 0 | 0 | 50 % |
+| 10 | Courbet | BB | France | campaign design (designer not recorded) | 3 | 0 / 3 / 0 | 0 | 50 % |
 
 ## In numbers
 
 - Testers sending records: 2
-- Designs with a battle record: 56 (2 with a known designer)
+- Design classes with a battle record (refits counted with their class): 46 (2 with a known designer)
 - Battles recorded: 486
 - Designs shared by players: 6
 
 ## Best of each type
 
-- BB: Hannover (Dec. 1922) (Germany, klod76_szpieg_Z_krainy_deszczowcÓw) - 11 / 3 / 0
+- BB: Hannover (+1 refit) (Germany, klod76_szpieg_Z_krainy_deszczowcÓw) - 19 / 15 / 0
 - BC: Izhevsk (Russia, campaign design (designer not recorded)) - 0 / 6 / 1
-- CA: Dessau (Nov. 1925) (Germany, klod76_szpieg_Z_krainy_deszczowcÓw) - 4 / 5 / 0
-- CL: Berlin (Jul. 1925) (Germany, klod76_szpieg_Z_krainy_deszczowcÓw) - 14 / 11 / 0
-- DD: Sakalave (Feb. 1925) (France, campaign design (designer not recorded)) - 0 / 3 / 1
+- CA: Dessau (Germany, klod76_szpieg_Z_krainy_deszczowcÓw) - 4 / 5 / 0
+- CL: Berlin (Germany, klod76_szpieg_Z_krainy_deszczowcÓw) - 14 / 11 / 0
+- DD: Sakalave (+1 refit) (France, campaign design (designer not recorded)) - 0 / 13 / 4
 
 ## Most ships lost
 
