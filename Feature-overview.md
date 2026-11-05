@@ -231,7 +231,7 @@ Instalacja jednym kliknięciem, pełne odinstalowanie, kod źródłowy w paczce.
 - Każda funkcja dodatku ma przełącznik i wartości w
   UserData\MelonPreferences.cfg [DIP_GG_Fixes]; doktryny w battleDoctrines.csv,
   profile badań w techBonuses.csv. Nic nie jest narzucone.
-- Raport problemu: F10 > Tools > "Create problem report" zapisuje na
+- Raport problemu: F10 > Ministry of Spanners > "Create problem report" zapisuje na
   pulpicie jeden zip z logami, ustawieniami moda, sprawdzeniem folderu Mods
   i informacją o systemie. Nic nie jest wysyłane - plik dołącza się samemu
   do zgłoszenia. Opcjonalne liczniki użycia (za zgodą, pytanie raz przy
@@ -724,7 +724,7 @@ files cannot reach. One-click install, full uninstall, source code included.
 - Every add-on feature has a switch and values in
   UserData\MelonPreferences.cfg [DIP_GG_Fixes]; doctrines in
   battleDoctrines.csv, research profiles in techBonuses.csv. Nothing is forced.
-- Problem report: F10 > Tools > "Create problem report" writes one zip to
+- Problem report: F10 > Ministry of Spanners > "Create problem report" writes one zip to
   the desktop with logs, mod settings, a Mods folder check and system info.
   Nothing is sent - you attach the file to your report yourself. Optional
   usage counters (with consent, asked once at the first start) stay on your
