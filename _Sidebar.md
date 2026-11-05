@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.76 / beta 1.2.77-beta.127
+stable 1.2.76 / beta 1.2.77-beta.128
 
 **Start**
 - [Home](Home)
@@ -154,15 +154,18 @@ stable 1.2.76 / beta 1.2.77-beta.127
   - [What it changes in the game](Shared-designs#what-it-changes-in-the-game)
   - [Privacy](Shared-designs#privacy)
   - [Order of designs](Shared-designs#order-of-designs)
-- [Design ranking](Design-ranking)
-  - [In numbers](Design-ranking#in-numbers)
-  - [Best of each type](Design-ranking#best-of-each-type)
-  - [Most ships lost](Design-ranking#most-ships-lost)
 - [Help wanted](Help-wanted)
   - [What would help most](Help-wanted#what-would-help-most)
   - [How it works](Help-wanted#how-it-works)
 - [Licence](Licence)
   - [How to contribute](Licence#how-to-contribute)
   - [Terms for contributions](Licence#terms-for-contributions)
+
+**More**
+- [Design ranking](Design-ranking)
+  - [In numbers](Design-ranking#in-numbers)
+  - [Best of each type](Design-ranking#best-of-each-type)
+  - [Most ships lost](Design-ranking#most-ships-lost)
+  - [How to get your design here](Design-ranking#how-to-get-your-design-here)
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
