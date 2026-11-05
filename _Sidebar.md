@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.76 / beta 1.2.77-beta.109
+stable 1.2.76 / beta 1.2.77-beta.110
 
 **Start**
 - [Home](Home)
@@ -149,6 +149,11 @@ stable 1.2.76 / beta 1.2.77-beta.109
 - [Changelog PL](Changelog-PL)
 
 **Community**
+- [Shared designs exchange](Shared-designs)
+  - [How it works](Shared-designs#how-it-works)
+  - [What it changes in the game](Shared-designs#what-it-changes-in-the-game)
+  - [Privacy](Shared-designs#privacy)
+  - [Order of designs](Shared-designs#order-of-designs)
 - [Help wanted](Help-wanted)
   - [What would help most](Help-wanted#what-would-help-most)
   - [How it works](Help-wanted#how-it-works)
