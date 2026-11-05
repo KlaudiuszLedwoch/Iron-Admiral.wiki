@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.93 (DIP_GG_Fixes 1.11.664) / stable 1.2.76, 5 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.94 (DIP_GG_Fixes 1.11.665) / stable 1.2.76, 5 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 70 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -1675,7 +1675,7 @@ Continued from the previous chapter.
 Update check, beta channel, problem reports and save compatibility. The tab has 10 switches.
 
 *#154 BetaUpdates* (default OFF - applies after a game restart)
-[ON] Beta updates (for testers - needs Share logs on): the update check offers beta versions (new features under test), off = stable versions, also back from a beta to the latest stable. Takes effect at the next start.
+[ON] Beta updates (for testers): the update check offers beta versions (new features under test), off = stable versions, also back from a beta to the latest stable. Takes effect at the next start.
 [OFF] The update check offers stable versions only.
 
 *#155 CheckForUpdates* (default ON - applies after a game restart)
@@ -1691,7 +1691,7 @@ Update check, beta channel, problem reports and save compatibility. The tab has 
 [OFF] A save with parts or technologies that no longer exist may fail to load.
 
 *#158 ShareLogs* (default OFF)
-[ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed). Required for Beta updates.
+[ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed).
 [OFF] Nothing is sent (default).
 
 ## 70. Settings #159-160, #218-219, #227: Info & updates (2/2)
