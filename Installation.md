@@ -1,6 +1,6 @@
 # Installation
 
-_Reference: Iron Admiral 1.2.77-beta.127 (DIP_GG_Fixes 1.11.699) / stable 1.2.76, 4 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.128 (DIP_GG_Fixes 1.11.702) / stable 1.2.76, 4 November 2026._
 
 Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam, Windows): MelonLoader 0.6.6, TweaksAndFixes 3.21.1, the DIP The Great Game 1.3.5 data with all changes, the DIP_GG_Fixes add-on and its source code. Close the game before installing. Internet access is needed during installation and on the first launch.
 
@@ -43,7 +43,7 @@ Use this when you already have MelonLoader 0.6.6, or the installer cannot set it
 
 ## D. Updating
 
-- Current versions: stable **1.2.76**, beta **1.2.77-beta.128**.
+- Current versions: stable **1.2.76**, beta **1.2.77-beta.129**.
 - The game tells you when a newer version exists (in-game updater, F10 panel). The updater follows the line of the package you installed; the *Beta updates* switch in the F10 panel follows the beta line instead of the stable one.
 - By hand: install the new zip the same way; the installer backs up the previous Mods folder.
 - The beta is published only on [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (pre-release) and through the in-game updater, not on Nexus. See [Beta testing](Beta-testing).
