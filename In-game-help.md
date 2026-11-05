@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.77-beta.168 (DIP_GG_Fixes 1.11.752) / stable 1.2.76, 5 November 2026._
+_Reference: Iron Admiral 1.2.77-beta.169 (DIP_GG_Fixes 1.11.753) / stable 1.2.76, 5 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 71 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -281,7 +281,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 Ship designs made by players travel between all Iron Admiral players, together with their battle records and the names of their designers.
 
-*How a design gets in* - switch on *Share logs* (F10, Ministry of Logs; the game also asks at start). Then your new shared designs are sent to the author when you save them in the designer, and their battle record after each battle. Every file is signed and checked: a design must load and build in the game. Accepted designs are added to the exchange.
+*How a design gets in* - switch on *Share logs* (F10, Ministry of Logs; the game also asks at start). Then each time you close the game your new shared designs and their battle record are sent to the author. Every file is signed and checked: a design must load and build in the game. Accepted designs are added to the exchange.
 
 *How you get them* - at every game start the mod downloads the designs it does not have yet and adds them to your shared designs (F10: *DesignExchange*). No new beta is needed.
 
