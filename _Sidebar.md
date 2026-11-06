@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.76 / beta 1.2.77-beta.193
+stable 1.2.76 / beta 1.2.77-beta.194
 
 **Start**
 - [Home](Home)
@@ -117,9 +117,6 @@ stable 1.2.76 / beta 1.2.77-beta.193
   - [Surface actions](Gallery#surface-actions)
   - [Interface](Gallery#interface)
   - [From the players](Gallery#from-the-players)
-- [Videos](Videos)
-  - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
-  - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
 
 **About the mod**
 - [Feature overview](Feature-overview)
@@ -179,5 +176,9 @@ stable 1.2.76 / beta 1.2.77-beta.193
   - [Best of each type](Design-ranking#best-of-each-type)
   - [Most ships lost](Design-ranking#most-ships-lost)
   - [How to get your design here](Design-ranking#how-to-get-your-design-here)
+- [Videos](Videos)
+  - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
+  - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
+  - [What you see in the videos](Videos#what-you-see-in-the-videos)
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
