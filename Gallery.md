@@ -33,6 +33,23 @@ The most interesting moments from Iron Admiral battles and campaigns - from the 
 ![Chiyoda hit](images/naval-aviation-hit-chiyoda.jpg)
 *Hits and fires on the Japanese battleship Chiyoda during an air strike.* - author
 
+![The drop seen from above](images/naval-aviation-drop-from-above.jpg)
+*Swordfish release their torpedoes; seen from above, the tracks start towards the ship (1936, custom battle, beta 191).* - author
+
+![Through the tracers](images/naval-aviation-flak-tracers.jpg)
+*Light anti-aircraft tracers reach for the second wave over a burning target (1936).* - author
+
+![Deutschland hit](images/naval-aviation-deutschland-hit.jpg)
+*The panzerschiff Deutschland after a torpedo hit from the first wave (1936).* - author
+
+![A torpedo track and a burning cruiser](images/naval-aviation-torpedo-track-burning-cruiser.jpg)
+*A torpedo track heads for a light cruiser already on fire (1936).* - author
+
+![Over the target](images/naval-aviation-over-the-target.jpg)
+*After the drop a Swordfish passes over the burning ship before turning for home (1936).* - author
+
+Videos of these strikes: [Videos](Videos).
+
 ## Surface actions
 
 ![Point-blank cruiser action](images/beta-1.2.69-point-blank-cruiser-action.jpg)

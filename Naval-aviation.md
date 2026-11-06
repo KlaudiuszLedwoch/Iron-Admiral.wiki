@@ -54,6 +54,8 @@ Today the carrier sails "beyond the horizon": a fleet has one with a chance that
 
 ## Screenshots
 
+Videos of air strikes (6 November 2026): [Videos](Videos).
+
 The mod takes screenshots of the spectacular moments (strikes, catapult launches, heavy hits, sinkings). They are saved in `UserData\IronAdmiral\screens`, with a JPG copy in `screens\jpg` that can be dragged straight into a GitHub comment, and added to the game's Steam screenshot library. Switches: *AirStrikeScreenshots*, *ScreenshotsJpg*, *ScreenshotsToSteam*.
 
 ## Switches
