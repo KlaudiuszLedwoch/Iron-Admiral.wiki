@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.172 (DIP_GG_Fixes 1.11.756) / stable 1.2.76, 4 November 2026._
 
-_Current beta: **1.2.77-beta.173** (6 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.174** (6 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -379,6 +379,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.171 | Designer: faster, and badly placed parts named (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.172 | Flak fix: one target per gun (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.173 | Quieter war log (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.174 | Only your own designs are shared (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
