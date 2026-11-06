@@ -21,6 +21,18 @@ The most interesting moments from Iron Admiral battles and campaigns - from the 
 ![The view from a bridge](images/naval-aviation-bridge-view-hit.jpg)
 *From the bridge of a ship in the line.* - author
 
+![A magazine hit](images/naval-aviation-magazine-hit.jpg)
+*HMS Norfolk's magazine goes up after an air strike; the tracks of the torpedoes still cross the sea (1934, Britain against Japan).* - author
+
+![Torpedo tracks around a burning cruiser](images/naval-aviation-torpedo-tracks-burning.jpg)
+*A burning cruiser in a web of torpedo tracks, seen from the attacking aircraft (1934).* - author
+
+![Burning under attack](images/naval-aviation-burning-under-attack.jpg)
+*A ship on fire keeps going after the first wave.* - author
+
+![Chiyoda hit](images/naval-aviation-hit-chiyoda.jpg)
+*Hits and fires on the Japanese battleship Chiyoda during an air strike.* - author
+
 ## Surface actions
 
 ![Point-blank cruiser action](images/beta-1.2.69-point-blank-cruiser-action.jpg)
