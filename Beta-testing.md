@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.220 (DIP_GG_Fixes 1.11.806) / stable 1.2.76, 4 November 2026._
 
-_Current beta: **1.2.77-beta.220** (7 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.221** (7 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -426,6 +426,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.218 | Designer placement fixed, part window text size (#262, #255, #241) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.219 | Designer: part window text size (#262, #255, #241) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.220 | Invasion window: only provinces you can invade (#230) (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.221 | Ship generator time limit per hull, industrial fund off (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
