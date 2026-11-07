@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.229 (DIP_GG_Fixes 1.11.821) / stable 1.2.76, 4 November 2026._
 
-_Current beta: **1.2.77-beta.229** (7 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.77-beta.230** (7 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -435,6 +435,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.77-beta.227 | Order menu from tags (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.228 | Campaign test run (#267) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.77-beta.229 | Order menu cost (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.77-beta.230 | Order menu timing in the log (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
