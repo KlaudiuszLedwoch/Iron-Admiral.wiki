@@ -1,6 +1,6 @@
 # Historical classes
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 _This page is generated at every release from the class pack and the builder report; edit the sources, not the page._
 
@@ -14,28 +14,28 @@ Columns: each comparison shows **historical / in game**. The in-game figures com
 
 | Navy | Classes in the beta | Classes in the stable line |
 |---|---|---|
-| Austria-Hungary | 9 | 9 |
-| China | 4 | 4 |
-| France | 30 | 30 |
-| Germany | 25 | 25 |
+| Austria-Hungary | 11 | 9 |
+| China | 6 | 4 |
+| France | 32 | 30 |
+| Germany | 28 | 25 |
 | Greece | 2 | 2 |
-| Italy | 12 | 12 |
-| Japan | 19 | 19 |
+| Italy | 14 | 12 |
+| Japan | 21 | 19 |
 | Netherlands | 2 | 2 |
 | Portugal | 3 | 3 |
-| Russia | 14 | 14 |
+| Russia | 15 | 14 |
 | Scandinavia | 3 | 3 |
-| Spain | 5 | 5 |
-| United Kingdom | 41 | 41 |
-| United States | 11 | 11 |
-| **Total** | **180** | **180** |
+| Spain | 6 | 5 |
+| United Kingdom | 43 | 41 |
+| United States | 13 | 11 |
+| **Total** | **199** | **180** |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## How close the designs are
 
-- Classes with a full comparison (class data and builder report): 161 of 180.
-- Main battery: as historical in 128 classes; in 33 classes (all added before 1.2.75-beta.4) the number of guns differs - see Notes.
+- Classes with a full comparison (class data and builder report): 167 of 199.
+- Main battery: as historical in 128 classes; in 39 classes (all added before 1.2.75-beta.4) the number of guns differs - see Notes.
 - Belt: on average 86 % of the historical thickness (120 classes with both figures) - the armour is what gives way when a historical ship does not fit the game's weight.
 - Speed: 2 classes are more than half a knot slower in game than historically.
 
@@ -51,9 +51,11 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Admiral Spaun | Light cruiser | 1910 | stable since 1.2.53 | 7 x 4 in / 7 x 4 in | 60 / 20 | 3500 / 3346 | 27.07 / 27.07 | armour thinned to 33% |
 | Erzherzog Franz Ferdinand | Battleship | 1910 | stable since 1.2.48 | 4 x 12 in / 4 x 12 in | 230 / 230 | 14508 / 14508 | 20.5 / 20.5 | - |
 | Viribus Unitis | Battleship | 1912 | stable since 1.2.53 | 12 x 12 in / 9 x 12 in | 280 / 280 | 20000 / 21000 | 20.0 / 20.0 | main battery 9 x 12 in instead of 12 x 12 in |
+| Carrier Mk1 | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 2 x 3.1 in / 2 x 6 in | n/a / 255 | 7720 / 10112 | 10.0 / 10.0 | main battery 2 x 6 in instead of 2 x 3.1 in |
 | Saida | Light cruiser | 1914 | stable since 1.2.48 | 9 x 4 in / 9 x 4 in | 60 / 14 | 3500 / 3500 | 27.0 / 27.0 | armour thinned to 24% |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## China
 
@@ -63,8 +65,10 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Hai Yung | Light cruiser | 1898 | stable since 1.2.53 | 3 x 6 in / 2 x 6 in | n/a / 100 | 2680 / 2680 | 19.5 / 19.5 | main battery 2 x 6 in instead of 3 x 6 in; armour thinned to 45% |
 | Ying Swei | Light cruiser | 1911 | stable since 1.2.53 | 2 x 6 in / 2 x 6 in | n/a / 103 | 2460 / 2415 | 20.0 / 20.0 | - |
 | Chao Ho | Light cruiser | 1912 | stable since 1.2.53 | 2 x 6 in / 2 x 6 in | n/a / 93 | 2725 / 2725 | 20.0 / 20.0 | armour thinned to 83% |
+| Carrier Mk1 | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 2 x 3.1 in / 30 x 3 in | n/a / 210 | 7720 / 8510 | 10.0 / 10.0 | main battery 30 x 3 in instead of 2 x 3.1 in |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## France
 
@@ -92,7 +96,9 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Danton | Battleship | 1911 | stable since 1.2.48 | 4 x 12 in / 4 x 12 in | 250 / 250 | 18754 / 18836 | 19.25 / 19.25 | - |
 | Edgar Quinet | Heavy/armoured cruiser | 1911 | stable since 1.2.53 | 14 x 8 in / 12 x 8 in | 150 / 140 | 14220 / 12942 | 23.0 / 23.0 | main battery 12 x 8 in instead of 14 x 8 in; armour thinned to 94% |
 | Courbet | Battleship | 1913 | stable since 1.2.48 | 12 x 12 in / 12 x 12 in | 250 / 250 | 23475 / 23475 | 21.0 / 21.0 | - |
+| Foudre | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 8 x 3.9 in / 23 x 3 in | n/a / 223 | 6090 / 9000 | 19.0 / 19.0 | 3 surplus gun mount(s) removed (carrier); main battery 23 x 3 in instead of 8 x 3.9 in |
 | Bretagne | Battleship | 1916 | stable since 1.2.48 | 10 x 13 in / 10 x 13 in | 270 / 270 | 23936 / 23936 | 20.0 / 20.0 | - |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 | Duguay-Trouin | Light cruiser | 1926 | stable since 1.2.53 | 8 x 6 in / 6 x 6 in | n/a / 130 | 7365 / 7365 | 30.0 / 30.0 | main battery 6 x 6 in instead of 8 x 6 in |
 | Duquesne | Heavy/armoured cruiser | 1929 | stable since 1.2.53 | 8 x 8 in / 8 x 8 in | n/a / 210 | 10160 / 10160 | 34.0 / 34.0 | - |
 | Suffren (1930) | Heavy/armoured cruiser | 1930 | stable since 1.2.53 | 8 x 8 in / 8 x 8 in | 50 / 50 | 10160 / 10160 | 32.0 / 32.0 | - |
@@ -101,7 +107,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Émile Bertin | Light cruiser | 1935 | stable since 1.2.75-beta.4 | 9 x 6 in / n/a | n/a | 5886 / n/a | 34.0 / n/a | built before the builder report was kept |
 | La Galissonnière | Light cruiser | 1936 | stable since 1.2.53 | 9 x 6 in / n/a | 105 / n/a | 7600 / n/a | 31.0 / n/a | built before the builder report was kept |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Germany
 
@@ -127,13 +133,16 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Derfflinger | Battlecruiser | 1914 | stable since 1.2.48 | 8 x 12 in / 9 x 12 in | 300 / 300 | 26600 / 27400 | 26.5 / 26.5 | main battery 9 x 12 in instead of 8 x 12 in |
 | Graudenz | Light cruiser | 1914 | stable since 1.2.53 | 12 x 4 in / 12 x 4 in | 60 / 68 | 4912 / 4912 | 27.5 / 27.5 | armour thinned to 94% |
 | König | Battleship | 1914 | stable since 1.2.48 | 10 x 12 in / n/a | 350 / n/a | 25796 / n/a | 21.0 / n/a | built before the builder report was kept |
+| Santa Elena | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 2 x 3.5 in / n/a | n/a | 13900 / n/a | 11.5 / n/a | built before the builder report was kept |
 | Mackensen | Battlecruiser | 1915 | stable since 1.2.48 | 8 x 14 in / 6 x 14 in | 300 / 282 | 31000 / 31000 | 28.0 / 28.0 | main battery 6 x 14 in instead of 8 x 14 in; armour thinned to 94% |
 | Ersatz Yorck (laid down) | Battlecruiser | 1916 | stable since 1.2.48 | 8 x 15 in / 8 x 15 in | 300 / 134 | 33500 / 33500 | 27.3 / 27.3 | armour thinned to 45% |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 | Emden | Light cruiser | 1925 | stable since 1.2.53 | 8 x 6 in / 8 x 6 in | 50 / 50 | 5400 / 5400 | 29.5 / 29.5 | - |
+| Carrier Mk3 | Heavy/armoured cruiser | 1927 | beta only (since 1.2.77-beta.238) | 8 x 6.1 in / n/a | 83 / n/a | 22146 / n/a | 21.5 / n/a | built before the builder report was kept |
 | M | Light cruiser | 1938 | stable since 1.2.53 | 8 x 6 in / 8 x 6 in | 51 / 51 | 8500 / 8500 | 35.5 / 35.5 | - |
 | Admiral Hipper | Heavy/armoured cruiser | 1939 | stable since 1.2.53 | 8 x 8 in / 9 x 8 in | 80 / 80 | 16170 / 16170 | 32.0 / 32.0 | main battery 9 x 8 in instead of 8 x 8 in |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Greece
 
@@ -142,7 +151,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Elli (ex-Fei Hung) | Light cruiser | 1914 | stable since 1.2.53 | 2 x 6 in / 2 x 6 in | n/a / 153 | 2600 / 2600 | 20.0 / 20.0 | - |
 | Vasilefs Konstantinos | Battleship | 1914 | stable since 1.2.48 | 10 x 13 in / 10 x 13 in | 250 / 250 | 25000 / 25000 | 20.0 / 20.0 | - |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Italy
 
@@ -153,7 +162,9 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Ammiraglio di Saint Bon | Battleship | 1901 | stable since 1.2.48 | 4 x 10 in / 4 x 10 in | 249 / 152 | 10082 / 10082 | 18.3 / 18.3 | armour thinned to 61% |
 | Regina Margherita | Battleship | 1904 | stable since 1.2.48 | 4 x 12 in / 4 x 12 in | 152 / 47 | 13215 / 13215 | 20.0 / 20.0 | armour thinned to 31% |
 | Libia | Light cruiser | 1913 | stable since 1.2.53 | 2 x 6 in / 2 x 6 in | n/a / 153 | 3820 / 3820 | 22.9 / 22.9 | armour thinned to 83% |
+| Carrier Mk1 | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 2 x 3.1 in / 3 x 3 in | n/a / 255 | 7720 / 8134 | 10.0 / 10.0 | main battery 3 x 3 in instead of 2 x 3.1 in |
 | Francesco Caracciolo | Battleship | 1914 | stable since 1.2.48 | 8 x 15 in / 6 x 15 in | 303 / 237 | 31400 / 31400 | 28.0 / 28.0 | main battery 6 x 15 in instead of 8 x 15 in; armour thinned to 78% |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 | Trento | Heavy/armoured cruiser | 1928 | stable since 1.2.53 | 8 x 8 in / 8 x 8 in | 70 / 70 | 10510 / 10781 | 31.0 / 31.0 | - |
 | Alberico da Barbiano | Light cruiser | 1931 | stable since 1.2.53 | 8 x 6 in / 8 x 6 in | 24 / 24 | 6570 / 6600 | 37.0 / 37.0 | - |
 | Zara | Heavy/armoured cruiser | 1931 | stable since 1.2.53 | 8 x 8 in / 8 x 8 in | 150 / 150 | 11712 / 11712 | 32.0 / 32.0 | - |
@@ -161,7 +172,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Raimondo Montecuccoli | Light cruiser | 1935 | stable since 1.2.53 | 8 x 6 in / 8 x 6 in | 60 / 60 | 7523 / 7523 | 37.0 / 37.0 | - |
 | Luigi di Savoia Duca degli Abruzzi | Light cruiser | 1937 | stable since 1.2.53 | 10 x 6 in / 9 x 6 in | 100 / 100 | 11350 / 11008 | 34.0 / 34.0 | main battery 9 x 6 in instead of 10 x 6 in |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Japan
 
@@ -179,15 +190,17 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Katori (1906) | Battleship | 1906 | stable since 1.2.53 | 4 x 12 in / 4 x 12 in | 229 / 229 | 16383 / 16504 | 18.0 / 18.0 | - |
 | Tone (1910) | Light cruiser | 1910 | stable since 1.2.53 | 2 x 6 in / 2 x 6 in | n/a / 145 | 4113 / 4113 | 23.0 / 23.0 | armour thinned to 20% |
 | Kongo | Battlecruiser | 1913 | stable since 1.2.53 | 8 x 14 in / 8 x 14 in | 203 / 203 | 26952 / 26952 | 27.5 / 27.5 | - |
+| Wakamiya | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 2 x 3.1 in / 2 x 6 in | n/a / 225 | 7720 / 8681 | 10.0 / 10.0 | main battery 2 x 6 in instead of 2 x 3.1 in |
 | Amagi | Battlecruiser | 1920 | stable since 1.2.53 | 10 x 16 in / 10 x 16 in | 250 / 250 | 40566 / 40566 | 30.0 / 30.0 | - |
 | Kuma | Light cruiser | 1920 | stable since 1.2.53 | 7 x 6 in / 7 x 6 in | 60 / 60 | 5500 / 5289 | 36.0 / 36.0 | - |
 | Tosa | Battleship | 1920 | stable since 1.2.53 | 10 x 16 in / 10 x 16 in | 280 / 171 | 39300 / 36924 | 26.5 / 26.5 | armour thinned to 61% |
+| Hosho | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5.5 in / n/a | n/a | 7470 / n/a | 25.0 / n/a | built before the builder report was kept |
 | Yubari | Light cruiser | 1923 | stable since 1.2.53 | 6 x 6 in / 6 x 6 in | 38 / 38 | 3560 / 4100 | 34.8 / 34.8 | - |
 | Mogami | Light cruiser | 1935 | stable since 1.2.53 | 15 x 6 in / 15 x 6 in | 140 / 140 | 8500 / 9000 | 37.0 / 37.0 | - |
 | Tone (1938) | Heavy/armoured cruiser | 1938 | stable since 1.2.53 | 8 x 8 in / 8 x 8 in | 145 / 153 | 11213 / 11875 | 35.0 / 35.0 | armour thinned to 94% |
 | Agano | Light cruiser | 1942 | stable since 1.2.53 | 6 x 6 in / 6 x 6 in | 60 / 37 | 6652 / 7046 | 35.0 / 35.0 | armour thinned to 61% |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Netherlands
 
@@ -196,7 +209,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Holland | Light cruiser | 1898 | stable since 1.2.53 | 2 x 6 in / 2 x 6 in | n/a / 100 | 3970 / 3970 | 20.0 / 20.0 | armour thinned to 94% |
 | Java | Light cruiser | 1925 | stable since 1.2.53 | 10 x 6 in / 8 x 6 in | 75 / 62 | 6670 / 6670 | 30.0 / 30.0 | main battery 8 x 6 in instead of 10 x 6 in; armour thinned to 83% |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Portugal
 
@@ -206,7 +219,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Dom Carlos I (Cândido Reis 1910 | Light cruiser | 1898 | stable since 1.2.53 | 4 x 6 in / n/a | n/a | 4186 / n/a | 22.0 / n/a | built before the builder report was kept |
 | São Gabriel | Light cruiser | 1899 | stable since 1.2.53 | 2 x 6 in / n/a | n/a | 1771 / n/a | 17.5 / n/a | built before the builder report was kept |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Russia
 
@@ -226,8 +239,9 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Borodino | Battleship | 1904 | stable since 1.2.75-beta.4 | 4 x 12 in / 4 x 12 in | 194 / 194 | 14415 / 15502 | 18.0 / 18.0 | - |
 | Gangut (Oktyabrskaya Revolyutsiya) | Battleship | 1914 | stable since 1.2.75-beta.4 | 12 x 12 in / 12 x 12 in | 225 / 225 | 24400 / 24400 | 24.1 / 24.1 | - |
 | Imperatritsa Mariya | Battleship | 1915 | stable since 1.2.75-beta.4 | 12 x 12 in / 12 x 12 in | 263 / 263 | 23413 / 23413 | 21.0 / 21.0 | - |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Scandinavia
 
@@ -237,7 +251,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Viking | Light cruiser | 1891 | stable since 1.2.75-beta.4 | 2 x 6 in / 2 x 6 in | n/a / 55 | 1120 / 1120 | 15.0 / 15.0 | - |
 | Frithjof | Light cruiser | 1896 | stable since 1.2.75-beta.4 | 2 x 5 in / 2 x 5 in | n/a / 68 | 1360 / 1360 | 15.0 / 15.0 | - |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Spain
 
@@ -246,10 +260,11 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Emperador Carlos V | Heavy/armoured cruiser | 1897 | stable since 1.2.75-beta.4 | 2 x 11 in / 2 x 11 in | 50 / 27 | 9090 / 9090 | 20.0 / 20.0 | armour thinned to 54% |
 | Princesa de Asturias | Heavy/armoured cruiser | 1903 | stable since 1.2.75-beta.4 | 2 x 9 in / 2 x 9 in | 300 / 126 | 6888 / 7500 | 20.0 / 20.0 | armour thinned to 42% |
 | España | Battleship | 1913 | stable since 1.2.75-beta.4 | 8 x 12 in / n/a | 203 / n/a | 16450 / n/a | 19.5 / n/a | built before the builder report was kept |
+| Carrier Mk2 | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
 | Méndez Núñez | Light cruiser | 1924 | stable since 1.2.75-beta.4 | 6 x 6 in / n/a | 76 / n/a | 4780 / n/a | 29.0 / n/a | built before the builder report was kept |
 | Canarias | Heavy/armoured cruiser | 1936 | stable since 1.2.75-beta.4 | 8 x 8 in / 8 x 8 in | 51 / 51 | 10670 / 12001 | 33.0 / 33.0 | - |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## United Kingdom
 
@@ -283,11 +298,13 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Lion (1912) | Battlecruiser | 1912 | stable since 1.2.48 | 8 x 14 in / 6 x 14 in | 229 / 229 | 30820 / 27869 | 27.5 / 27.5 | main battery 6 x 14 in instead of 8 x 14 in |
 | HMAS Australia | Battlecruiser | 1913 | stable since 1.2.48 | 8 x 12 in / 8 x 12 in | 152 / 152 | 22490 / 19578 | 25.0 / 25.0 | - |
 | Queen Mary | Battlecruiser | 1913 | stable since 1.2.48 | 8 x 14 in / 8 x 14 in | 229 / 229 | 31650 / 31650 | 28.0 / 28.0 | - |
+| Ark Royal 1914 | Heavy/armoured cruiser | 1914 | beta only (since 1.2.77-beta.238) | 4 x 3 in / 4 x 6 in | n/a / 153 | 7080 / 9770 | 11.0 / 11.0 | main battery 4 x 6 in instead of 4 x 3 in |
 | Iron Duke | Battleship | 1914 | stable since 1.2.48 | 10 x 14 in / n/a | 305 / n/a | 29500 / n/a | 21.25 / n/a | built before the builder report was kept |
 | Queen Elizabeth | Battleship | 1914 | stable since 1.2.48 | 8 x 15 in / 8 x 15 in | 330 / 228 | 33260 / 33260 | 24.0 / 24.0 | armour thinned to 69% |
 | Canada (ex-Almirante Latorre) | Battleship | 1915 | stable since 1.2.48 | 10 x 14 in / 10 x 14 in | 229 / 229 | 28100 / 28100 | 22.75 / 22.75 | - |
 | Courageous | Battlecruiser | 1916 | stable since 1.2.48 | 4 x 15 in / 4 x 15 in | 76 / 76 | 22560 / 21000 | 32.0 / 32.0 | - |
 | Revenge | Battleship | 1916 | stable since 1.2.48 | 8 x 15 in / 6 x 15 in | 330 / 330 | 32820 / 30900 | 21.0 / 21.0 | main battery 6 x 15 in instead of 8 x 15 in |
+| Argus | Heavy/armoured cruiser | 1918 | beta only (since 1.2.77-beta.238) | 6 x 4 in / n/a | n/a | 14450 / n/a | 20.0 / n/a | built before the builder report was kept |
 | Cairo | Light cruiser | 1918 | stable since 1.2.53 | 5 x 6 in / 5 x 6 in | 76 / 44 | 4290 / 4285 | 29.0 / 29.0 | armour thinned to 57% |
 | Berwick | Heavy/armoured cruiser | 1928 | stable since 1.2.53 | 8 x 8 in / 6 x 8 in | 114 / 114 | 10400 / 10400 | 31.5 / 31.5 | main battery 6 x 8 in instead of 8 x 8 in |
 | Norfolk | Heavy/armoured cruiser | 1930 | stable since 1.2.53 | 8 x 8 in / 6 x 8 in | 89 / 89 | 10400 / 10400 | 32.25 / 32.25 | main battery 6 x 8 in instead of 8 x 8 in |
@@ -297,7 +314,7 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Bellona | Light cruiser | 1943 | stable since 1.2.53 | 8 x 5 in / 8 x 5 in | 76 / 76 | 5950 / 6978 | 32.25 / 32.25 | - |
 | Vanguard | Battleship | 1946 | stable since 1.2.48 | 8 x 15 in / 8 x 15 in | 356 / 356 | 44500 / 44878 | 30.0 / 30.0 | - |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## United States
 
@@ -312,15 +329,17 @@ _Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 202
 | Tennessee (Memphis) | Heavy/armoured cruiser | 1906 | stable since 1.2.75-beta.4 | 4 x 10 in / 4 x 10 in | 127 / 112 | 14500 / 12614 | 22.0 / 22.0 | armour thinned to 88% |
 | Chester | Light cruiser | 1908 | stable since 1.2.75-beta.4 | 2 x 5 in / 2 x 5 in | 51 / 51 | 3750 / 3330 | 24.0 / 24.0 | - |
 | Mississippi (BB-23) | Battleship | 1908 | stable since 1.2.75-beta.4 | 4 x 12 in / 4 x 12 in | 229 / 229 | 13000 / 13000 | 17.0 / 17.0 | - |
+| Langley | Heavy/armoured cruiser | 1922 | beta only (since 1.2.77-beta.238) | 4 x 5 in / n/a | n/a | 0 / n/a | 14.0 / n/a | built before the builder report was kept |
+| Lexington | Heavy/armoured cruiser | 1927 | beta only (since 1.2.77-beta.238) | 8 x 8 in / n/a | 178 / n/a | 36000 / n/a | 34.5 / n/a | built before the builder report was kept |
 | Northampton | Heavy/armoured cruiser | 1930 | stable since 1.2.75-beta.4 | 9 x 8 in / 9 x 8 in | 95 / 140 | 9050 / 10789 | 32.5 / 32.5 | armour thinned to 88% |
 | North Carolina (BB-55) | Battleship | 1941 | stable since 1.2.75-beta.4 | 9 x 16 in / 9 x 16 in | 305 / 269 | 36600 / 36600 | 28.0 / 28.0 | armour thinned to 88% |
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
 
 ## Not in the pack yet
 
 - 101 classes were built by the game but are not in the pack; 64 of them because the game could not give them the historical main battery (number of guns or calibre). Since 1.2.75-beta.4 I add a class only with its historical main battery.
-- 141 classes could not be built within the game's limits yet (no hull or parts that take the historical layout, or too heavy even with the thinnest armour). The builder keeps trying them as the hull and part data improve.
+- 143 classes could not be built within the game's limits yet (no hull or parts that take the historical layout, or too heavy even with the thinnest armour). The builder keeps trying them as the hull and part data improve.
 - Destroyers, torpedo boats, carriers and submarines are not in the pack yet.
 
-_Reference: Iron Admiral 1.2.77-beta.238 (DIP_GG_Fixes 1.11.837), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
+_Reference: Iron Admiral 1.2.77-beta.239 (DIP_GG_Fixes 1.11.839), 8 November 2026; stable line 1.2.76. Historical data: [data/historical](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/data/historical) (sources listed there)._
