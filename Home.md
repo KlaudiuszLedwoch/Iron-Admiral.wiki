@@ -1,6 +1,6 @@
 # Iron Admiral — DIP The Great Game Extended
 
-_Wiki as of 9 November 2026. Stable line: **Iron Admiral 1.2.77.5**. Beta line: **1.2.78-beta.21**._
+_Wiki as of 9 November 2026. Stable line: **Iron Admiral 1.2.77.5**. Beta line: **1.2.78-beta.22**._
 
 _Reference: Iron Admiral 1.2.78-beta.20 (DIP_GG_Fixes 1.11.879) / stable 1.2.77.5, 9 November 2026._
 
