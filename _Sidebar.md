@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.5 / beta 1.2.78-beta.25
+stable 1.2.77.5 / beta 1.2.78-beta.26
 
 **Start**
 - [Home](Home)
