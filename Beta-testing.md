@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.260 (DIP_GG_Fixes 1.11.930) / stable 1.2.77.5, 9 November 2026._
 
-_Current beta: **1.2.78-beta.58** (10 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.59** (10 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -523,6 +523,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.56 | The enemy carrier is the main target (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.57 | Automated battle tests with named designs (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.58 | Peace offer waits for the end of loading (#295) (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.59 | 15in/42 velocity, submarines in battle (test, off) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
