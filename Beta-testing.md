@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.260 (DIP_GG_Fixes 1.11.920) / stable 1.2.77.5, 9 November 2026._
 
-_Current beta: **1.2.78-beta.49** (10 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.50** (10 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -514,6 +514,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.47 | Carrier outlines, carriers in intelligence (#292) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.48 | Ai nation with no fleet builds again (#289) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.49 | Fighters search wider, escort stays with its wave, looser formation (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.50 | Fighters shoot down attackers, no more "0 mm shell" (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
