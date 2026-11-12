@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.78-beta.161 (DIP_GG_Fixes 1.11.1039) / stable 1.2.77.8, 10 November 2026._
 
-_Current beta: **1.2.78-beta.161** (13 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.162** (13 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -626,6 +626,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.159 | Submarines step 2: your design gives the numbers (experimental) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.160 | Submarine design can be saved (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.161 | Submarine: underwater tubes count as torpedo launchers (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.162 | Submarine design numbers behind their own switch (off) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
