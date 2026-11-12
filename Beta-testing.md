@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.78-beta.146 (DIP_GG_Fixes 1.11.1024) / stable 1.2.77.8, 10 November 2026._
 
-_Current beta: **1.2.78-beta.146** (12 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.147** (12 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -611,6 +611,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.144 | Carrier island with its funnel (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.145 | Carrier designer: only carrier parts, island placeable in refit (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.146 | Aircraft: falling bombs and torpedoes, longer low run, german and italian types (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.147 | Carrier models split into hull and island, german aircraft models (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
