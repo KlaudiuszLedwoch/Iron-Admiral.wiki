@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.77-beta.260 (DIP_GG_Fixes 1.11.1003) / stable 1.2.77.8, 10 November 2026._
 
-_Current beta: **1.2.78-beta.130** (12 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.131** (12 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -595,6 +595,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.128 | Carrier aircraft no longer hang astern before take-off (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.129 | Base game gun models (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.130 | Fleet orders no longer vanish after one turn (#327) (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.131 | Space pauses the battle, auto-resolve win chance (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
