@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.78-beta.234 (DIP_GG_Fixes 1.11.1117) / stable 1.2.77.8, 10 November 2026._
 
-_Current beta: **1.2.78-beta.234** (15 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.235** (15 November 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -699,6 +699,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.232 | Ai design tech check (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.233 | Battle weather (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.234 | Ai designs on own hulls (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.235 | Ai designs on own hulls (2) (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
