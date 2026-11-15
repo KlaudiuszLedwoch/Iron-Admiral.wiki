@@ -1,6 +1,6 @@
 # Changes of 5 November 2026
 
-_Reference: Iron Admiral 1.2.78-beta.20 (DIP_GG_Fixes 1.11.879) / stable 1.2.77.5, 9 November 2026. Historical page: it covers 1.2.77 betas 93 to 169 (DIP_GG_Fixes up to 1.11.753) - 77 betas released on one day._
+_Reference: Iron Admiral 1.2.78-beta.263 (DIP_GG_Fixes 1.11.1163) / stable 1.2.77.9, 15 November 2026._GG_Fixes up to 1.11.753) - 77 betas released on one day._
 
 Most of these betas are small: I release a fix as soon as it is ready, often several within an hour. This page groups the day's changes by what you meet in the game, newest state first. The beta number after each point tells you where it came in; the full text of every beta is in the [Changelog EN](Changelog-EN).
 

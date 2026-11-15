@@ -1,4 +1,6 @@
-# Naval aviation (beta 1.2.76)
+# Naval aviation
+
+_Reference: Iron Admiral 1.2.78-beta.263 (DIP_GG_Fixes 1.11.1163) / stable 1.2.77.9, 15 November 2026._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -48,9 +50,18 @@ Naval aviation has a budget of its own - the fourth slider in the game's **Finan
 - The AI spends by doctrine: Japan 150%, USA 130%, Britain 100%, Italy 90%, France 80%, Germany 70%, the others 80%.
 - Switches: *NavalAviationBudget* (#214), *NavalAviationBudgetStep* (#215, 10 points a month), *NavalAviationBudgetPool* (#216), *NavalAviationBudgetAi* (#217).
 
-## Carriers as ships (planned)
+## Carriers as ships
 
-Today the carrier sails "beyond the horizon": a fleet has one with a chance that grows with the carrier technology, and it cannot be hit. The plan ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues/104)) is to build carriers as real ships - **floating air bases** with an air support radius around them on the campaign map, in the battle when their own task force is caught, and sinkable with their aircraft. It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
+Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues/104) - building carriers as real, sinkable ships) the carrier is a ship of your fleet, not a ship "beyond the horizon".
+
+- **Designer:** carrier hulls of their own ship type (CV), drawn with a carrier model that follows the year of the design. Ready historical carrier designs per nation and era, 1914 onwards, each with the air group of its period.
+- **Cost:** a carrier costs three times as much to build and five times as much to keep as a surface ship of its size - the air group, its crews and fuel are part of the bill.
+- **Campaign:** a carrier at sea supports battles of its own forces within its strike radius and reports enemy forces around it. A carrier strike from the campaign map is a battle of its own: it has to be fought or auto-resolved before End Turn, and an auto-resolved strike damages the target ships and costs aircraft just like a fought one.
+- **Battle:** a carrier keeps beyond the enemy's gun range and flies off its air group in waves. A carrier sunk, burning out or surrendered flies off no more waves. A hit in the hangar while aircraft are being prepared is worse the more aircraft and fuel are aboard.
+- **Aircraft losses:** aircraft shot down are lost from the air group and replaced over the following months.
+- **AI:** nations that cannot build carriers yet order them from friendly nations that can.
+
+It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
 
 ## Screenshots
 
