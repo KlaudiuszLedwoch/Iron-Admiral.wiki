@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.9 / beta 1.2.78-beta.263
+stable 1.2.77.9 / beta 1.2.78-beta.264
 
 **Start**
 - [Home](Home)
@@ -74,7 +74,7 @@ stable 1.2.77.9 / beta 1.2.78-beta.263
   - [Spotting aircraft](Naval-aviation#spotting-aircraft)
   - [Air strikes in the campaign](Naval-aviation#air-strikes-in-the-campaign)
   - [Budget and number of aircraft (beta.108)](Naval-aviation#budget-and-number-of-aircraft-beta108)
-  - [Carriers as ships (planned)](Naval-aviation#carriers-as-ships-planned)
+  - [Carriers as ships](Naval-aviation#carriers-as-ships)
   - [Screenshots](Naval-aviation#screenshots)
   - [Switches](Naval-aviation#switches)
 - [Penetration table](Penetration-table)
@@ -141,9 +141,8 @@ stable 1.2.77.9 / beta 1.2.78-beta.263
   - [Sources](Differences-from-SMS#sources)
 - [Development plan](Development-plan)
   - [The rule behind the historical overhaul](Development-plan#the-rule-behind-the-historical-overhaul)
-  - [Done and in the stable line (1.2.74)](Development-plan#done-and-in-the-stable-line-1274)
-  - [In the beta now (1.2.75 line)](Development-plan#in-the-beta-now-1275-line)
-  - [Next](Development-plan#next)
+  - [In the beta now (1.2.78 line)](Development-plan#in-the-beta-now-1278-line)
+  - [Next, in this order](Development-plan#next-in-this-order)
   - [Later](Development-plan#later)
   - [How the plan is tested](Development-plan#how-the-plan-is-tested)
 - [Changelog EN](Changelog-EN)
