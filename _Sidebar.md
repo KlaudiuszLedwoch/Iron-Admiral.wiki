@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.9 / beta 1.2.78-beta.301
+stable 1.2.77.9 / beta 1.2.78-beta.302
 
 **Start**
 - [Home](Home)
@@ -44,6 +44,7 @@ stable 1.2.77.9 / beta 1.2.78-beta.301
   - [15. War and peace, invasions and torpedoes (1.2.77 betas)](Campaign-guide#15-war-and-peace-invasions-and-torpedoes-1277-betas)
   - [16. Economy, armies, nations and fleets (1.2.77 betas 34-78)](Campaign-guide#16-economy-armies-nations-and-fleets-1277-betas-34-78)
   - [17. Carrier aviation (1.2.78 betas)](Campaign-guide#17-carrier-aviation-1278-betas)
+  - [18. Battle weather](Campaign-guide#18-battle-weather)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
