@@ -9,13 +9,15 @@ Downloads: [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mo
 ## A. One-click install (recommended)
 
 1. Download Iron_Admiral_<version>_Nexus.zip from [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) or [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases).
-2. Extract the zip anywhere (not into the game folder).
+2. Extract the zip anywhere (not into the game folder). **Install.bat is only in the _Nexus.zip** (not in _Mods_only.zip), and after extracting it sits one folder down: Iron_Admiral_<version>_Nexus\Install.bat.
 3. Close the game.
 4. Double-click **Install.bat**. It runs installer\Install.ps1, a plain-text PowerShell script you can read first. No exe. The script:
    - finds the game through Steam (or asks for the folder);
    - moves the current Mods folder (and MelonLoader, if it is not 0.6.6) to <game folder>\Iron_Admiral_backup\<date>\;
    - downloads the official MelonLoader.x64.zip v0.6.6 from the [LavaGang GitHub release](https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.6) when 0.6.6 is not already installed, verifies its SHA-256 and aborts on a mismatch;
    - installs MelonLoader and the mod files.
+
+   A black console window shows the progress; wait until it says it is done and press a key. **Do not click inside the window while it works**: a click switches it to text selection, the title then starts with *Select* (in other languages e.g. *Wybierz*, *Auswählen*) and the installer stops and waits. If that happened, click into the window once and press **Esc** (or Enter) - *Select* disappears from the title and the installer goes on. If it asks for the game folder: Steam > right-click the game > *Manage* > *Browse local files*, copy the path from the address bar and paste it. If it stops with an error, send a screenshot of the window on [Discord](https://discord.gg/EgKHjQ5DB).
 5. Start the game. The first launch after installing MelonLoader takes a few minutes and needs internet access (MelonLoader generates the game's support files). A console window appears next to the game; this is normal.
 6. Start a **new campaign**. Province owners and other starting data apply to new campaigns only; older saves may load but are not supported. To bring an existing save over, use the save-conversion tool in the F10 panel.
 
