@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.382
+stable 1.2.77.10 / beta 1.2.78-beta.383
 
 **Start**
 - [Home](Home)
@@ -134,6 +134,11 @@ stable 1.2.77.10 / beta 1.2.78-beta.382
   - [Ship weights and designs](Differences-from-DIP#ship-weights-and-designs)
   - [AI and orders in battle](Differences-from-DIP#ai-and-orders-in-battle)
   - [Campaign, economy and politics](Differences-from-DIP#campaign-economy-and-politics)
+  - [Naval aviation](Differences-from-DIP#naval-aviation)
+  - [Submarines and mines](Differences-from-DIP#submarines-and-mines)
+  - [Armour and survivability](Differences-from-DIP#armour-and-survivability)
+  - [Battle presentation and weather](Differences-from-DIP#battle-presentation-and-weather)
+  - [Campaign additions in the beta](Differences-from-DIP#campaign-additions-in-the-beta)
   - [Sources](Differences-from-DIP#sources)
 - [Differences from SMS](Differences-from-SMS)
   - [Ship design](Differences-from-SMS#ship-design)
