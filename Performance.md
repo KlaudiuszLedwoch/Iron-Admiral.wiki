@@ -26,7 +26,16 @@ No single effect dominates any more. Beta 415 also fixed a wake that kept piling
 
 ## Mod settings (F10)
 
-- **AdaptiveQuality (#328)** - when the frame rate falls below the floor (default 30 fps, 45 recommended) the mod lowers the game's quality step by step and then switches its own effects off (hull foam, wake, mist, fire glow and others); above the upper value (60 fps) they come back. As the last steps it draws the 3D scene at a lower resolution (1920x1080, then 1280x720) - the order tiles, cards, labels and windows of the mod are drawn on top at full resolution and stay sharp. A step that gives no frames (the processor is the limit) is skipped. Everything returns when the battle ends.
+- **AdaptiveQuality (#328)** - when the frame rate stays below the floor for 3 s (default 30 fps, 45 recommended) the picture steps down one level:
+  1. lighter mod effects (fewer flak and smoke puffs, no steel sheen)
+  2. mod effects off (hull foam, wake, mist, fire glow and others)
+  3. shadows at half distance
+  4. no shadows
+  5. less detail far away, no anti-aliasing
+  6. the 3D scene drawn at 1920x1080
+  7. the 3D scene drawn at 1280x720
+
+  The order tiles, squadron cards, labels and windows of the mod are drawn on top at full resolution and stay sharp. Above the upper value (60 fps) for 12 s it steps back up. A step that gives no frames is skipped (resolution steps when the processor is the limit, effect steps when the graphics card is). Everything returns when the battle ends.
 - Independent of the frame rate, the mod's sea effects are dropped when the camera is far from the ships: some from 1.5 km, the rest from 4 km.
 - The frame counter (**FpsCounter**) shows next to the number whether the processor (CPU limit) or the graphics card (GPU limit) holds the frame rate back.
 - Short of frames in a large battle: **VisualHullFoam** and **VisualWake** off give the most.
