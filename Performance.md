@@ -12,7 +12,7 @@ The same battle of 6 ships at 3840x2160, each group of Iron Admiral effects swit
 | sea (haze, foam, mist, lightning, weather) | 37-38 |
 | hull (steel, rust, ship and camera rock, deck over water) | 37 |
 | long wake | 30-38 |
-| foam along the hull | 32-36 (14-22 before beta 415) |
+| foam along the hull | 32-36 |
 | side spray and bow slam | 30-36 |
 | fire glow and debris | 43-48 |
 
