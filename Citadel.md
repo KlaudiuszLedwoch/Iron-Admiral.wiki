@@ -13,7 +13,7 @@ The citadel is where your main belt reaches - not a fixed part of the hull. A hu
 ## How shells get in - penetration
 
 Every hit is computed from the gun: historical shell weight and muzzle velocity by calibre and gun generation, range, angle of fall and the angle to the plate, and the armour quality. A shell that defeats the belt and the deck behind it enters the citadel; one that does not stays in the end or on the plate.
-- Inner belt and deck layers: the game counts an inner layer as 2.2x (first) or 3x (second) thicker. The test switch ArmorLayersPhysics (#417, off) replaces that by the stack itself: plates in layers resist less than one solid plate of the same total (de Marre rule), but a front plate of at least 0.08 of the shell calibre strips the cap of an AP shell, and the plate behind then resists 15 % better (ArmorLayersDecap, #418). At 45 deg and more the front plate turns the shell; a front plate of 0.25-0.75 calibre can also damage it.
+- Inner belt and deck layers: the game counts an inner layer as 2.2x (first) or 3x (second) thicker. ArmorLayersPhysics (#417, on) replaces that by the stack itself: plates in layers resist less than one solid plate of the same total (de Marre rule), but a front plate of at least 0.08 of the shell calibre strips the cap of an AP shell, and the plate behind then resists 15 % better (ArmorLayersDecap, #418). At 45 deg and more the front plate turns the shell; a front plate of 0.25-0.75 calibre can also damage it.
 - Fuze: a shell whose fuze delay runs out in the space between the belt and the inner layer bursts there, before the inner plate.
 
 ## Reserve of buoyancy
