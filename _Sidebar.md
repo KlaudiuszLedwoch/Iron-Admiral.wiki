@@ -177,6 +177,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.417
   - [Windows and settings](Changes-5-November-2026#windows-and-settings)
   - [Updates](Changes-5-November-2026#updates)
   - [Tried and withdrawn](Changes-5-November-2026#tried-and-withdrawn)
+- [How a shell finds its way into a ship](Hit-model)
 - [Citadel: armour, buoyancy and bulkheads](Citadel)
   - [What the citadel is](Citadel#what-the-citadel-is)
   - [Where the citadel is (designer)](Citadel#where-the-citadel-is-designer)
