@@ -13,6 +13,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.415
   - [D. Updating](Installation#d-updating)
   - [E. Uninstall](Installation#e-uninstall)
   - [F. Troubleshooting](Installation#f-troubleshooting)
+- [Frame rate - what costs what](Performance)
 - [Reporting problems](Reporting-problems)
   - [1. Create the report](Reporting-problems#1-create-the-report)
   - [2. Add it on GitHub](Reporting-problems#2-add-it-on-github)
