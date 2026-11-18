@@ -1,6 +1,6 @@
 # Frame rate - what costs what
 
-_Reference: Iron Admiral 1.2.78-beta.415, 18 November 2026. The same text is in the game's Help (Esc -> Help -> Iron Admiral - new mechanics -> Frame rate)._
+_Reference: Iron Admiral 1.2.78-beta.419, 18 November 2026. The same text is in the game's Help (Esc -> Help -> Iron Admiral - new mechanics -> Frame rate)._
 
 ## Measured cost of the mod's effects
 
