@@ -16,7 +16,7 @@ The same battle of 6 ships at 3840x2160, each group of Iron Admiral effects swit
 | side spray and bow slam | 30-36 |
 | fire glow and debris | 43-48 |
 
-No single effect dominates any more. Beta 415 also fixed a wake that kept piling up during a battle and slowed the campaign map afterwards.
+No single effect dominates any more.
 
 ## Game settings that help
 
