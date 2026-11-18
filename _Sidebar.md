@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.417
+stable 1.2.77.10 / beta 1.2.78-beta.418
 
 **Start**
 - [Home](Home)
@@ -177,7 +177,6 @@ stable 1.2.77.10 / beta 1.2.78-beta.417
   - [Windows and settings](Changes-5-November-2026#windows-and-settings)
   - [Updates](Changes-5-November-2026#updates)
   - [Tried and withdrawn](Changes-5-November-2026#tried-and-withdrawn)
-- [How a shell finds its way into a ship](Hit-model)
 - [Citadel: armour, buoyancy and bulkheads](Citadel)
   - [What the citadel is](Citadel#what-the-citadel-is)
   - [Where the citadel is (designer)](Citadel#where-the-citadel-is-designer)
@@ -192,6 +191,13 @@ stable 1.2.77.10 / beta 1.2.78-beta.417
   - [Best of each type](Design-ranking#best-of-each-type)
   - [Most ships lost](Design-ranking#most-ships-lost)
   - [How to get your design here](Design-ranking#how-to-get-your-design-here)
+- [How a shell finds its way into a ship](Hit-model)
+  - [The gun](Hit-model#the-gun)
+  - [The flight](Hit-model#the-flight)
+  - [The impact](Hit-model#the-impact)
+  - [The citadel](Hit-model#the-citadel)
+  - [After the hit](Hit-model#after-the-hit)
+  - [For everyone](Hit-model#for-everyone)
 - [Frame rate - what costs what](Performance)
   - [Measured cost of the mod's effects](Performance#measured-cost-of-the-mods-effects)
   - [Game settings that help](Performance#game-settings-that-help)
