@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.415
+stable 1.2.77.10 / beta 1.2.78-beta.416
 
 **Start**
 - [Home](Home)
@@ -13,7 +13,6 @@ stable 1.2.77.10 / beta 1.2.78-beta.415
   - [D. Updating](Installation#d-updating)
   - [E. Uninstall](Installation#e-uninstall)
   - [F. Troubleshooting](Installation#f-troubleshooting)
-- [Frame rate - what costs what](Performance)
 - [Reporting problems](Reporting-problems)
   - [1. Create the report](Reporting-problems#1-create-the-report)
   - [2. Add it on GitHub](Reporting-problems#2-add-it-on-github)
@@ -178,11 +177,24 @@ stable 1.2.77.10 / beta 1.2.78-beta.415
   - [Windows and settings](Changes-5-November-2026#windows-and-settings)
   - [Updates](Changes-5-November-2026#updates)
   - [Tried and withdrawn](Changes-5-November-2026#tried-and-withdrawn)
+- [Citadel: armour, buoyancy and bulkheads](Citadel)
+  - [What the citadel is](Citadel#what-the-citadel-is)
+  - [Where the citadel is (designer)](Citadel#where-the-citadel-is-designer)
+  - [How shells get in - penetration](Citadel#how-shells-get-in---penetration)
+  - [Reserve of buoyancy](Citadel#reserve-of-buoyancy)
+  - [Transverse bulkheads](Citadel#transverse-bulkheads)
+  - [Longitudinal bulkheads - list and capsizing](Citadel#longitudinal-bulkheads---list-and-capsizing)
+  - [What this means for designs](Citadel#what-this-means-for-designs)
+  - [Assumptions](Citadel#assumptions)
 - [Design ranking](Design-ranking)
   - [In numbers](Design-ranking#in-numbers)
   - [Best of each type](Design-ranking#best-of-each-type)
   - [Most ships lost](Design-ranking#most-ships-lost)
   - [How to get your design here](Design-ranking#how-to-get-your-design-here)
+- [Frame rate - what costs what](Performance)
+  - [Measured cost of the mod's effects](Performance#measured-cost-of-the-mods-effects)
+  - [Game settings that help](Performance#game-settings-that-help)
+  - [Mod settings (F10)](Performance#mod-settings-f10)
 - [Videos](Videos)
   - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
   - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
