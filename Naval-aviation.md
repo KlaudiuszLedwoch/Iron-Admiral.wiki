@@ -1,6 +1,6 @@
 # Naval aviation
 
-_Reference: Iron Admiral 1.2.78-beta.263 (DIP_GG_Fixes 1.11.1163) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.420 (DIP_GG_Fixes 1.11.1409) / stable 1.2.77.9, 19 November 2026._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -38,6 +38,12 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 
 ![A target under attack](images/naval-aviation-shore-wave-run-in.jpg)
 *A battleship under attack by a shore-based wave.*
+
+## Aircraft and anti-aircraft fire in battle
+
+- **National aircraft:** each nation flies its own fighters, dive bombers and torpedo bombers of the year. Where no model of the exact type exists yet, the battle shows the nearest model of the same role and era, painted in the nation's colours under its markings.
+- **Squadron cards:** your squadrons appear as cards above the bottom bar (Strike, Return, choose the target); enemy squadrons in the air are shown as icons.
+- **Anti-aircraft fire:** every ship defends itself with its own anti-aircraft guns. More and newer AA mounts shoot down more aircraft; a ship stripped of its AA by gunfire is easier prey.
 
 ## Budget and number of aircraft (beta.108)
 
