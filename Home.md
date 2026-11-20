@@ -20,6 +20,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 - **[Changes of 5 November 2026](Changes-5-November-2026)** - the 77 betas of one day (93-169) grouped by what you meet in the game: flak by calibre, ships under air attack, the compact battle panel, historical growth, conquests that pay, shared designs with their designers.
 - **[Shared designs exchange](Shared-designs)** - how players' designs and their battle records reach every player: better designs, faster turns, your name on your design.
 - **[Design ranking](Design-ranking)** - the ten best designs by battle record, with their designers' names, and the exchange in numbers.
+- **[ReShade guide](ReShade-guide)** - which ReShade effects the mod already does itself, which ones still add something, depth settings for UAD and a tested preset.
 - **[Changelog EN](Changelog-EN)** / **[PL](Changelog-PL)**, **[Licence](Licence)**, **[Help wanted](Help-wanted)**.
 
 ## Downloads and links

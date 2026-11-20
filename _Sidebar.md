@@ -205,6 +205,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.440
   - [Measured cost of the mod's effects](Performance#measured-cost-of-the-mods-effects)
   - [Game settings that help](Performance#game-settings-that-help)
   - [Mod settings (F10)](Performance#mod-settings-f10)
+- [ReShade guide](ReShade-guide)
 - [Videos](Videos)
   - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
   - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
