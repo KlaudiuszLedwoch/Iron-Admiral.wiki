@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.438
+stable 1.2.77.10 / beta 1.2.78-beta.439
 
 **Start**
 - [Home](Home)
@@ -76,6 +76,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.438
   - [Spotting aircraft](Naval-aviation#spotting-aircraft)
   - [Air strikes in the campaign](Naval-aviation#air-strikes-in-the-campaign)
   - [Aircraft and anti-aircraft fire in battle](Naval-aviation#aircraft-and-anti-aircraft-fire-in-battle)
+  - [Pilots, training and aces (beta.439)](Naval-aviation#pilots-training-and-aces-beta439)
   - [Budget and number of aircraft (beta.108)](Naval-aviation#budget-and-number-of-aircraft-beta108)
   - [Carriers as ships](Naval-aviation#carriers-as-ships)
   - [Screenshots](Naval-aviation#screenshots)
