@@ -45,6 +45,17 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 - **Squadron cards:** your squadrons appear as cards above the bottom bar (Strike, Return, choose the target); enemy squadrons in the air are shown as icons.
 - **Anti-aircraft fire:** every ship defends itself with its own anti-aircraft guns. More and newer AA mounts shoot down more aircraft; a ship stripped of its AA by gunfire is easier prey.
 
+## Pilots, training and aces (beta.439)
+
+Your naval air arm is as good as its pilots. Every nation has a pilot skill - green, trained, veteran or elite - shown with the reserve of trained pilots in the CV tab (P on the campaign map).
+
+- **Training and the budget.** The Naval Aviation slider pays for schools, flying hours and spare aircraft. A higher budget trains pilots to a higher standard and builds up the reserve; a low one leaves the schools short. A whole year at the full budget turns green pilots into trained ones, and no school makes a veteran. The budget no longer cuts the size of a carrier's strike.
+- **Combat.** Training gives a lot, but real fighting is something else. Pilots who survive their first battles learn fast; after about ten battles they are veterans. Skill does not grow evenly: for a long time little works, then almost everything does. Green pilots are shot down far more often by flak and fighters and seldom hit; veterans come home and hit; in the air a better pilot wins most fights, and an elite pilot against a green one wins almost all of them.
+- **Losses.** Every aircraft lost takes its pilot with it. The gap is filled from the reserve; when the reserve is empty, green pilots fill it and the whole air group gets worse. Losing your veterans in one great battle sets your air arm back by many months - as happened to Japan in 1942, when its prewar cadre of about 800 pilots was lost at Midway and Guadalcanal.
+- **Aces.** Fighter victories are credited to named pilots of your nation - famous aviators of its history. A pilot with five aircraft shot down becomes an ace and is promoted as his score grows. The dispatch log reports new aces and aces killed in action. The CV tab lists the 30 best aces of all nations with rank and score.
+- **Where the shape comes from.** The US Navy's fighter school (TOPGUN) raised its kill ratio in Vietnam from 2.42:1 to 12.5:1 by training alone; studies of fighter pilots found that those who survive ten combat sorties are much more likely to go on surviving, and most pilots who were shot down never saw their attacker. The exact numbers of the game are my estimate built on these points.
+- Switch: *PilotSkill* (F10 #468).
+
 ## Budget and number of aircraft (beta.108)
 
 Naval aviation has a budget of its own - the fourth slider in the game's **Finances** window, next to Tech Budget (it appears once you have a carrier or shore aviation technology).
