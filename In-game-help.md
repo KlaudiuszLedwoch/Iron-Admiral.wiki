@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.439 (DIP_GG_Fixes 1.11.1505) / stable 1.2.77.10, 20 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.440 (DIP_GG_Fixes 1.11.1509) / stable 1.2.77.10, 20 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 77 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -419,7 +419,7 @@ Your naval air arm is as good as its pilots. Every nation has a pilot skill - gr
 
 *Losses.* Every aircraft lost takes its pilot with it. The gap is filled from the reserve of trained pilots; when the reserve is empty, green pilots fill it and the whole air group gets worse. Losing your veterans in one great battle sets your air arm back by many months - as happened to Japan in 1942.
 
-*Aces.* Fighter victories are credited to named pilots of your nation - famous aviators of its history. A pilot with five aircraft shot down becomes an ace and is promoted as his score grows. The dispatch log reports new aces and aces killed in action. The CV tab lists the 30 best aces of all nations with their rank and score.
+*Aces.* Fighter victories are credited to named fighter pilots of your nation - famous fighter aviators of its history. A pilot with five aircraft shot down becomes an ace and is promoted as his score grows. Dive bomber and torpedo pilots - famous strike aviators of each nation - are credited with their hits, the ships they sank and their combat missions. The dispatch log reports new aces, ships sunk by a named pilot and famous pilots killed in action. The CV tab lists the 30 best fighter aces, dive bomber pilots and torpedo pilots of all nations with rank and score.
 
 Switch: PilotSkill (F10 #468).
 
