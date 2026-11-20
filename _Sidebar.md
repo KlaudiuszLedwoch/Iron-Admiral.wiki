@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.440
+stable 1.2.77.10 / beta 1.2.78-beta.441
 
 **Start**
 - [Home](Home)
@@ -205,7 +205,14 @@ stable 1.2.77.10 / beta 1.2.78-beta.440
   - [Measured cost of the mod's effects](Performance#measured-cost-of-the-mods-effects)
   - [Game settings that help](Performance#game-settings-that-help)
   - [Mod settings (F10)](Performance#mod-settings-f10)
-- [ReShade guide](ReShade-guide)
+- [ReShade with Iron Admiral](ReShade-guide)
+  - [1. What the game uses](ReShade-guide#1-what-the-game-uses)
+  - [2. Installation](ReShade-guide#2-installation)
+  - [3. Depth buffer - required for every depth effect](ReShade-guide#3-depth-buffer---required-for-every-depth-effect)
+  - [4. Iron Admiral already draws these - do not double them](ReShade-guide#4-iron-admiral-already-draws-these---do-not-double-them)
+  - [5. A tested preset](ReShade-guide#5-a-tested-preset)
+  - [6. Frame rate](ReShade-guide#6-frame-rate)
+  - [7. Known effects on the interface](ReShade-guide#7-known-effects-on-the-interface)
 - [Videos](Videos)
   - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
   - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
