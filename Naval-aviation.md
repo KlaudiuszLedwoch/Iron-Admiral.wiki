@@ -1,6 +1,6 @@
 # Naval aviation
 
-_Reference: Iron Admiral 1.2.78-beta.420 (DIP_GG_Fixes 1.11.1409) / stable 1.2.77.9, 19 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.438 (DIP_GG_Fixes 1.11.1502) / stable 1.2.77.10, 20 November 2026._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -19,7 +19,7 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 ## Air strikes in the campaign
 
 - Both the player and the AI can be attacked. A strike is possible in a day battle with battleships, battlecruisers or cruisers - not in every one: the chance grows with the size of the battle.
-- **Carrier strikes** need the carrier technology. The number of waves and aircraft follows the era and the national doctrine: 1-3 waves, from 2 aircraft early on to 15 (USA, Britain), 24 or 40 (Japan) per wave in the 1940s.
+- **Carrier strikes** need the carrier technology. A carrier in the battle sends the strike her air group and flight deck allow - a large carrier launches a large strike (since beta.438 there is no cap of aircraft per wave). Strikes without a carrier in the battle (support from a carrier at sea) follow the era and the national doctrine: 1-3 waves, from 2 aircraft early on to 15 (USA, Britain), 24 or 40 (Japan) per wave in the 1940s.
 - **Shore-based strikes** come from ports within reach of the battle (120 km early, up to 750 km in the 1940s), with the aircraft of the time: Short 184, Swordfish, Beaufort, Hampden torpedo bomber and Beaufighter.
 - **Weather** decides whether aircraft fly at all: early aircraft need light wind and good visibility, aircraft of the 1940s fly in much worse weather. Rain and storms ground them.
 - If the target sinks, the remaining aircraft of the wave pick another one.
@@ -51,7 +51,7 @@ Naval aviation has a budget of its own - the fourth slider in the game's **Finan
 
 - **100%** is the historical cost of the naval air arm: about 1.5%, 3.5%, 7% and 11.5% of the fleet maintenance as the carrier technology grows (from the British Navy Estimates and the US Navy aviation budgets). The slider goes from 0 to 200% in steps of 10; the cost appears in the expense list as "Naval Aviation".
 - The **aircraft strength** (100% = the standard air arm of your technologies) follows the budget by at most 10 points a month: aircraft and crews take time to buy and train, and an air arm without money wears out slowly.
-- The strength sets the strikes: aircraft per wave x the strength, fewer waves below 100%, a lower chance of shore strikes and weaker air reconnaissance. Below 10% there are no aircraft to send.
+- The strength sets the strikes from carriers outside the battle and from shore bases: aircraft per wave x the strength, fewer waves below 100%, a lower chance of shore strikes and weaker air reconnaissance. Below 10% there are no aircraft to send. A carrier in the battle is not cut by the budget (beta.438).
 - Every aircraft shot down in a campaign battle is lost from the strength.
 - The AI spends by doctrine: Japan 150%, USA 130%, Britain 100%, Italy 90%, France 80%, Germany 70%, the others 80%.
 - Switches: *NavalAviationBudget* (#214), *NavalAviationBudgetStep* (#215, 10 points a month), *NavalAviationBudgetPool* (#216), *NavalAviationBudgetAi* (#217).
@@ -63,7 +63,7 @@ Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Adm
 - **Designer:** carrier hulls of their own ship type (CV), drawn with a carrier model that follows the year of the design. Ready historical carrier designs per nation and era, 1914 onwards, each with the air group of its period.
 - **Cost:** a carrier costs three times as much to build and five times as much to keep as a surface ship of its size - the air group, its crews and fuel are part of the bill.
 - **Campaign:** a carrier at sea supports battles of its own forces within its strike radius and reports enemy forces around it. A carrier strike from the campaign map is a battle of its own: it has to be fought or auto-resolved before End Turn, and an auto-resolved strike damages the target ships and costs aircraft just like a fought one.
-- **Battle:** a carrier keeps beyond the enemy's gun range and flies off its air group in waves. A carrier sunk, burning out or surrendered flies off no more waves. A hit in the hangar while aircraft are being prepared is worse the more aircraft and fuel are aboard.
+- **Battle:** a carrier keeps beyond the enemy's gun range and flies off its air group in waves. A carrier sunk, burning out or surrendered flies off no more waves. A hit in the hangar while aircraft are being prepared is worse the more aircraft and fuel are aboard. A carrier division you have given an order keeps it; a carrier never closes on a distant enemy on its own.
 - **Aircraft losses:** aircraft shot down are lost from the air group and replaced over the following months.
 - **AI:** nations that cannot build carriers yet order them from friendly nations that can.
 
