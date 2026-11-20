@@ -45,6 +45,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.438
   - [16. Economy, armies, nations and fleets (1.2.77 betas 34-78)](Campaign-guide#16-economy-armies-nations-and-fleets-1277-betas-34-78)
   - [17. Carrier aviation (1.2.78 betas)](Campaign-guide#17-carrier-aviation-1278-betas)
   - [18. Battle weather](Campaign-guide#18-battle-weather)
+  - [19. Gunnery: ranging and scattering](Campaign-guide#19-gunnery-ranging-and-scattering)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
