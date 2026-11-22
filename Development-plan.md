@@ -1,35 +1,34 @@
 # Development plan
 
-_Reference: Iron Admiral 1.2.78-beta.516 (DIP_GG_Fixes 1.11.1628) / stable 1.2.77.9, 15 November 2026._
+_Updated 22 November 2026 - latest beta 1.2.78-beta.516, stable 1.2.77.9. Bug fixes always go first. The same list is kept on Discord (#roadmap), in the wiki (Development plan) and in GitHub issues._
 
-_The order changes when player reports show something more urgent; bug fixes always go first and reach both lines._
+## Now (beta)
+- **Battle AI as my own layer.** The game's battle AI freezes on conflicting decisions ("duck shooting"); I am covering it completely with my own decision layer: torpedo charges by the whole group, launch range and salvo timing by losses, firing on the last good chance, counter-attack when the enemy closes, no idling under fire.
+- **Player tactical profiles.** Battle logs map how real players fight; the AI is shaped on those maps (started with my own ~200 battles).
+- **Air strike performance** - large strikes (150+ aircraft): lighter logic and simple shapes for distant aircraft.
+- **Carriers, submarines and mines** in testing (submarines are not yet handled in battle).
+
+## Next, in this order
+1. **Carriers, submarines and mines finished** - submarines diving and fighting in battle, then building them in the campaign (#470).
+2. **Admirals** - characters with traits and AI personalities taken from player profiles; stylised portraits for players who want them; tactics evolve with new logs. Together with governments that set goals and decide on war.
+3. **Citadel and armour layers** - plate by plate instead of fixed multipliers (#116), buoyancy, longitudinal bulkheads.
+4. **Economy that follows history** - coal and oil fields apart (#197), oil logistics, faster campaign start after 1890 (#194).
+5. **Technology tree as one piece** (#363).
+
+## Later
+- **PBEM multiplayer** - each player fights an AI with the other player's personality; the two results are averaged into one "as if" battle between them.
+- War phases and a variable time scale on the campaign map (#191).
+- Fleet orders on the campaign map, sea control and blockades.
+- Naval intelligence: silhouettes, intent, intelligence network (#17).
+- Historical scenarios and campaign starts; Ottoman Empire splitting into Turkey and Greece.
+- Converting one existing battleship or cruiser into a carrier.
+- "Do not show again today" on every pop-up window, with a default answer.
+
 
 ## The rule behind the historical overhaul
 
 Wherever a historical source exists, the historical value is used first — without softening it for balance. If the game becomes harder or strange somewhere as a result, the rest of the game is recalibrated around history, not the other way round. Every change gets its own switch in the F10 panel. Everything works by the **technology fitted to each ship**, never by the calendar year; where a historical table is indexed by year, the historical year of the technology from the game data is the anchor. Radar and the gun generation (Mk) are accounted for in every aspect they influenced in reality.
 
-## In the beta now (1.2.78 line)
-
-- **Carriers as ships** - see [Naval aviation](Naval-aviation): carrier hulls and historical designs, air groups, strikes from the campaign map, losses and replacements.
-- **Submarines** - a submarine designer with submarine hulls, torpedo tubes and up to two deck guns; the submarine keeps only its own conning tower.
-- **Mines** - a "Lay mines" order for task forces with minelayers on the campaign map, ports mined by nations with minelayers, campaign minefields on the battle map and minesweepers clearing a lane. Mine values follow the laying nation and year and sit in an editable file. Port and battle mines are still off by default while they are tested.
-- **Naval treaties** - no penalty for staying outside from 1937, limits end for every power in September 1939; a nation outside can sign later.
-- **Invasions** - a colony is defended by its own garrison, not by the whole home army.
-
-## Next, in this order
-
-1. Carriers, submarines and mines finished and tested in campaigns.
-2. **Citadel** - armour layers judged plate by plate instead of the game's fixed multipliers (see [Armour layers](Armour-layers)), then the citadel and its buoyancy by historical thresholds, then longitudinal bulkheads as a research item.
-3. Politics: governments that set goals and decide on war, admirals and their traits.
-4. An economy that follows history.
-5. The technology tree as one piece, at the end.
-
-## Later
-
-- Historically plausible wars following the real rivalries of each era.
-- Fleet orders on the campaign map (readiness, shadowing, escort), blockades.
-- Naval intelligence: what you know of foreign ships depends on intelligence and design age.
-- Scenarios: historical campaign starts and single historical battles.
 
 ## How the plan is tested
 
