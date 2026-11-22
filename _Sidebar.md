@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.516
+stable 1.2.77.10 / beta 1.2.78-beta.517
 
 **Start**
 - [Home](Home)
@@ -149,10 +149,10 @@ stable 1.2.77.10 / beta 1.2.78-beta.516
   - [Damage and crews](Differences-from-SMS#damage-and-crews)
   - [Sources](Differences-from-SMS#sources)
 - [Development plan](Development-plan)
-  - [The rule behind the historical overhaul](Development-plan#the-rule-behind-the-historical-overhaul)
-  - [In the beta now (1.2.78 line)](Development-plan#in-the-beta-now-1278-line)
+  - [Now (beta)](Development-plan#now-beta)
   - [Next, in this order](Development-plan#next-in-this-order)
   - [Later](Development-plan#later)
+  - [The rule behind the historical overhaul](Development-plan#the-rule-behind-the-historical-overhaul)
   - [How the plan is tested](Development-plan#how-the-plan-is-tested)
 - [Changelog EN](Changelog-EN)
 - [Changelog PL](Changelog-PL)
