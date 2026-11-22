@@ -31,6 +31,7 @@ Wherever a historical source exists, the historical value is used first — with
 
 
 
+
 ## How the plan is tested
 
 Every item is first released in the beta line, played in my own campaign and in automated test battles, then watched in player reports. Automated tests run only on the released stable build or the current beta. See [Beta testing](Beta-testing) for what is under test right now.
