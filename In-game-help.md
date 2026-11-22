@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.548 (DIP_GG_Fixes 1.11.1666) / stable 1.2.77.10, 22 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.549 (DIP_GG_Fixes 1.11.1667) / stable 1.2.77.10, 22 November 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 77 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
