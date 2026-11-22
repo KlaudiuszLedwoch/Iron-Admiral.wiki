@@ -30,6 +30,7 @@ _Updated 22 November 2026 - latest beta 1.2.78-beta.516, stable 1.2.77.9. Bug fi
 Wherever a historical source exists, the historical value is used first — without softening it for balance. If the game becomes harder or strange somewhere as a result, the rest of the game is recalibrated around history, not the other way round. Every change gets its own switch in the F10 panel. Everything works by the **technology fitted to each ship**, never by the calendar year; where a historical table is indexed by year, the historical year of the technology from the game data is the anchor. Radar and the gun generation (Mk) are accounted for in every aspect they influenced in reality.
 
 
+
 ## How the plan is tested
 
 Every item is first released in the beta line, played in my own campaign and in automated test battles, then watched in player reports. Automated tests run only on the released stable build or the current beta. See [Beta testing](Beta-testing) for what is under test right now.
