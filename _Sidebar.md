@@ -46,6 +46,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.586
   - [17. Carrier aviation (1.2.78 betas)](Campaign-guide#17-carrier-aviation-1278-betas)
   - [18. Battle weather](Campaign-guide#18-battle-weather)
   - [19. Gunnery: ranging and scattering](Campaign-guide#19-gunnery-ranging-and-scattering)
+  - [20. Battle replays (1.2.78 betas)](Campaign-guide#20-battle-replays-1278-betas)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
