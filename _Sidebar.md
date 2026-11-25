@@ -220,3 +220,5 @@ stable 1.2.77.10 / beta 1.2.78-beta.642
   - [What you see in the videos](Videos#what-you-see-in-the-videos)
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
+
+- [[Credits]]
