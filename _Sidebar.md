@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.642
+stable 1.2.77.10 / beta 1.2.78-beta.643
 
 **Start**
 - [Home](Home)
@@ -190,6 +190,10 @@ stable 1.2.77.10 / beta 1.2.78-beta.642
   - [Longitudinal bulkheads - list and capsizing](Citadel#longitudinal-bulkheads---list-and-capsizing)
   - [What this means for designs](Citadel#what-this-means-for-designs)
   - [Assumptions](Citadel#assumptions)
+- [Credits](Credits)
+  - [Design packs](Credits#design-packs)
+  - [Mods Iron Admiral builds on](Credits#mods-iron-admiral-builds-on)
+  - [Players](Credits#players)
 - [Design ranking](Design-ranking)
   - [In numbers](Design-ranking#in-numbers)
   - [Best of each type](Design-ranking#best-of-each-type)
@@ -220,5 +224,3 @@ stable 1.2.77.10 / beta 1.2.78-beta.642
   - [What you see in the videos](Videos#what-you-see-in-the-videos)
 
 [Releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) | [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66)
-
-- [[Credits]]
