@@ -47,6 +47,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.654
   - [18. Battle weather](Campaign-guide#18-battle-weather)
   - [19. Gunnery: ranging and scattering](Campaign-guide#19-gunnery-ranging-and-scattering)
   - [20. Battle replays (1.2.78 betas)](Campaign-guide#20-battle-replays-1278-betas)
+  - [21. Ports, submarines and battle groups (1.2.78 betas)](Campaign-guide#21-ports-submarines-and-battle-groups-1278-betas)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
