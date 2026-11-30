@@ -1,6 +1,6 @@
 # Licence and contributions
 
-_Mirror of `NOTICE.md, CONTRIBUTING.md, LICENSE` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 29 November 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.716. The repository file is the source of truth._
+_Mirror of `NOTICE.md, CONTRIBUTING.md, LICENSE` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 30 November 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.717. The repository file is the source of truth._
 
 # Third-party components
 
