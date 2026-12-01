@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.759
+stable 1.2.77.10 / beta 1.2.78-beta.760
 
 **Start**
 - [Home](Home)
@@ -128,11 +128,6 @@ stable 1.2.77.10 / beta 1.2.78-beta.759
 **About the mod**
 - [Feature overview](Feature-overview)
 - [Differences from vanilla](Differences-from-vanilla)
-  - [Content](Differences-from-vanilla#content)
-  - [Battle: ballistics, accuracy, damage](Differences-from-vanilla#battle-ballistics-accuracy-damage)
-  - [Battle: AI and orders](Differences-from-vanilla#battle-ai-and-orders)
-  - [Campaign](Differences-from-vanilla#campaign)
-  - [Sources](Differences-from-vanilla#sources)
 - [Differences from DIP](Differences-from-DIP)
   - [What I keep from DIP](Differences-from-DIP#what-i-keep-from-dip)
   - [Ballistics, accuracy and damage](Differences-from-DIP#ballistics-accuracy-and-damage)
