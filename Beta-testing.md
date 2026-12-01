@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.78-beta.786 (DIP_GG_Fixes 1.11.2029) / stable 1.2.77.9, 15 November 2026._
 
-_Current beta: **1.2.78-beta.786** (1 December 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.787** (1 December 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -1251,6 +1251,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.784 | Finances window diagnostics (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.785 | Fix: AI shipbuilding expenses error (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.786 | Finances window diagnostics 2 (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.787 | Anti-aircraft texts (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 

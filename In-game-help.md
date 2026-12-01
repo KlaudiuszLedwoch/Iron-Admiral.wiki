@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.786 (DIP_GG_Fixes 1.11.2029) / stable 1.2.77.10, 1 December 2026._
+_Reference: Iron Admiral 1.2.78-beta.787 (DIP_GG_Fixes 1.11.2030) / stable 1.2.77.10, 1 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 77 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -255,7 +255,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *How they attack - as in the sources.* The waves come in high over their own fleet (the airmen rock their wings over our ships), glide down from about 8 km, level off 1.5 km short and make a straight, level run at wave-top height. The two halves of a wave attack on both bows, about 45 degrees off (the anvil attack). The torpedo is dropped at no more than 100 knots, from 10-15 m, 700-900 m from the ship, and runs the way the aircraft flies. After the drop the aircraft presses on low and hops over the ship at about mast height before climbing away.
 
-*The defence.* Light guns of 2-3 in fire at the aircraft at any height (tracers, shell bursts); heavier guns fire into the sea ahead of aircraft running in low to bring them down with the splashes. From 1930 secondary guns up to 5.5 in also fire as dual-purpose AA, and from 1937 every ship carries light automatic AA mountings the game does not show (one per 4000 t, up to 12). The chance of a kill grows with the year.
+*The defence.* Guns below 4 in fire at the aircraft at any height (tracers, shell bursts); heavier guns fire into the sea ahead of aircraft running in low to bring them down with the splashes. With the anti-aircraft director technology (custom battles: from 1930) guns of 4-5.5 in also fire as dual-purpose AA, and with the 20-40 mm automatic guns technology (custom battles: from 1937) every ship carries light automatic AA mountings the game does not show (one per 4000 t, up to 12). The chance of a kill grows with the year.
 
 *Aerial torpedoes* carry a smaller warhead than ship torpedoes: half before 1930, 0.6 to 1940, 0.75 after.
 
@@ -652,7 +652,7 @@ Continued from the previous chapter.
 [OFF] Transports keep the game speed of 11-14 kn in every era.
 
 *#175 AirStrikeTest* (default OFF)
-[ON] Battle (test): torpedo aircraft of the AI side come in waves from beyond the horizon in daylight and attack the largest ship of the player's side from both beams, light guns of 2-3 in on the defending ships can shoot them down, heavier guns fire splash barrages at aircraft running in low (prototype of carrier and shore-based air strikes, #85)
+[ON] Battle (test): torpedo aircraft of the AI side come in waves from beyond the horizon in daylight and attack the largest ship of the player's side from both beams, guns below 4 in on the defending ships (and 4-5.5 in guns with the anti-aircraft director) can shoot them down, heavier guns fire splash barrages at aircraft running in low (prototype of carrier and shore-based air strikes, #85)
 [OFF] No air strikes in battle (test prototype, off by default).
 
 *#177 CustomBattleCarrier* (default ON)
