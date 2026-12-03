@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.828
+stable 1.2.77.10 / beta 1.2.78-beta.829
 
 **Start**
 - [Home](Home)
@@ -82,6 +82,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.828
   - [Pilots, training and aces (beta.439)](Naval-aviation#pilots-training-and-aces-beta439)
   - [Budget and number of aircraft (beta.108)](Naval-aviation#budget-and-number-of-aircraft-beta108)
   - [Carriers as ships](Naval-aviation#carriers-as-ships)
+  - [Changes of early December 2026 (betas 795-828)](Naval-aviation#changes-of-early-december-2026-betas-795-828)
   - [Screenshots](Naval-aviation#screenshots)
   - [Switches](Naval-aviation#switches)
 - [Penetration table](Penetration-table)
