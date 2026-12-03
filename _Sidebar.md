@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.827
+stable 1.2.77.10 / beta 1.2.78-beta.828
 
 **Start**
 - [Home](Home)
@@ -48,6 +48,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.827
   - [19. Gunnery: ranging and scattering](Campaign-guide#19-gunnery-ranging-and-scattering)
   - [20. Battle replays (1.2.78 betas)](Campaign-guide#20-battle-replays-1278-betas)
   - [21. Ports, submarines and battle groups (1.2.78 betas)](Campaign-guide#21-ports-submarines-and-battle-groups-1278-betas)
+  - [22. Changes of early December 2026 (betas 795-827)](Campaign-guide#22-changes-of-early-december-2026-betas-795-827)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
@@ -128,6 +129,11 @@ stable 1.2.77.10 / beta 1.2.78-beta.827
 **About the mod**
 - [Feature overview](Feature-overview)
 - [Differences from vanilla](Differences-from-vanilla)
+  - [Content](Differences-from-vanilla#content)
+  - [Battle: ballistics, accuracy, damage](Differences-from-vanilla#battle-ballistics-accuracy-damage)
+  - [Battle: AI and orders](Differences-from-vanilla#battle-ai-and-orders)
+  - [Campaign](Differences-from-vanilla#campaign)
+  - [Sources](Differences-from-vanilla#sources)
 - [Differences from DIP](Differences-from-DIP)
   - [What I keep from DIP](Differences-from-DIP#what-i-keep-from-dip)
   - [Ballistics, accuracy and damage](Differences-from-DIP#ballistics-accuracy-and-damage)
