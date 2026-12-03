@@ -1,6 +1,6 @@
 # Naval aviation
 
-_Reference: Iron Admiral 1.2.78-beta.438 (DIP_GG_Fixes 1.11.1502) / stable 1.2.77.10, 20 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.828 (DIP_GG_Fixes 1.11.2074) / stable 1.2.77.10, 3 December 2026._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -79,6 +79,14 @@ Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Adm
 - **AI:** nations that cannot build carriers yet order them from friendly nations that can.
 
 It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
+
+## Changes of early December 2026 (betas 795-828)
+
+- **Weather grounds aircraft.** No strike flies in a storm. The wind a strike can still fly in depends on the aviation technology of the nation, not on the calendar year; for the newest aviation in the game the limit is wind force 7 on the Beaufort scale. The same rule holds in custom battles.
+- **Air hits on the hull.** A bomb that gets through the deck, an aerial torpedo, a hangar explosion and a mine now wreck the struck hull section and kill crew. Before beta 804 such a hit on a carrier was lost. How hard these hits are is still being tuned: an aerial torpedo is to do what a ship-launched torpedo with the same warhead does.
+- **Bombs that do not get through the deck** burst on the upper works: one tower, funnel or light gun mount takes part of the damage.
+- **Carrier-only fleets.** When no ship in a battle carries torpedo tubes, the aircraft drop their own aerial torpedoes; waves are no longer cancelled.
+- **Parts on carrier hulls.** Parts that floated above a carrier are lowered onto the carrier model the mod draws.
 
 ## Screenshots
 
