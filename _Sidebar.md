@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.872
+stable 1.2.77.10 / beta 1.2.78-beta.873
 
 **Start**
 - [Home](Home)
@@ -82,6 +82,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.872
   - [Pilots, training and aces (beta.439)](Naval-aviation#pilots-training-and-aces-beta439)
   - [Budget and number of aircraft (beta.108)](Naval-aviation#budget-and-number-of-aircraft-beta108)
   - [Carriers as ships](Naval-aviation#carriers-as-ships)
+  - [Carrier designer and mount places (betas 863-872)](Naval-aviation#carrier-designer-and-mount-places-betas-863-872)
   - [Changes of early December 2026 (betas 795-828)](Naval-aviation#changes-of-early-december-2026-betas-795-828)
   - [Screenshots](Naval-aviation#screenshots)
   - [Switches](Naval-aviation#switches)
@@ -222,6 +223,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.872
   - [6. Frame rate](ReShade-guide#6-frame-rate)
   - [7. Known effects on the interface](ReShade-guide#7-known-effects-on-the-interface)
 - [Videos](Videos)
+  - [Carrier designer, 7 December 2026](Videos#carrier-designer-7-december-2026)
   - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
   - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
   - [What you see in the videos](Videos#what-you-see-in-the-videos)
