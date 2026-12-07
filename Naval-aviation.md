@@ -80,6 +80,25 @@ Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Adm
 
 It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
 
+## Carrier designer and mount places (betas 863-872)
+
+A carrier is designed like any other ship: pick a CV hull, set displacement, speed, armour and the air group (fighters, dive bombers, torpedo bombers), then place the island, funnels and guns. The hull is drawn with one of 17 historical carrier models, chosen by nation and year - for example Langley, Lexington, Hornet, Essex and Midway for the USA, Hosho, Akagi, Soryu, Zuiho and Shinano for Japan, Colossus, Illustrious and Implacable for Britain, Graf Zeppelin for Germany.
+
+**Mount places.** Each carrier model can have mount places of its own - where the island, secondary towers, funnels, guns and casemate guns stand on that model. A model with a mount file uses only those places; they follow the model when the hull changes size. A model without a file keeps the mount places of its hull. Graf Zeppelin has a file; the other models are open (see [Help wanted](Help-wanted)).
+
+**Mount editor** (F10 > Ship design > switch 510 "CarrierMountEditor", off by default):
+
+- Open a carrier in the designer; the panel "Carrier mounts" appears. Buttons < and > step through all carrier models.
+- Choose the kind of place: Island / tower, Sec. tower, Funnel, Gun centre, Gun side, Barbette, Casemate.
+- Alt + left click on the model adds a place; with "Pairs on both sides" on, its mirror place on the other side is added and moves with it.
+- Alt + right click selects a place. Drag the handles to move it: red across, green up and down, blue along the ship. "Turn 90" turns it, "Delete" removes it.
+- The marker shows what stands there - an island block, a funnel, a gun with its barrel, a casemate.
+- "Save file" stores the places of the model in `Mods\IronAdmiral_Models\<model>.mounts.csv`. "Save and send to the author" also sends the file to me, so it can go into the mod.
+
+Video: [Carrier mount editor](https://youtu.be/_k2ybvMP7-4) (2 min) - setting the mount places of Graf Zeppelin.
+
+[![Carrier mount editor](https://img.youtube.com/vi/_k2ybvMP7-4/hqdefault.jpg)](https://youtu.be/_k2ybvMP7-4)
+
 ## Changes of early December 2026 (betas 795-828)
 
 - **Weather grounds aircraft.** No strike flies in a storm. The wind a strike can still fly in depends on the aviation technology of the nation, not on the calendar year; for the newest aviation in the game the limit is wind force 7 on the Beaufort scale. The same rule holds in custom battles.
