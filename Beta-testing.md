@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.78-beta.932 (DIP_GG_Fixes 1.11.2186) / stable 1.2.77.9, 15 November 2026._
 
-_Current beta: **1.2.78-beta.932** (9 December 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78-beta.933** (10 December 2026). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -1397,6 +1397,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.930 | Submerged hull seen from above (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.931 | Submerged hull from above fixed (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.932 | Camera follows the submarine (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.78-beta.933 | Submarine fixes from player tests (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 
