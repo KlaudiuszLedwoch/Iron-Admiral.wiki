@@ -49,7 +49,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.952
   - [20. Battle replays (1.2.78 betas)](Campaign-guide#20-battle-replays-1278-betas)
   - [21. Ports, submarines and battle groups (1.2.78 betas)](Campaign-guide#21-ports-submarines-and-battle-groups-1278-betas)
   - [22. Changes of early December 2026 (betas 795-827)](Campaign-guide#22-changes-of-early-december-2026-betas-795-827)
-  - [23. Your own music (1.2.78-beta.951)](Campaign-guide#23-your-own-music-1278-beta951)
+  - [23. Your own music (1.2.78-beta.952)](Campaign-guide#23-your-own-music-1278-beta952)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
