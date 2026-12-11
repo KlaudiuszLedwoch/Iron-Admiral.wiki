@@ -1,6 +1,6 @@
 # Campaign guide
 
-_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 11 December 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.957. The repository file is the source of truth._
+_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 11 December 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.958. The repository file is the source of truth._
 
 
 _Guide as of 3 December 2026. Latest stable version: Iron Admiral 1.2.77.10; latest beta: 1.2.78-beta.827. Updated with every release._
@@ -473,7 +473,7 @@ The game removes lost ships from your fleet, so since 1.2.78-beta.955 the regist
 - **handed over** to another nation in any other way (for example under peace terms);
 - **scrapped** - by you or the game, including hulls broken up on the slip.
 
-Ships lost before 1.2.78-beta.955 cannot be read from the fleet any more. Once per campaign the register adds the sinkings of your nation recorded by the mod since your campaign's start year (marked "from the sinking records"); scrapping, sales and prizes from that time were never recorded and do not appear. If you played another campaign with the same nation over the same years, its sinkings may show up there too. Battles and kills count from the time the mod's service records began.
+Ships lost before 1.2.78-beta.955 cannot be read from the fleet any more. When a campaign is loaded, the register adds the sinkings of your nation recorded by the mod since your campaign's start year (marked "from the sinking records"); scrapping, sales and prizes from that time were never recorded and do not appear. Since 1.2.78-beta.958 every recorded sinking carries the identity of its campaign, so sinkings from another campaign are left out. Sinkings recorded before that have no identity: if you played another campaign with the same nation over the same years, its older sinkings may still show up. Battles and kills count from the time the mod's service records began.
 
 **Designs for sale.** On the **Trade** tab, under AI orders, you choose which of your designs you offer to other nations. When you offer at least one, the AI orders only from the designs you offered, and an offered design counts as proven. Without any offer, all your designs stay available as before. The Trade tab shows the number of AI orders waiting for your answer, for example "Trade (2)".
 
