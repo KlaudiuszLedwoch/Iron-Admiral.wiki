@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.973
+stable 1.2.77.10 / beta 1.2.78-beta.974
 
 **Start**
 - [Home](Home)
@@ -51,6 +51,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.973
   - [22. Changes of early December 2026 (betas 795-827)](Campaign-guide#22-changes-of-early-december-2026-betas-795-827)
   - [23. Your own music (1.2.78-beta.952)](Campaign-guide#23-your-own-music-1278-beta952)
   - [24. Ship register, designs for sale and war on a nation that gives way (1.2.78-beta.953)](Campaign-guide#24-ship-register-designs-for-sale-and-war-on-a-nation-that-gives-way-1278-beta953)
+  - [25. Oil, coal and the fuel market (1.2.78 betas 968-973)](Campaign-guide#25-oil-coal-and-the-fuel-market-1278-betas-968-973)
 - [In-game help](In-game-help)
   - [1. Iron Admiral - what is different](In-game-help#1-iron-admiral---what-is-different)
   - [2. Battle AI - how the enemy fights](In-game-help#2-battle-ai---how-the-enemy-fights)
