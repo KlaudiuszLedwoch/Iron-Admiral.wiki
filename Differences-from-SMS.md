@@ -15,7 +15,7 @@ SMS is another large overhaul of Ultimate Admiral: Dreadnoughts. The two mods ca
 | Warning about badly placed parts | Shown when a design is launched | No warning in the designer; parts out of place are put back on loaded ships | stable since 1.2.69 |
 | AI designs in custom battles | Predefined designs; the light cruisers in the test carried no torpedo tubes | Historical classes first, then shared designs, then the AI designer; AI light cruisers carried torpedoes in the recorded test (some with older torpedoes than available) | stable since 1.2.52 |
 
-_Reference: Iron Admiral 1.2.78-beta.967 (DIP_GG_Fixes 1.11.2223) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.968 (DIP_GG_Fixes 1.11.2225) / stable 1.2.77.9, 15 November 2026._
 
 ## Battle AI and orders
 
@@ -28,7 +28,7 @@ _Reference: Iron Admiral 1.2.78-beta.967 (DIP_GG_Fixes 1.11.2223) / stable 1.2.7
 | Fire on the lead ship | AI concentrated on the leading ship | The same tendency was seen in the recorded Iron Admiral test | - |
 | Battle speed | Up to x10 | Up to x10 | - |
 
-_Reference: Iron Admiral 1.2.78-beta.967 (DIP_GG_Fixes 1.11.2223) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.968 (DIP_GG_Fixes 1.11.2225) / stable 1.2.77.9, 15 November 2026._
 
 ## Damage and crews
 
@@ -40,7 +40,7 @@ _Reference: Iron Admiral 1.2.78-beta.967 (DIP_GG_Fixes 1.11.2223) / stable 1.2.7
 | Identification | Enemy ship names shown in the battle report from first detection | Detected ships are unidentified until a ship closes in; then a probable type that can be wrong | stable since 1.2.31 |
 | Dispatches | Not seen in the recording | Short reports above the ships, crews' voices; each navy in its own language | stable since 1.2.54; languages: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.78-beta.967 (DIP_GG_Fixes 1.11.2223) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.968 (DIP_GG_Fixes 1.11.2225) / stable 1.2.77.9, 15 November 2026._
 
 ## Sources
 
