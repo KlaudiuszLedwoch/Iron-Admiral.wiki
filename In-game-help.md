@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.978 (DIP_GG_Fixes 1.11.2235) / stable 1.2.77.10, 12 December 2026._
+_Reference: Iron Admiral 1.2.78-beta.979 (DIP_GG_Fixes 1.11.2236) / stable 1.2.77.10, 12 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 79 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -463,9 +463,9 @@ Every great power burns oil and coal - its fleet at sea, its economy and its arm
 
 *Shortage* (blockade or your limit) slows GDP growth and shipyards, and keeps oil-fired ships in port - the biggest first, destroyers last; crews in port do not train at sea. You get a month to choose which squadrons sail.
 
-*Synthetic oil*: with coal and technology of 1925 or later you can build coal-to-oil plants (Fuel panel, Build plant). A plant takes three years and much money; its oil costs several times imported crude, but no blockade stops it. How much you can make depends on your coal.
+*Synthetic oil*: with coal and the oil-firing technology for ships you can build coal-to-oil plants (Fuel panel, Build plant). A plant takes three years and much money; its oil costs several times imported crude, but no blockade stops it. How much you can make depends on your coal.
 
-Same rules for the AI. Switches: F10 > Economy, 522-545.
+Same rules for the AI. Switches: F10 > Economy, 522-544.
 
 ## 34. Settings panel (F10)
 
