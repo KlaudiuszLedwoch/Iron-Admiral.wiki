@@ -1,4 +1,4 @@
-# Iron Admiral — DIP The Great Game Extended
+# Iron Admiral - mod for Ultimate Admiral: Dreadnoughts
 
 _Wiki as of 12 December 2026. Stable line: **Iron Admiral 1.2.77.10**. Beta line: **1.2.78-beta.964**._
 
