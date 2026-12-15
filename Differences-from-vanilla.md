@@ -14,7 +14,7 @@ Iron Admiral = DIP The Great Game 1.3.5 + my own layer. Compared with the unmodd
 | Ship designs supplied | The game's pregenerated designs | Historical classes rebuilt from real ships (180 classes of 14 navies in the beta since 1.2.75-beta.4; 147 classes of 11 navies in the stable line), plus the Shippack designs | Iron Admiral | stable since 1.2.48 |
 | Minor nations | Base game map | Historical territories restored, stronger minors | Iron Admiral | stable since 1.2.0 |
 
-_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1004 (DIP_GG_Fixes 1.11.2271) / stable 1.2.77.9, 15 November 2026._
 
 ## Battle: ballistics, accuracy, damage
 
@@ -31,7 +31,7 @@ _Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.
 | Ship weights | Game weights | Machinery, fuel and secondary mounts by the period's real ships | Iron Admiral | stable since 1.2.69 |
 | Hit log and battle report | - | Hit log for both sides, battle report panel | Iron Admiral | report since 1.2.50, hit log since 1.2.71; damage actually dealt in the log: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1004 (DIP_GG_Fixes 1.11.2271) / stable 1.2.77.9, 15 November 2026._
 
 ## Battle: AI and orders
 
@@ -44,7 +44,7 @@ _Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.
 | Fog of war in battle | Game spotting | Ships detected first, identified later; night, weather and smoke shorten identification | Iron Admiral | stable since 1.2.31 |
 | Dispatches | - | Short reports above the ships, crews' voices | Iron Admiral | stable since 1.2.54; in each navy's language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1004 (DIP_GG_Fixes 1.11.2271) / stable 1.2.77.9, 15 November 2026._
 
 ## Campaign
 
@@ -71,7 +71,7 @@ _Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.
 | Admiral command limit | - | 12 ships until 1909, 16 from 1910, 24 from 1930; ships beyond it shoot worse and obey orders late (better crews halve both) | Iron Admiral | beta only (1.2.77) |
 | Control zone | 20-100 km by tonnage | Grows with the speed of the slowest ship and the shortest range in the force, up to 300 km | Iron Admiral | beta only (1.2.77) |
 
-_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1004 (DIP_GG_Fixes 1.11.2271) / stable 1.2.77.9, 15 November 2026._
 
 ## Sources
 
