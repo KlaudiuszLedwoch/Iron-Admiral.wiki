@@ -6,6 +6,8 @@ Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam
 
 Downloads: [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) (stable) · [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*).
 
+**Video guide:** [How to install Iron Admiral (with only a vanilla 1.7 to start with)](https://www.youtube.com/watch?v=BFPT2m2GOTk) - a step-by-step installation starting from a clean game, by the YouTube channel *Ultimate Admiral Dreadnoughts Carriers 1.7*. The written steps below follow the same order.
+
 ## A. One-click install (recommended)
 
 1. Download Iron_Admiral_<version>_Nexus.zip from [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) or [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases).

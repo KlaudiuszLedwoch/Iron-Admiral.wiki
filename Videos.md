@@ -2,6 +2,12 @@
 
 Battles recorded in Iron Admiral 1.2.77 (betas of 6 November 2026), cut to the action. More on the author's channel: [youtube.com/@klod7677](https://www.youtube.com/@klod7677).
 
+## Installation guide
+
+[![How to install Iron Admiral (with only a vanilla 1.7 to start with)](https://img.youtube.com/vi/BFPT2m2GOTk/hqdefault.jpg)](https://www.youtube.com/watch?v=BFPT2m2GOTk)
+
+**How to install Iron Admiral (with only a vanilla 1.7 to start with)** - installing Iron Admiral step by step, starting from a clean game; by the YouTube channel *Ultimate Admiral Dreadnoughts Carriers 1.7*. Written steps: [Installation](Installation). [Watch](https://www.youtube.com/watch?v=BFPT2m2GOTk)
+
 ## Carrier designer, 7 December 2026
 
 [![Carrier mount editor](https://img.youtube.com/vi/_k2ybvMP7-4/hqdefault.jpg)](https://youtu.be/_k2ybvMP7-4)

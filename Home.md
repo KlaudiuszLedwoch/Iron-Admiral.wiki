@@ -11,6 +11,7 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 ## Pages
 
 - **[Installation](Installation)** — one-click installer, setup script, Mods-only zip, updating, uninstalling, troubleshooting.
+  - Video guide: [How to install Iron Admiral (with only a vanilla 1.7 to start with)](https://www.youtube.com/watch?v=BFPT2m2GOTk)
 - **[In-game help](In-game-help)** — the chapter "Iron Admiral — new mechanics" of the game's built-in Help, regenerated from the newest beta at every release.
 - **[Campaign guide](Campaign-guide)** and **[Feature overview](Feature-overview)** — mirrors of the repository documents.
 - **Comparisons** (kept current with every beta; each table names the build it describes): [Differences from DIP](Differences-from-DIP), [Differences from vanilla](Differences-from-vanilla), [Differences from SMS](Differences-from-SMS).
