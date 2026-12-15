@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.1002
+stable 1.2.77.10 / beta 1.2.78-beta.1003
 
 **Start**
 - [Home](Home)
@@ -226,6 +226,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.1002
   - [6. Frame rate](ReShade-guide#6-frame-rate)
   - [7. Known effects on the interface](ReShade-guide#7-known-effects-on-the-interface)
 - [Videos](Videos)
+  - [Installation guide](Videos#installation-guide)
   - [Carrier designer, 7 December 2026](Videos#carrier-designer-7-december-2026)
   - [Naval aviation, 6 November 2026](Videos#naval-aviation-6-november-2026)
   - [Surface actions, 6 November 2026](Videos#surface-actions-6-november-2026)
