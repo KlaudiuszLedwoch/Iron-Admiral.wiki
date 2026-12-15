@@ -14,7 +14,7 @@ Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I k
 | Refits | Same refit economy as the base game | Kept; a ship already above the current displacement limit can be refitted; treaty-era refit allowance | stable since 1.2.21 |
 | Fire spread, torpedo-tube explosions, torpedo flooding | DIP values | Kept - closer to the record than the base game | stable since 1.2.69 |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Ballistics, accuracy and damage
 
@@ -36,7 +36,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Aiming at close range | Base game aiming | With a flat trajectory gunners aim AP at the waterline | stable since 1.2.74 |
 | Hit log | - | Every hit logged with calibre, result, place struck and damage; battle summary | stable since 1.2.71; damage actually dealt: beta only (1.2.75-beta.2) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Ship weights and designs
 
@@ -50,7 +50,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Shippack designs | Not included | Included, with technologies unknown to DIP removed | stable since 1.2.47 |
 | Custom battles | Pregenerated step tries designs made for removed technologies | Historical classes first, the broken pregenerated step off by default | stable since 1.2.52 |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## AI and orders in battle
 
@@ -68,7 +68,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Prizes | Base game handling | Captured by the winner, with their design | stable since 1.2.24 |
 | Dispatches | - | Short reports above the ships; crews' voices | stable since 1.2.54 (voices since 1.2.74); in each navy's own language: beta only (1.2.75-beta.3) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Campaign, economy and politics
 
@@ -97,7 +97,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Admiral command limit | - | 12 ships until 1909, 16 from 1910, 24 from 1930; ships beyond it shoot worse and obey orders late (better crews halve both) | stable since 1.2.77 |
 | Control zone | 20-100 km by tonnage (as in DIP) | Grows with the speed of the slowest ship and the shortest range in the force, up to 300 km | stable since 1.2.77 |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Naval aviation
 
@@ -112,7 +112,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Cost of carriers | Base game cost | 3 times the build cost, 5 times the upkeep | beta only (since 1.2.78-beta.165) |
 | Carriers on the map | - | Carrier strikes on enemy forces and ports within the air group's radius | beta only (since 1.2.78-beta.179) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Submarines and mines
 
@@ -121,7 +121,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Submarines | Abstract campaign submarines only | Submarine designer (submarine hulls, tubes, deck guns); historical submarine and anti-submarine data; submarines in battle as a test feature | beta only, experimental switches (since 1.2.78-beta.41) |
 | Mines | - | Minefields in the campaign, mine technologies (added to older saves), minelayers | beta only (since 1.2.78-beta.188) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Armour and survivability
 
@@ -132,7 +132,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Upper works | One value for all ships | Upper works armour by ship type; HE against turrets judged by the plate | beta only (since 1.2.78-beta.176) |
 | Capsizing | Base game | Battleships capsize more readily after heavy flooding | beta only (since 1.2.78-beta.169) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Battle presentation and weather
 
@@ -144,7 +144,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Ships | Base game look | Weathered steel, rust that grows with time at sea since the last port call, navy-specific paint; funnel smoke by engine, power, speed and wind | beta only (since 1.2.78-beta.312) |
 | Screenshots | - | Close-up and aircraft-view screenshots from the F10 panel | beta only (since 1.2.78-beta.277) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Campaign additions in the beta
 
@@ -158,7 +158,7 @@ _Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.
 | Task forces | Base game orders | Return to port, fleet operations, names; AI forces gather before they attack | beta only (since 1.2.78-beta.132) |
 | Bailouts | Base game | Every further bailout costs more naval prestige | beta only (since 1.2.78-beta.299) |
 
-_Reference: Iron Admiral 1.2.78-beta.1002 (DIP_GG_Fixes 1.11.2269) / stable 1.2.77.10, 17 November 2026._
+_Reference: Iron Admiral 1.2.78-beta.1003 (DIP_GG_Fixes 1.11.2270) / stable 1.2.77.10, 17 November 2026._
 
 ## Sources
 
