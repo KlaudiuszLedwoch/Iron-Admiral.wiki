@@ -13,6 +13,7 @@ stable 1.2.77.10 / beta 1.2.78-beta.1016
   - [D. Updating](Installation#d-updating)
   - [E. Uninstall](Installation#e-uninstall)
   - [F. Troubleshooting](Installation#f-troubleshooting)
+- [Installing on macOS (Apple Silicon)](Running-Iron-Admiral-on-macOS)
 - [Reporting problems](Reporting-problems)
   - [1. Create the report](Reporting-problems#1-create-the-report)
   - [2. Add it on GitHub](Reporting-problems#2-add-it-on-github)
