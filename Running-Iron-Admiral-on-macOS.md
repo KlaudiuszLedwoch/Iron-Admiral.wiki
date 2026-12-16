@@ -6,6 +6,38 @@ This guide covers the Windows Steam edition of **Ultimate Admiral: Dreadnoughts 
 
 **Tested result** — The game reached the main menu on macOS Tahoe 26.6.2. The game process loaded D3DMetal 4.0 beta 4, and MelonLoader reported Iron Admiral 1.2.77.10. Large battles and long campaigns have not been tested.
 
+## Mac Setup 0.1.0 • experimental preview
+
+**[Download Iron Admiral Mac Setup for Apple Silicon (.dmg, 1.1 MB)](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases/download/v1.2.77.10/Iron-Admiral-Mac-Setup-0.1.0.dmg)** · [Release files](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases/tag/v1.2.77.10) · [Manual setup](#tested-versions)
+
+> **Back up your campaign saves before testing.** An older campaign crashed during loading on a separate setup using Iron Admiral 1.2.78-beta.1016 and MelonLoader 0.7.3. That setup reached the main menu first. The cause is unknown. This installer uses stable **1.2.77.10** and **MelonLoader 0.6.6**. Loading existing campaigns is unverified on this combination too. Use an empty slot for testing and take care with Steam Cloud.
+
+Use Setup for a **new installation**. It creates `~/Applications/Iron Admiral Mac.app` and leaves other wrappers in place. If UAD already works in another wrapper, the manual update instructions in step 5 below let you keep that Steam session.
+
+**Requirements** — Apple Silicon, macOS 15 or later, [Rosetta](https://support.apple.com/en-us/102527), internet access and your own [Steam copy of UAD](https://store.steampowered.com/app/1069660/). Allow about 20 GB of free space. You need to sign in to Windows Steam in the new wrapper. Enter credentials only in Steam.
+
+### First installation
+
+1. Download the disk image. The app has an ad hoc signature and **is not notarized by Apple**. macOS may block it. Review [Apple's security guidance](https://support.apple.com/en-us/102445) and verify the download before deciding whether to run it. You can inspect the source inside the DMG or use the manual guide below. Keep Gatekeeper and SIP enabled.
+2. Drag **Iron Admiral Setup** to Applications and eject the disk image. Quit all Wine apps and keep them closed during installation. Open **Iron Admiral Setup** and click **Install**. The first run can take several minutes.
+3. **Base game.** Click **Open Windows Steam**, sign in and install UAD in the default Windows Steam library. Start UAD once. At the main menu, quit UAD, choose **Steam → Exit** in Windows Steam and wait for the wrapper to close.
+4. **MelonLoader.** Reopen **Iron Admiral Setup**, choose **Continue**, then **Launch UAD**. Let MelonLoader generate its files with internet access. At the main menu quit UAD and exit Windows Steam again.
+5. **Iron Admiral.** Reopen **Iron Admiral Setup** and click **Continue** to install the mod. Choose **Play**. For future sessions, double-click **Iron Admiral Mac.app** in your user's Applications folder. Check the log as described in step 6 below.
+
+Setup downloads the [Sikarugir template](https://github.com/Sikarugir-App/Template/releases/tag/v1.0) (1.0.31, including D3DMetal 4.0 beta 4), [Wine engine](https://github.com/Sikarugir-App/Engines/releases/tag/v1.0) (WS12WineSikarugir11.0_1), Microsoft runtimes, Windows Steam, MelonLoader and Iron Admiral from their publishers. Each download is checked against a pinned SHA-256 digest. The game, account files and saves are excluded. Review upstream terms before installation. Use on Apple hardware for personal, non-commercial evaluation.
+
+**Download SHA-256**
+
+```text
+96dc2d35f1c061538f16e93ab60aec501ca7204e06dbb5acde2f21f3fcad5c6a
+```
+
+**What was tested.** The clean wrapper, runtime installers and Steam installation were tested locally. Loader and mod file placement were tested with a simulated game folder. A separate existing wrapper reached the main menu. A full fresh installation through Steam sign-in, campaign loading and battles has not been verified.
+
+**If Setup stops**, quit other Wine apps, wait for their processes to close and reopen Setup. Check `~/Library/Application Support/Iron Admiral Mac Setup/setup.log`. If a publisher changes a file, Setup stops on a checksum mismatch. Use an updated installer or the manual guide. Reopening Setup after installation checks the latest stable version on GitHub without applying it. Never share your entire wrapper or unredacted account files.
+
+## Manual installation
+
 ## Tested versions
 
 | Component | Version or setting |
@@ -17,7 +49,7 @@ This guide covers the Windows Steam edition of **Ultimate Admiral: Dreadnoughts 
 | Mod loader | MelonLoader 0.6.6 x64 |
 | Mod | Iron Admiral 1.2.77.10, DIP_GG_Fixes 1.11.8654, TweaksAndFixes 3.21.1 |
 
-**Use MelonLoader 0.6.6 for this setup.** The Mac launch test did not cover MelonLoader 0.7.3 or the beta build of Iron Admiral. Microsoft has [ended support for .NET 6](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). This setup uses it for MelonLoader 0.6.6.
+**Use MelonLoader 0.6.6 for this setup.** The separate beta test with 0.7.3 is described above. Microsoft has [ended support for .NET 6](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). This setup uses it for MelonLoader 0.6.6.
 
 ## 1. Set up Windows Steam
 

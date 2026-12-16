@@ -1,6 +1,6 @@
 # Installation
 
-**Playing on an Apple Silicon Mac?** Follow the [macOS installation guide](Running-Iron-Admiral-on-macOS) for Sikarugir, Windows Steam and D3DMetal.
+**Playing on an Apple Silicon Mac?** Follow the [Mac Setup preview and manual installation guide](Running-Iron-Admiral-on-macOS) for Sikarugir, Windows Steam and D3DMetal.
 
 _Reference: Iron Admiral 1.2.78-beta.1016 (DIP_GG_Fixes 1.11.2289) / stable 1.2.77.9, 15 November 2026._
 
