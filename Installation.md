@@ -47,7 +47,7 @@ Use this when you already have MelonLoader 0.6.6, or the installer cannot set it
 
 ## D. Updating
 
-- Current versions: stable **1.2.77.10**, beta **1.2.78-beta.1014**.
+- Current versions: stable **1.2.77.10**, beta **1.2.78-beta.1015**.
 - The game tells you when a newer version exists (in-game updater, F10 panel). The updater follows the line of the package you installed; the *Beta updates* switch in the F10 panel follows the beta line instead of the stable one.
 - By hand: install the new zip the same way; the installer backs up the previous Mods folder.
 - The beta is published only on [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (pre-release) and through the in-game updater, not on Nexus. See [Beta testing](Beta-testing).
