@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.77.10 / beta 1.2.78-beta.1016
+stable 1.2.77.10 / beta 1.2.78-beta.1017
 
 **Start**
 - [Home](Home)
@@ -13,7 +13,6 @@ stable 1.2.77.10 / beta 1.2.78-beta.1016
   - [D. Updating](Installation#d-updating)
   - [E. Uninstall](Installation#e-uninstall)
   - [F. Troubleshooting](Installation#f-troubleshooting)
-- [Mac Setup (Apple Silicon)](Running-Iron-Admiral-on-macOS)
 - [Reporting problems](Reporting-problems)
   - [1. Create the report](Reporting-problems#1-create-the-report)
   - [2. Add it on GitHub](Reporting-problems#2-add-it-on-github)
@@ -227,6 +226,17 @@ stable 1.2.77.10 / beta 1.2.78-beta.1016
   - [5. A tested preset](ReShade-guide#5-a-tested-preset)
   - [6. Frame rate](ReShade-guide#6-frame-rate)
   - [7. Known effects on the interface](ReShade-guide#7-known-effects-on-the-interface)
+- [Running Iron Admiral on macOS with Apple Silicon](Running-Iron-Admiral-on-macOS)
+  - [Mac Setup 0.1.0 • experimental preview](Running-Iron-Admiral-on-macOS#mac-setup-010--experimental-preview)
+  - [Manual installation](Running-Iron-Admiral-on-macOS#manual-installation)
+  - [Tested versions](Running-Iron-Admiral-on-macOS#tested-versions)
+  - [1. Set up Windows Steam](Running-Iron-Admiral-on-macOS#1-set-up-windows-steam)
+  - [2. Update the wrapper's graphics libraries](Running-Iron-Admiral-on-macOS#2-update-the-wrappers-graphics-libraries)
+  - [3. Install the Windows dependencies](Running-Iron-Admiral-on-macOS#3-install-the-windows-dependencies)
+  - [4. Load MelonLoader](Running-Iron-Admiral-on-macOS#4-load-melonloader)
+  - [5. Install or update Iron Admiral](Running-Iron-Admiral-on-macOS#5-install-or-update-iron-admiral)
+  - [6. Launch and verify](Running-Iron-Admiral-on-macOS#6-launch-and-verify)
+  - [Troubleshooting and rollback](Running-Iron-Admiral-on-macOS#troubleshooting-and-rollback)
 - [Videos](Videos)
   - [Installation guide](Videos#installation-guide)
   - [Carrier designer, 7 December 2026](Videos#carrier-designer-7-december-2026)

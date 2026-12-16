@@ -1,6 +1,6 @@
 # Feature overview (EN / PL)
 
-_Mirror of `OPIS_FUNKCJI_PL_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 16 December 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.1016. The repository file is the source of truth._
+_Mirror of `OPIS_FUNKCJI_PL_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 16 December 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.1017. The repository file is the source of truth._
 
 ```text
 Iron Admiral 1.2.77.10 (DIP_GG_Fixes 1.11.8654) - CO DAJE TEN MOD
@@ -490,7 +490,7 @@ biblioteki tylko wtedy, gdy zmienia się biblioteka.
 
 Dwa pliki do pobrania: Iron_Admiral_1.2.77.10_Nexus.zip (instalator; MelonLoader
 pobierany z oficjalnego wydania) i Iron_Admiral_1.2.77.10_Mods_only.zip (sam folder
-Mods dla osób z działającym MelonLoaderem 0.6.6).
+Mods dla osób z działającym MelonLoaderem 0.7.3 lub 0.6.6).
 
 
 ============================================================================
@@ -981,5 +981,5 @@ when the DLL does.
 
 Two downloads: Iron_Admiral_1.2.77.10_Nexus.zip (installer; MelonLoader fetched from
 the official release) and Iron_Admiral_1.2.77.10_Mods_only.zip (the Mods folder only,
-for those already running MelonLoader 0.6.6).
+for those already running MelonLoader 0.7.3 or 0.6.6).
 ```
