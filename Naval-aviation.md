@@ -1,6 +1,6 @@
 # Naval aviation
 
-_Reference: Iron Admiral 1.2.78-beta.828 (DIP_GG_Fixes 1.11.2074) / stable 1.2.77.10, 3 December 2026._
+_Reference: Iron Admiral 1.2.78-beta.1015 (DIP_GG_Fixes 1.11.2288), 16 December 2026._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -8,6 +8,15 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 *A spotting seaplane leaves the catapult of a British battleship.*
 
 ## Spotting aircraft
+
+**Which ships carry one.** There is no catapult part to place in the designer. A ship carries a spotting aircraft by itself when all of these hold:
+
+- it is a battleship, battlecruiser, heavy or light cruiser;
+- it displaces at least 10,000 tons;
+- it was designed in 1922 or later;
+- in a campaign, your nation has researched Shipboard Catapult (Naval Aviation); in a custom battle, the battle is in 1922 or later.
+
+**What it does.** In daylight it is fired off the catapult shortly before the main battery opens fire; the dispatch log reports "spotting aircraft catapulted". While it is up, it reports the fall of shot beyond what the ship's own control top can see. Hit chance starts to rise at about 12 km and reaches the full bonus at about 18 km: +10 % with the catapult, +25 % with Aerial Gunnery Spotting (custom battles from 1925). There is no bonus at night or when no aircraft is up. Switches: NavalAviationSpotting (F10 183), NavalAviationSpotterPlanes (F10 185).
 
 - Battleships and cruisers with a catapult launch a spotting seaplane when the weather allows it (wind up to Beaufort 4 - above that the seaplane could not be recovered).
 - The seaplane reveals enemy ships within its sight, for both sides - it lifts the fog of war like a ship would.
@@ -38,6 +47,10 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 
 ![A target under attack](images/naval-aviation-shore-wave-run-in.jpg)
 *A battleship under attack by a shore-based wave.*
+
+## Dive bombers
+
+Carrier strike waves include dive bombers where the nation flew them: the United States, Japan, Germany and Britain in the late 1930s, and the other nations from 1936 with a small share. The share of fighters and dive bombers follows each navy's historical air groups. The carrier designer has buttons to set the shares yourself in tenths (CarrierAirMix); AI designs keep the historical mix. Dive bombers come in at about 3,000 m, dive steeply and release at about 600 m. The bomb hits the deck or the upper works, with accuracy from about 15 % in the 1920s to about 35 % around 1940; heavy flak lowers it. General-purpose bombs burst on deck, while later semi-armour-piercing and armour-piercing bombs can go through a deck. An armoured flight deck stops most bombs; a wooden deck lets them into the hangar. Turrets and barbettes are almost immune. Switch: CarrierDiveBombers (F10 341).
 
 ## Aircraft and anti-aircraft fire in battle
 
