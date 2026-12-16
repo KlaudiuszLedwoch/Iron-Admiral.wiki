@@ -58,6 +58,21 @@ Carrier strike waves include dive bombers where the nation flew them: the United
 - **Squadron cards:** your squadrons appear as cards above the bottom bar (Strike, Return, choose the target); enemy squadrons in the air are shown as icons.
 - **Anti-aircraft fire:** every ship defends itself with its own anti-aircraft guns. More and newer AA mounts shoot down more aircraft; a ship stripped of its AA by gunfire is easier prey.
 
+**Which guns fire at aircraft.**
+- **Under 4 in:** fire at aircraft directly, always.
+- **4 to 5.5 in:** fire directly as dual-purpose guns once your navy has the high-angle director technology (campaign: the third anti-aircraft technology; custom battles: from 1930). Before that, they only join the splash barrage.
+- **Over 5.5 in:** never fire at aircraft directly. They only add to the splash barrage against low-flying torpedo planes.
+- **Light guns:** from the light automatic guns technology (campaign: the fifth anti-aircraft technology; custom battles: from 1937), every ship also has light 20-40 mm mountings that are not drawn: one per 4,000 t, at most 12.
+
+**Giving your aircraft a target.**
+1. Click the squadron card in the bottom-right row. The squadron strip opens.
+2. Click an enemy ship, on the water or by its icon. Its name appears in the Target cell.
+3. Press Strike. With no enemy selected, the squadron attacks the nearest one.
+
+Return sends the squadron back to its carrier. Fighters also have CAP (a patrol over the carrier) and Escort (one button for each of your strike squadrons). An enemy you cannot see cannot be selected.
+
+**When carriers do not launch.** Aircraft do not take off at night, in poor visibility, or in wind above the limit of their period: about Beaufort 4 for the aircraft of the 1910s, Beaufort 6 in the 1920s and Beaufort 7 from the 1930s. A wave held back by night or weather is tried again when conditions improve. Aircraft already in the air do not turn back when the weather gets worse.
+
 ## Pilots, training and aces (beta.439)
 
 Your naval air arm is as good as its pilots. Every nation has a pilot skill - green, trained, veteran or elite - shown with the reserve of trained pilots in the CV tab (P on the campaign map).
@@ -79,6 +94,8 @@ Naval aviation has a budget of its own - the fourth slider in the game's **Finan
 - Every aircraft shot down in a campaign battle is lost from the strength.
 - The AI spends by doctrine: Japan 150%, USA 130%, Britain 100%, Italy 90%, France 80%, Germany 70%, the others 80%.
 - Switches: *NavalAviationBudget* (#214), *NavalAviationBudgetStep* (#215, 10 points a month), *NavalAviationBudgetPool* (#216), *NavalAviationBudgetAi* (#217).
+
+**Land-based aircraft.** The Naval Aviation slider in the Finances window (0-200% of the historical upkeep) sets the strength of all naval aviation: carriers and shore-based strikes together. Numbers per port and a mix of aircraft types for land-based aircraft do not exist yet.
 
 ## Carriers as ships
 

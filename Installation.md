@@ -66,3 +66,6 @@ Use this when you already have MelonLoader 0.6.6, or the installer cannot set it
 - Iron Admiral is a modification; do not report issues with the modded game to Game-Labs.
 
 The full README is in the package and in the repository: [README_EN.txt](https://github.com/KlaudiuszLedwoch/Iron-Admiral/blob/main/README_EN.txt) · [README_PL.txt](https://github.com/KlaudiuszLedwoch/Iron-Admiral/blob/main/README_PL.txt) (Polish).
+
+**Language.** The mod's own texts (windows, reports, tooltips) are in English. The game itself can stay in your language.
+
