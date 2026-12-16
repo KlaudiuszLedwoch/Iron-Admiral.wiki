@@ -1,6 +1,6 @@
 # Frame rate - what costs what
 
-_Reference: Iron Admiral 1.2.78-beta.419, 18 November 2026. The same text is in the game's Help (Esc -> Help -> Iron Admiral - new mechanics -> Frame rate)._
+_Reference: Iron Admiral 1.2.78-beta.1015, 16 December 2026. The effect measurements below are from beta 419 (18 November 2026)._
 
 ## Measured cost of the mod's effects
 
@@ -31,14 +31,17 @@ No single effect dominates any more.
   2. mod effects off (hull foam, wake, mist, fire glow and others)
   3. shadows at half distance
   4. no shadows
-  5. less detail far away, no anti-aliasing
+  5. less detail far away
   6. the 3D scene drawn at 1920x1080
   7. the 3D scene drawn at 1280x720
+
+  Your anti-aliasing setting is never changed (since beta 795). Steps 6 and 7 are used only where the graphics API supports dynamic resolution; with DirectX 11 they are skipped, and the log says so.
 
   The order tiles, squadron cards, labels and windows of the mod are drawn on top at full resolution and stay sharp. Above the upper value (60 fps) for 12 s it steps back up. A step that gives no frames is skipped (resolution steps when the processor is the limit, effect steps when the graphics card is). Everything returns when the battle ends.
 - Independent of the frame rate, the mod's sea effects are dropped when the camera is far from the ships: some from 1.5 km, the rest from 4 km.
 - The frame counter (**FpsCounter**) shows next to the number whether the processor (CPU limit) or the graphics card (GPU limit) holds the frame rate back.
 - Short of frames in a large battle: **VisualHullFoam** and **VisualWake** off give the most.
+- Off by default since December 2026: **VisualHullCaustic** (light reflected from the water on the hull) and **VisualSeaMist** (the low haze above the wake).
 
 Most of the processor time in a battle goes to the game itself - the number of ships and shells at once. Graphics settings change that only a little.
 
