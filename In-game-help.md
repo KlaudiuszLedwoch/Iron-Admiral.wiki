@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.1018 (DIP_GG_Fixes 1.11.2291) / stable 1.2.77.10, 17 December 2026._
+_Reference: Iron Admiral 1.2.78-beta.1019 (DIP_GG_Fixes 1.11.2292) / stable 1.2.77.10, 17 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -1449,6 +1449,10 @@ Continued from the previous chapter.
 *#178 PlayerDesignsFirst* (default ON)
 [ON] Your own designs (saved to the shared designs) are chosen first when a nation picks a shared design - in the campaign and in custom battles - before the historical classes and other designs.
 [OFF] Your designs are chosen like any other shared design.
+
+*#552 RefitBuildNew* (default ON)
+[ON] In the campaign, saving a refit design also adds a copy of it to your designs, named "<name> (new build)". New ships can be built from the copy, with the normal tonnage, treaty and technology checks, build time and cost. The refit design stays and refits the existing ships of the class.
+[OFF] As in the unmodded game: a refit design only refits existing ships.
 
 *#179 CustomBattleSaveDesigns* (default ON)
 [ON] Custom battles: every ship you finish in the constructor is saved to the shared designs (as with the save button), for its nation and year.
