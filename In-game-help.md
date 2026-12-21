@@ -22,7 +22,7 @@ _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's bu
 
 The add-on writes what it does to MelonLoader/Latest.log - useful when something looks odd.
 
-*Submarines.* Iron Admiral is built on DIP, and DIP switched submarines off. You can switch them back on at F10 > Campaign AI > Submarines (343); this needs a restart. They are still experimental, and the work to bring them back goes on beta by beta.
+*Submarines.* Iron Admiral is built on DIP, and DIP switched submarines off. You can switch them back on in F10: tab "Ministry of Grand Schemes" (campaign AI), switch #343 Submarines; this needs a restart. The switches in each tab are sorted by their number and spread over several pages - use the < and > buttons at the bottom of the window; the line above them shows which numbers the page holds. Custom battles have their own switch, #518 CustomBattleSubs, on one of the last pages of the tab "Ministry of Cunning Tactics" (battle AI). They are still experimental, and the work to bring them back goes on beta by beta.
 
 *Language.* The mod's own texts (windows, reports, tooltips) are in English. The game itself can stay in your language.
 
