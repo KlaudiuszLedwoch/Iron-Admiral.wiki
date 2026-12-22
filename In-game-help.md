@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.1027 (DIP_GG_Fixes 1.11.2300) / stable 1.2.77.10, 22 December 2026._
+_Reference: Iron Admiral 1.2.78-beta.1028 (DIP_GG_Fixes 1.11.2301) / stable 1.2.77.10, 22 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -368,6 +368,7 @@ Measured on 18 November 2026 (beta 415): the same battle of 6 ships at 3840x2160
 - Independent of the frame rate, the mod's sea effects are dropped when the camera is far from the ships: some from 1.5 km, the rest from 4 km.
 - The frame counter (FpsCounter) shows next to the number whether the processor (CPU limit) or the graphics card (GPU limit) holds the frame rate back.
 - Short of frames in a large battle: VisualHullFoam and VisualWake off give the most.
+- Large carrier battles: AirSimpleShapes (#555, off by default) draws aircraft farther than 350 m from the camera as simple one-colour shapes instead of their full models. It helps the frame rate when many aircraft are in the air, but they look plainer. It can be switched during a battle.
 
 Most of the processor time in a battle goes to the game itself - the number of ships and shells at once. Graphics settings change that only a little.
 
