@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78-beta.1030 (DIP_GG_Fixes 1.11.2303) / stable 1.2.77.10, 22 December 2026._
+_Reference: Iron Admiral 1.2.78-beta.1031 (DIP_GG_Fixes 1.11.2304) / stable 1.2.77.10, 22 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -531,9 +531,9 @@ There is no catapult part to place in the designer. A ship carries a spotting ai
 
 Smaller or older ships carry no aircraft.
 
-*How you see it.* In daylight, shortly before the main battery opens fire, the aircraft is fired off the catapult. The dispatch log reports "spotting aircraft catapulted", and the aircraft circles on your side of the target, out of reach of its anti-aircraft guns. At dusk, or when its ship sinks, it lands in the wake and is hoisted in.
+*How you see it.* In daylight, shortly before the main battery opens fire, the aircraft is fired off the catapult. The dispatch log reports "spotting aircraft catapulted", and the aircraft looks for the enemy: with no enemy known it searches ahead of the ship, 12-18 km out, several aircraft side by side; when your side sees an enemy it goes there and stays in touch; when your ship has a target it circles on your side of it, in poor visibility closer in and all the way round it, out of reach of its anti-aircraft guns; an enemy that is lost is looked for where it was last seen. At dusk, or when its ship sinks, it lands in the wake and is hoisted in.
 
-*What it does.* While the aircraft is up it reports the fall of shot beyond what the ship's own control top can see. Hit chance rises from about 12 km and reaches its full bonus at about 18 km: +10% with the catapult, +25% once *Aerial Gunnery Spotting* is researched (in custom battles from 1925). There is no bonus at night or when no aircraft is up.
+*What it does.* While the aircraft can see your ship's target it reports the fall of shot beyond what the ship's own control top can see. Hit chance rises from about 12 km and reaches its full bonus at about 18 km: +10% with the catapult, +25% once *Aerial Gunnery Spotting* is researched (in custom battles from 1925). There is no bonus at night, when no aircraft is up, or while the target is farther from the aircraft than it can see (up to 20 km, less in poor visibility).
 
 *Switches.* F10 > Battle AI: NavalAviationSpotting (183) turns the bonus on or off; NavalAviationSpotterPlanes (185) flies the aircraft (off = the bonus without the aircraft).
 
@@ -796,7 +796,7 @@ Continued from the previous chapter.
 [OFF] No spotting aircraft - the hit chance does not depend on catapults and air spotting.
 
 *#185 NavalAviationSpotterPlanes* (default ON)
-[ON] The spotting aircraft are flown - fired off the catapult before the main battery opens, circling on the own side of the target, back to the ship's wake at dusk, the spotting bonus counts only while the aircraft is up.
+[ON] The spotting aircraft are flown - fired off the catapult before the main battery opens, with no enemy known they search ahead of the ship, then they circle on your side of the ship's target, in poor visibility all the way round it, and at dusk they come back to the ship's wake. The spotting bonus counts only while the aircraft has the target in sight.
 [OFF] No spotting aircraft drawn - the spotting bonus applies without them.
 
 *#186 NavalAviationAirRecon* (default ON)
