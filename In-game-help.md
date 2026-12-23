@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78.1 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78.1, 23 December 2026._
+_Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -153,11 +153,11 @@ Research is slower and the economy tighter than in the base game - choices matte
 
 *Monthly report* - a short treasury summary after each turn with warnings for important events. It can be switched off from the report itself.
 
-*Updates* - at game start the mod checks for a newer version and offers a Download button; nothing is downloaded without your click.
+*Updates* - at game start the mod checks for a newer version and offers a Download button; the new version is downloaded only after your click, or by itself if you switched that on (F10 227). Missing 3D models and ship designs shared by other players are downloaded at game start (F10 376, 319).
 
 *Settings* - press *F10* anywhere in the game to open the mod settings panel: every new mechanic, grouped by battle AI, crews and prizes, campaign AI, economy, diplomacy and information, with an ON/OFF switch and a short description. A click applies and saves at once. Fine tuning of the numbers stays in UserData/MelonPreferences.cfg, section [DIP_GG_Fixes].
 
-*Problem report* - F10, tab *Tools*, button *Create problem report*: one zip on your desktop with the logs, your mod settings and a check of your Mods folder. Attach it to your post when something goes wrong; the mod sends nothing by itself. Optional usage counters stay on your PC - the mod asks once at the first start.
+*Problem report* - F10, tab *Tools*, button *Create problem report*: one zip on your desktop with the logs, your mod settings and a check of your Mods folder. Attach it to your post when something goes wrong; the mod does not send the report. Logs, ship designs and battle replays are sent only if you switched that on (F10 158, 637, 488). Optional usage counters stay on your PC - the mod asks once at the first start.
 
 *Adding a report on GitHub* - 1. sign in at github.com (a free account is enough); 2. open github.com/KlaudiuszLedwoch/Iron-Admiral/issues (F10, Ministry of Spanners: *Open GitHub issues*) and pick the issue about your problem, or click *New issue*; 3. write what happened - nation, year, what you did and what you expected; 4. drag the report zip (or MelonLoader/Latest.log) from your desktop into the comment box, or click the attach line under it, and wait until the link to the file appears in the text; 5. click *Comment* (*Create* for a new issue). Files up to 25 MB. Nexus and Steam do not take files - attach them on GitHub and post the link there.
 
@@ -330,15 +330,15 @@ Return sends the squadron back to its carrier. Fighters also have two Patrol but
 
 Ship designs made by players travel between all Iron Admiral players, together with their battle records and the names of their designers.
 
-*How a design gets in* - switch on *Share logs* (F10, Ministry of Logs; the game also asks at start). Then each time you close the game your new shared designs and their battle record are sent to the author. Every file is signed and checked: a design must load and build in the game. Accepted designs are added to the exchange.
+*How a design gets in* - switch on *Share logs* and *Share designs* (F10 158 and 637; the game also asks in the main menu). Then each design you save in the designer is sent to the author a few seconds later, and the battle record of your designs after each battle. Every file is signed and checked: a design must load and build in the game. Accepted designs and their records are published on GitHub and given to every player.
 
 *How you get them* - at every game start the mod downloads the designs it does not have yet and adds them to your shared designs (F10: *DesignExchange*). No new beta is needed.
 
-*Your name on your designs* - F10, Ministry of Logs: *ShareCreditName*. Type the name you want to be credited with (2-40 characters). Your designs then show *Designed by <your name>* above their service record, *by <your name>* in the ranking, and you are listed in CREDITS.txt. Without a name your designs carry your anonymous tester number (for example de7f29cb...). When you add a name later, your earlier designs are renamed too.
+*Your name on your designs* - F10, Ministry of News, button *Name* at *Share logs* (158). Type the name you want to be credited with (2-40 characters). Your designs then show *Designed by <your name>* above their service record, *by <your name>* in the ranking, and you are listed in CREDITS.txt. Without a name your designs carry your random tester number (for example de7f29cb...). When you add a name later, your earlier designs are renamed too.
 
 *What it changes* - the AI and the designer rank shared designs by their battle record: designs that win are used more, designs that lose drop out. When the AI has the technologies used in a shared design of the type it needs, it takes that design instead of designing a new ship, so turns and the start of a new campaign are shorter.
 
-Nothing is sent while *Share logs* is off. No saves are sent - only logs, designs and battle records; your Windows user name is removed and the files are deleted after 90 days. More: github.com/KlaudiuszLedwoch/Iron-Admiral/wiki/Shared-designs
+While one of the two switches is off, no designs and no battle records are sent. Your Windows user name is removed from the logs. The files sent are deleted after 90 days; published designs stay. A saved game or your aircraft places on a carrier go out only when you click the button for it, battle replays only with *Share replays* on (F10 488); replays may be shown publicly on the mod's Discord and replay page. More: github.com/KlaudiuszLedwoch/Iron-Admiral/wiki/Shared-designs
 
 ## 26. Credits and licences
 
@@ -2041,15 +2041,15 @@ Continued from the previous chapter.
 
 ## 80. Settings #154-158: Info & updates (1/2)
 
-Update check, beta channel, problem reports and save compatibility. These chapters explain 10 switches of this tab.
+Update check, beta channel, sharing, problem reports and save compatibility. These chapters explain 11 switches of this tab.
 
 *#154 BetaUpdates* (default OFF - applies after a game restart)
 [ON] Beta updates (for testers): the update check offers beta versions (new features under test), off = stable versions, also back from a beta to the latest stable. Takes effect at the next start.
 [OFF] The update check offers stable versions only.
 
 *#155 CheckForUpdates* (default ON - applies after a game restart)
-[ON] At game start fetch the VERSION file of the Iron Admiral GitHub repository (one HTTPS request to raw.githubusercontent.com) and show a message when a newer release exists (1.11.9)
-[OFF] No update check at start.
+[ON] At game start, and every 5 minutes while the game runs, read the version number from the Iron Admiral GitHub repository (raw.githubusercontent.com) and show a message when a newer release exists (1.11.9)
+[OFF] No update check.
 
 *#156 CheckOtherMods* (default ON)
 [ON] At start, list other mods installed next to Iron Admiral and offer to move them to a backup folder.
@@ -2060,8 +2060,12 @@ Update check, beta channel, problem reports and save compatibility. These chapte
 [OFF] A save with parts or technologies that no longer exist may fail to load.
 
 *#158 ShareLogs* (default OFF)
-[ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod (the Windows user name is removed).
-[OFF] Nothing is sent (default).
+[ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod and teach the battle AI from the way players fight (the Windows user name is removed; a random tester number and your name, if you typed one, are added).
+[OFF] No logs, designs or battle records are sent (default).
+
+*#637 ShareDesigns* (default OFF)
+[ON] Works only while ShareLogs is on: each design you save in the designer, and the battle record of your designs after each battle, are sent to the author. Designs that pass the check are published with their record on GitHub and given to every player of the mod, with your name or your random tester number.
+[OFF] Your designs and their battle record stay on your PC (default).
 
 ## 81. Settings #159-160, #218-219, #227: Info & updates (2/2)
 
@@ -2085,5 +2089,5 @@ Continued from the previous chapter.
 
 *#227 UpdateAutoInstall* (default OFF)
 [ON] Install a newer Iron Admiral version automatically at game start (the Mods folder of the package, SHA-256 verified) - the game only asks for a restart afterwards, false = the message with the Download button.
-[OFF] A message with the Download button, nothing is downloaded unless clicked.
+[OFF] A message with the Download button, the new version is downloaded only after a click.
 
