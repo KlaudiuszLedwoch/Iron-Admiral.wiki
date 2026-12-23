@@ -4,15 +4,18 @@
 
 _Reference: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78, 23 December 2026._
 
-Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam, Windows): MelonLoader 0.7.3, TweaksAndFixes 3.21.1, the DIP The Great Game 1.3.5 data with all changes, the DIP_GG_Fixes add-on and its source code. Close the game before installing. Internet access is needed during installation and on the first launch.
+Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam, Windows): MelonLoader 0.7.3, TweaksAndFixes 3.21.1, the DIP The Great Game 1.3.5 data with all changes and the DIP_GG_Fixes add-on. Close the game before installing. Internet access is needed during installation and on the first launch.
 
-Downloads: [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) (stable) · [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*).
+Downloads:
+
+- [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) (stable): *Nexus Manual* and *Mods Only*. Both hold no installer and no scripts - follow section C.
+- [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*): Iron_Admiral_<version>_Nexus.zip with Install.bat (section A) and Iron_Admiral_<version>_Mods_only.zip (section C).
 
 **Video guide:** [How to install Iron Admiral (with only a vanilla 1.7 to start with)](https://www.youtube.com/watch?v=BFPT2m2GOTk) - a step-by-step installation starting from a clean game, by the YouTube channel *Ultimate Admiral Dreadnoughts Carriers 1.7*. The written steps below follow the same order.
 
 ## A. One-click install (recommended)
 
-1. Download Iron_Admiral_<version>_Nexus.zip from [Nexus](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) or [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases).
+1. Download Iron_Admiral_<version>_Nexus.zip from [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases). This file is not on Nexus.
 2. Extract the zip anywhere (not into the game folder). **Install.bat is only in the _Nexus.zip** (not in _Mods_only.zip), and after extracting it sits one folder down: Iron_Admiral_<version>_Nexus\Install.bat.
 3. Close the game.
 4. Double-click **Install.bat**. It runs installer\Install.ps1, a plain-text PowerShell script you can read first. No exe. The script:
@@ -27,7 +30,7 @@ Downloads: [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mo
 
 ## B. One-file setup script (everything in one go)
 
-Install-IronAdmiral.ps1 (repository root and Nexus zip) installs the .NET 6 runtime, the VC++ Redistributable, MelonLoader 0.7.3 and the latest Iron Admiral in one run; the old Mods folder is kept as Mods_backup_<date>.
+Install-IronAdmiral.ps1 (repository root and the zip with Install.bat) installs the .NET 6 runtime, the VC++ Redistributable, MelonLoader 0.7.3 and the latest Iron Admiral in one run; the old Mods folder is kept as Mods_backup_<date>.
 
 1. Close the game.
 2. Right-click Install-IronAdmiral.ps1 > *Run with PowerShell*, or in a console:
@@ -44,7 +47,7 @@ Use this when you already have MelonLoader 0.7.3 (0.6.6 also works), or the inst
 4. Download MelonLoader.x64.zip from the official [MelonLoader 0.7.3 release](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3) (Assets). 0.7.3 is the tested version; 0.6.6 still works.
 5. Unzip it straight into the game folder (Steam: right-click the game > *Manage* > *Browse local files*), so that the MelonLoader folder, version.dll and dobby.dll sit next to Ultimate Admiral Dreadnoughts.exe.
 6. Start the game once (a few minutes, internet needed), then close it.
-7. Unzip Iron_Admiral_<version>_Mods_only.zip into the game folder so that <game folder>\Mods\TweaksAndFixes.dll exists.
+7. Unzip Iron_Admiral_<version>_Mods_only.zip into the game folder so that <game folder>\Mods\TweaksAndFixes.dll exists. With the *Nexus Manual* file: unzip it anywhere and copy its Mods folder into the game folder.
 8. Start the game.
 
 ## D. Updating
