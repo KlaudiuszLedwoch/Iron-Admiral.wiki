@@ -1,10 +1,10 @@
 # Feature overview (EN / PL)
 
-_Mirror of `OPIS_FUNKCJI_PL_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 22 December 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.1032. The repository file is the source of truth._
+_Mirror of `OPIS_FUNKCJI_PL_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 23 December 2026. Stable: 1.2.78, beta: 1.2.78. The repository file is the source of truth._
 
 ```text
-Iron Admiral 1.2.77.10 (DIP_GG_Fixes 1.11.8654) - CO DAJE TEN MOD
-Opis z dnia 22 października 2026. Najnowsza wersja: Iron Admiral 1.2.77.10 (DIP_GG_Fixes 1.11.8654).
+Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) - CO DAJE TEN MOD
+Opis z dnia 22 października 2026. Najnowsza wersja: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307).
 Opis funkcji w aktualnej wersji, od najważniejszych dla gracza. Pełne uzasadnienia i źródła: CHANGELOG_PL.txt (103 sekcji).
 ============================================================================
 
@@ -223,11 +223,12 @@ Instalacja jednym kliknięciem, pełne odinstalowanie, kod źródłowy w paczce.
 - Dodatek łapie dwa błędy w kodzie gry, które w DIP przerywały przeliczanie
   tury ("An item with the same key has already been added").
 - Sprawdzanie aktualizacji i aktualizacja jednym kliknięciem. Przy starcie
-  dodatek porównuje zainstalowaną wersję z repozytorium GitHub i pokazuje
-  komunikat, gdy jest nowsza - jedno żądanie HTTPS, nic nie jest wysyłane.
-  Komunikat ma przycisk Pobierz: dopiero po kliknięciu paczka Mods jest
-  pobierana z wydania GitHub, weryfikowana (SHA-256) i instalowana; potem
-  restart gry. Wyłączniki: CheckForUpdates, UpdateDownloadButton.
+  dodatek porównuje zainstalowaną wersję z repozytorium GitHub - jedno
+  żądanie HTTPS, nic nie jest wysyłane. Nowszą wersję pokazuje czerwony
+  przycisk po lewej stronie u góry menu głównego i na mapie kampanii.
+  Przycisk od razu pobiera paczkę Mods z wydania GitHub, sprawdza ją
+  (SHA-256) i instaluje; nowa wersja działa po następnym uruchomieniu gry.
+  Wyłącznik: CheckForUpdates.
 - Każda funkcja dodatku ma przełącznik i wartości w
   UserData\MelonPreferences.cfg [DIP_GG_Fixes]; doktryny w battleDoctrines.csv,
   profile badań w techBonuses.csv. Nic nie jest narzucone.
@@ -488,14 +489,14 @@ biblioteki tylko wtedy, gdy zmienia się biblioteka.
   dystansu bez szans na przebicie, zygzak w podejściu.
 
 
-Dwa pliki do pobrania: Iron_Admiral_1.2.77.10_Nexus.zip (instalator; MelonLoader
-pobierany z oficjalnego wydania) i Iron_Admiral_1.2.77.10_Mods_only.zip (sam folder
+Dwa pliki do pobrania: Iron_Admiral_1.2.78_Nexus.zip (instalator; MelonLoader
+pobierany z oficjalnego wydania) i Iron_Admiral_1.2.78_Mods_only.zip (sam folder
 Mods dla osób z działającym MelonLoaderem 0.7.3 lub 0.6.6).
 
 
 ============================================================================
-Iron Admiral 1.2.77.10 (DIP_GG_Fixes 1.11.8654) - WHAT THIS MOD DOES
-Description as of 22 October 2026. Latest version: Iron Admiral 1.2.77.10 (DIP_GG_Fixes 1.11.8654).
+Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) - WHAT THIS MOD DOES
+Description as of 22 October 2026. Latest version: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307).
 Feature overview of the current version, most important for the player first. Full reasoning and sources: CHANGELOG_EN.txt (103 sections).
 ============================================================================
 
@@ -716,11 +717,12 @@ files cannot reach. One-click install, full uninstall, source code included.
 - The add-on catches two bugs in the game's own code that aborted turn
   processing in DIP ("An item with the same key has already been added").
 - Update check and one-click update. At start the add-on compares the
-  installed version with the GitHub repository and shows a message when a
-  newer build exists - one HTTPS request, nothing sent. The message has a
-  Download button: only after you click it the Mods package is fetched from
-  the GitHub release, verified (SHA-256) and installed; restart the game
-  afterwards. Switches: CheckForUpdates, UpdateDownloadButton.
+  installed version with the GitHub repository - one HTTPS request, nothing
+  sent. A red button at the upper left of the main menu and on the campaign
+  map shows a newer version. The button downloads the Mods package from the
+  GitHub release at once, verifies it (SHA-256) and installs it; the new
+  version is active after the next start of the game.
+  Switch: CheckForUpdates.
 - Every add-on feature has a switch and values in
   UserData\MelonPreferences.cfg [DIP_GG_Fixes]; doctrines in
   battleDoctrines.csv, research profiles in techBonuses.csv. Nothing is forced.
@@ -979,7 +981,7 @@ when the DLL does.
   without a chance to penetrate, evasive zigzag on the approach.
 
 
-Two downloads: Iron_Admiral_1.2.77.10_Nexus.zip (installer; MelonLoader fetched from
-the official release) and Iron_Admiral_1.2.77.10_Mods_only.zip (the Mods folder only,
+Two downloads: Iron_Admiral_1.2.78_Nexus.zip (installer; MelonLoader fetched from
+the official release) and Iron_Admiral_1.2.78_Mods_only.zip (the Mods folder only,
 for those already running MelonLoader 0.7.3 or 0.6.6).
 ```

@@ -1,9 +1,9 @@
 # Campaign guide
 
-_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 22 December 2026. Stable: 1.2.77.10, beta: 1.2.78-beta.1032. The repository file is the source of truth._
+_Mirror of `GUIDE_EN.md` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 23 December 2026. Stable: 1.2.78, beta: 1.2.78. The repository file is the source of truth._
 
 
-_Guide as of 3 December 2026. Latest stable version: Iron Admiral 1.2.77.10; latest beta: 1.2.78-beta.827. Updated with every release._
+_Guide as of 3 December 2026. Latest stable version: Iron Admiral 1.2.78; latest beta: 1.2.78-beta.827. Updated with every release._
 
 > **Iron Admiral** is a free mod for Ultimate Admiral: Dreadnoughts, built on DIP The Great Game: a battle and campaign AI that fights back, a deeper economy and historical data. Download, source code and full changelog: **https://github.com/KlaudiuszLedwoch/Iron-Admiral** (latest packages in [releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/tree/main/releases)).
 
