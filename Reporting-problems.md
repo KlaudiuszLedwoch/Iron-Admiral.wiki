@@ -1,6 +1,6 @@
 # Reporting problems
 
-The mod sends nothing by itself. When something looks wrong, make a report and add it to an issue on GitHub.
+The mod does not send reports. When something looks wrong, make a report and add it to an issue on GitHub. Logs, ship designs and battle replays are sent only if you switched that on (F10 158, 637, 488). Details: [Shared designs, Privacy](Shared-designs#privacy).
 
 ## 1. Create the report
 

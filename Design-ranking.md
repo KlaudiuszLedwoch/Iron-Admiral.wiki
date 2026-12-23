@@ -1,6 +1,6 @@
 # Design ranking
 
-Updated 2026-11-05. Battle records sent by testers with *Share logs* on (F10, Ministry of Logs). Designs with at least 3 battles; the score is the one the game itself uses to pick proven designs: (wins + draws/2 + 1) / (battles + 2), less half the share of ships sunk, so a long good record beats a short lucky one.
+Updated 2026-11-05. Battle records sent by testers with *Share logs* on (F10 158). Designs with at least 3 battles; the score is the one the game itself uses to pick proven designs: (wins + draws/2 + 1) / (battles + 2), less half the share of ships sunk, so a long good record beats a short lucky one.
 
 | # | Design | Type | Nation | Designer | Battles | W / D / L | Ships lost | Score |
 |---|---|---|---|---|---|---|---|---|
@@ -38,4 +38,4 @@ Updated 2026-11-05. Battle records sent by testers with *Share logs* on (F10, Mi
 
 ## How to get your design here
 
-Switch on *Share logs* (F10, Ministry of Logs) and set *ShareCreditName* to the name you want to be credited with. Your shared designs are sent when you save them in the designer and their battle record after each battle; see [Shared designs](Shared-designs).
+Switch on *Share logs* and *Share designs* (F10 158 and 637, Ministry of News) and set *ShareCreditName* to the name you want to be credited with. Your shared designs are sent when you save them in the designer and their battle record after each battle; see [Shared designs](Shared-designs).

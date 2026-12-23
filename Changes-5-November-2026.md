@@ -101,7 +101,7 @@ The AI great powers design their new ships in the background while you are on th
 
 ## Shared designs and your name
 
-**Share logs (betas 108-112, 160, 164).** With *Share logs* on, the mod sends me the log of each battle and of each session, and the battle record of your designs after every battle. A design you save in the designer is sent a few seconds later. Your Windows user name is removed, and nothing is sent while the switch is off.
+**Share logs (betas 108-112, 160, 164).** With *Share logs* on, the mod sends me the log of each battle and of each session, and the battle record of your designs after every battle. A design you save in the designer is sent a few seconds later. Your Windows user name is removed, and nothing of this is sent while the switch is off. Since 1.2.78.2 designs have their own switch (F10 637).
 
 **Shared designs exchange (betas 94-95, 109, 111).** At game start the mod downloads the players' designs accepted into Iron Admiral and their battle records, without waiting for a new beta. Every shared design shows its designer: "Designed by ..." in the designer, "by ..." in the design ranking. Sign your designs with *ShareCreditName* in F10 (Ministry of Logs). See [Shared designs exchange](Shared-designs) and the [Design ranking](Design-ranking).
 
