@@ -1,8 +1,8 @@
 # Beta testing
 
-_Reference: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78, 23 December 2026._
+_Reference: Iron Admiral 1.2.78.1 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78.1, 23 December 2026._
 
-_Current beta: **1.2.78** (23 December 2026, no separate beta at the moment: the beta line has the same version as the stable line). Download: [GitHub pre-release](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.78.1** (23 December 2026, no separate beta at the moment: the beta line has the same version as the stable line). Download: [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 

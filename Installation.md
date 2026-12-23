@@ -2,14 +2,15 @@
 
 **Playing on an Apple Silicon Mac?** Follow the [Mac Setup preview and manual installation guide](Running-Iron-Admiral-on-macOS) for Sikarugir, Windows Steam and D3DMetal.
 
-_Reference: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78, 23 December 2026._
+_Reference: Iron Admiral 1.2.78.1 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78.1, 23 December 2026._
 
 Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam, Windows): MelonLoader 0.7.3, TweaksAndFixes 3.21.1, the DIP The Great Game 1.3.5 data with all changes and the DIP_GG_Fixes add-on. Close the game before installing. Internet access is needed during installation and on the first launch.
 
-Downloads:
+GitHub is the place to download at the moment:
 
-- [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66) (stable): *Nexus Manual* and *Mods Only*. Both hold no installer and no scripts - follow section C.
 - [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*): Iron_Admiral_<version>_Nexus.zip with Install.bat (section A) and Iron_Admiral_<version>_Mods_only.zip (section C).
+
+If you already have the *Nexus Manual* or *Mods Only* file from [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66), follow section C; both hold no installer and no scripts.
 
 **Video guide:** [How to install Iron Admiral (with only a vanilla 1.7 to start with)](https://www.youtube.com/watch?v=BFPT2m2GOTk) - a step-by-step installation starting from a clean game, by the YouTube channel *Ultimate Admiral Dreadnoughts Carriers 1.7*. The written steps below follow the same order.
 

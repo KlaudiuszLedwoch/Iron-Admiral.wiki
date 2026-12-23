@@ -2,7 +2,7 @@
 
 _Wiki as of 23 December 2026. Stable line: **Iron Admiral 1.2.78.1**. Beta line: **1.2.78.1**._
 
-_Reference: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78, 23 December 2026._
+_Reference: Iron Admiral 1.2.78.1 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78.1, 23 December 2026._
 
 Iron Admiral is a free mod for Ultimate Admiral: Dreadnoughts, built on DIP The Great Game 1.3.5, TweaksAndFixes 3.21.1 and MelonLoader 0.6.6. It adds a battle and campaign AI that fights back, a deeper economy, fog of war, occupation and independence mechanics, series production, division, torpedo and gun orders in battle, and a historical overhaul of ballistics, penetration, damage, gun performance and ship weights.
 
@@ -27,14 +27,14 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 
 ## Downloads and links
 
-- Nexus Mods: https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66 (stable installer and Mods-only zip; the beta is on GitHub and in the in-game updater only)
+- Download: GitHub is the place to download at the moment, for the stable version and the betas: https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases (stable marked *latest*, betas marked *pre-release*)
+- Nexus Mods page: https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66
 - Discord: https://discord.gg/EgKHjQ5DB (releases posted automatically, help, bug reports, ship designs)
-- GitHub releases: https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases (stable marked *latest*, betas marked *pre-release*)
 - Web version of this wiki (searchable, plain text for language models in llms.txt): https://klaudiuszledwoch.github.io/Iron-Admiral-wiki/
 
 ## Two lines
 
-- **Stable** (branch `main`, 1.2.78): bug fixes, and the beta features that have spent three days in the beta without reported problems. Up to 1.2.74 (25 October 2026) both lines were released together while the damage model was being finished; since 26 October they are separate again.
+- **Stable** (branch `main`, 1.2.78.1): bug fixes, and the beta features that have spent three days in the beta without reported problems. Up to 1.2.74 (25 October 2026) both lines were released together while the damage model was being finished; since 26 October they are separate again.
 - **Beta** (branch `beta`, versions like 1.2.78-beta.K; right after a stable release the beta line has the same version): new features and the historical overhaul; several builds a day are normal. The game's F10 panel has a *Beta updates* switch, and the in-game updater tells you when a newer build exists.
 
 Every mechanic has its own switch in the F10 settings panel, so anything you do not like can be turned off without leaving the game.
