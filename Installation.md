@@ -2,7 +2,7 @@
 
 **Playing on an Apple Silicon Mac?** Follow the [Mac Setup preview and manual installation guide](Running-Iron-Admiral-on-macOS) for Sikarugir, Windows Steam and D3DMetal.
 
-_Reference: Iron Admiral 1.2.78-beta.1032 (DIP_GG_Fixes 1.11.2305) / stable 1.2.77.9, 15 November 2026._
+_Reference: Iron Admiral 1.2.78 (DIP_GG_Fixes 1.11.2307) / stable 1.2.78, 23 December 2026._
 
 Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam, Windows): MelonLoader 0.7.3, TweaksAndFixes 3.21.1, the DIP The Great Game 1.3.5 data with all changes, the DIP_GG_Fixes add-on and its source code. Close the game before installing. Internet access is needed during installation and on the first launch.
 
@@ -49,8 +49,10 @@ Use this when you already have MelonLoader 0.7.3 (0.6.6 also works), or the inst
 
 ## D. Updating
 
-- Current versions: stable **1.2.78**, beta **1.2.78**.
-- The game tells you when a newer version exists (in-game updater, F10 panel). The updater follows the line of the package you installed; the *Beta updates* switch in the F10 panel follows the beta line instead of the stable one.
+- Current versions: stable **1.2.78**, beta **1.2.78**. When both numbers are the same, there is no separate beta: the beta line has the same version.
+- At the start of the game the mod asks GitHub for a new version (F10 155). A red button at the upper left of the main menu and on the campaign map shows it. The button downloads the new version at once; it is active after the next start of the game.
+- A window in the main menu, *The Ministry of Logs*, asks whether you want to send logs to the author. It comes at every start until you say yes. Yes also switches on beta versions and the instant update: new versions, betas included, then install themselves when the game starts. If you say no, nothing changes.
+- Each of these has its own switch in F10: 158 (logs), 154 (*Beta updates*) and 227 (instant update). In a new installation all three are off, and you get stable versions only.
 - By hand: install the new zip the same way; the installer backs up the previous Mods folder.
 - The beta is published only on [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (pre-release) and through the in-game updater, not on Nexus. See [Beta testing](Beta-testing).
 
