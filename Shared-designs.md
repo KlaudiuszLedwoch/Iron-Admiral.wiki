@@ -20,12 +20,12 @@ Since 1.2.77-beta.109. Players' ship designs and their battle records travel bet
 
 ## Privacy
 
-- **Logs** (F10 158): the log of each battle, the last lines after an error and the session log.
+- **Logs** (F10 158): the log of each battle, an error found in the log (of the mod, the game or another mod) with the lines around it and the last lines of the log, and the session log when the game is closed. In the stable version 1.2.78.2 an error report holds only the last lines after an error of the mod.
 - **Designs** (F10 637, only together with 158): each design you save in the designer and the battle record of your designs. Accepted designs and records are published on GitHub, go to every player and stay there.
 - **Replays** (F10 488, also without 158): battles in which a ship was sunk. They may be shown publicly on Discord (#replays) and on the [replay page](https://klaudiuszledwoch.github.io/Iron-Admiral/replays/).
 - **Only when you click:** your newest save with the current log, and the places of your aircraft on a carrier.
 
-All four are off until you say yes or click. The files go to a private Discord channel of mine, each with a random tester number and the name you typed (F10 158), if any. Your Windows user name is removed from the logs. Received files are kept for 90 days.
+All four are off until you say yes or click. The files go to a private Discord channel of mine, each with a random tester number and the name you typed (F10 158), if any. The names of your Windows user and your PC, folder paths, web addresses and access keys are taken out of the logs first (1.2.78.2: only the Windows user name). An error report or session log that could not be sent waits on your PC (the newest 6 at most) and goes after a later start of the game; after 14 days, or if 158 is off by then, it is deleted unsent (since 1.2.79-beta.3). Received files are kept for 90 days.
 
  Downloading the shared designs needs no consent; it reads the public repository, like the update check.
 

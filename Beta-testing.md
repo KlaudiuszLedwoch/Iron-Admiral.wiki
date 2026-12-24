@@ -1498,6 +1498,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.78-beta.1031 | Spotting aircraft search for the enemy (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.78-beta.1032 | Spotting aircraft: safer way home (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.79-beta.1 | First features after 1.2.78 (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.79-beta.2 | Tooltip delay (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.79-beta.3 | Aerial torpedoes by technology (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line

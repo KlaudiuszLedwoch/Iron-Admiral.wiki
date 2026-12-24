@@ -8,7 +8,7 @@ Iron Admiral is a complete package for **Ultimate Admiral: Dreadnoughts** (Steam
 
 GitHub is the place to download at the moment:
 
-- [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*): Iron_Admiral_<version>_Nexus.zip with Install.bat (section A) and Iron_Admiral_<version>_Mods_only.zip (section C).
+- [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) (stable marked *latest*, betas marked *pre-release*): Iron_Admiral_<version>_INSTALLER.zip with Install.bat (section A) and Iron_Admiral_<version>_MANUAL_Mods_only.zip to install by hand (section C). In releases before 1.2.78.2 they are called _Nexus.zip and _Mods_only.zip.
 
 If you already have the *Nexus Manual* or *Mods Only* file from [Nexus Mods](https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/66), follow section C; both hold no installer and no scripts.
 
@@ -16,8 +16,8 @@ If you already have the *Nexus Manual* or *Mods Only* file from [Nexus Mods](htt
 
 ## A. One-click install (recommended)
 
-1. Download Iron_Admiral_<version>_Nexus.zip from [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases). This file is not on Nexus.
-2. Extract the zip anywhere (not into the game folder). **Install.bat is only in the _Nexus.zip** (not in _Mods_only.zip), and after extracting it sits one folder down: Iron_Admiral_<version>_Nexus\Install.bat.
+1. Download Iron_Admiral_<version>_INSTALLER.zip from [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases). This file is not on Nexus.
+2. Extract the zip anywhere (not into the game folder). **Install.bat is only in the _INSTALLER.zip** (not in _MANUAL_Mods_only.zip), and after extracting it sits one folder down: Iron_Admiral_<version>_INSTALLER\Install.bat.
 3. Close the game.
 4. Double-click **Install.bat**. It runs installer\Install.ps1, a plain-text PowerShell script you can read first. No exe. The script:
    - finds the game through Steam (or asks for the folder);
@@ -48,7 +48,7 @@ Use this when you already have MelonLoader 0.7.3 (0.6.6 also works), or the inst
 4. Download MelonLoader.x64.zip from the official [MelonLoader 0.7.3 release](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3) (Assets). 0.7.3 is the tested version; 0.6.6 still works.
 5. Unzip it straight into the game folder (Steam: right-click the game > *Manage* > *Browse local files*), so that the MelonLoader folder, version.dll and dobby.dll sit next to Ultimate Admiral Dreadnoughts.exe.
 6. Start the game once (a few minutes, internet needed), then close it.
-7. Unzip Iron_Admiral_<version>_Mods_only.zip into the game folder so that <game folder>\Mods\TweaksAndFixes.dll exists. With the *Nexus Manual* file: unzip it anywhere and copy its Mods folder into the game folder.
+7. Unzip Iron_Admiral_<version>_MANUAL_Mods_only.zip into the game folder so that <game folder>\Mods\TweaksAndFixes.dll exists. With the *Nexus Manual* file: unzip it anywhere and copy its Mods folder into the game folder.
 8. Start the game.
 
 ## D. Updating

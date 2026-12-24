@@ -48,6 +48,21 @@ Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults,
 ![A target under attack](images/naval-aviation-shore-wave-run-in.jpg)
 *A battleship under attack by a shore-based wave.*
 
+## Aerial torpedoes by technology
+Since 1.2.79-beta.3 (not in the stable version 1.2.78.2). How hard an aerial torpedo hits and how often it fails depends on the aerial torpedo technology of the nation that flies the aircraft. The rule is the same for the player and the AI. In custom battles the level follows the year of the battle.
+
+| Level | Technology | Warhead (as TNT) | Fail on hitting the water |
+|---|---|---|---|
+| 1 | Experimental Aerial Torpedo | 72 kg | 40% |
+| 2 | 18-inch Aerial Torpedo | 145 kg | 40% |
+| 3 | Modern Aerial Torpedo | 170 kg | 25% |
+| 4 | Air Tail Stabilisers | 170 kg | 15% |
+| 5 | Heavy Aerial Warhead | 225 kg | 15% |
+| 6 | Torpex Filling | 370 kg (247 kg of Torpex) | 15% |
+| 7 | Drag Ring and Shroud Ring | 408 kg (272 kg of Torpex) | 3% |
+
+The warheads follow real torpedoes (NavWeaps). The failure rates of levels 1 to 6 are assumptions of the mod, no source gives them; at the end of the war good runs of the US Mark 13 "approached 100 percent". Of the failed torpedoes about half sink or run cold, the others leave their course. The torpedo protection of the ship hit counts as for ship torpedoes. One case is not right yet: in battles where no ship has torpedo tubes, battleships take too little damage from aerial torpedoes, destroyers and light cruisers too much.
+
 ## Dive bombers
 
 Carrier strike waves include dive bombers where the nation flew them: the United States, Japan, Germany and Britain in the late 1930s, and the other nations from 1936 with a small share. The share of fighters and dive bombers follows each navy's historical air groups. The carrier designer has buttons to set the shares yourself in tenths (CarrierAirMix); AI designs keep the historical mix. Dive bombers come in at about 3,000 m, dive steeply and release at about 600 m. The bomb hits the deck or the upper works, with accuracy from about 15 % in the 1920s to about 35 % around 1940; heavy flak lowers it. General-purpose bombs burst on deck, while later semi-armour-piercing and armour-piercing bombs can go through a deck. An armoured flight deck stops most bombs; a wooden deck lets them into the hangar. Turrets and barbettes are almost immune. Switch: CarrierDiveBombers (F10 341).
@@ -132,7 +147,7 @@ Video: [Carrier mount editor](https://youtu.be/_k2ybvMP7-4) (2 min) - setting th
 ## Changes of early December 2026 (betas 795-828)
 
 - **Weather grounds aircraft.** No strike flies in a storm. The wind a strike can still fly in depends on the aviation technology of the nation, not on the calendar year; for the newest aviation in the game the limit is wind force 7 on the Beaufort scale. The same rule holds in custom battles.
-- **Air hits on the hull.** A bomb that gets through the deck, an aerial torpedo, a hangar explosion and a mine now wreck the struck hull section and kill crew. Before beta 804 such a hit on a carrier was lost. How hard these hits are is still being tuned: an aerial torpedo is to do what a ship-launched torpedo with the same warhead does.
+- **Air hits on the hull.** A bomb that gets through the deck, an aerial torpedo, a hangar explosion and a mine now wreck the struck hull section and kill crew. Before beta 804 such a hit on a carrier was lost. How hard an aerial torpedo hits is explained in [Aerial torpedoes by technology](#aerial-torpedoes-by-technology).
 - **Bombs that do not get through the deck** burst on the upper works: one tower, funnel or light gun mount takes part of the damage.
 - **Carrier-only fleets.** When no ship in a battle carries torpedo tubes, the aircraft drop their own aerial torpedoes; waves are no longer cancelled.
 - **Parts on carrier hulls.** Parts that floated above a carrier are lowered onto the carrier model the mod draws.
