@@ -1,12 +1,12 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.79-beta.1 (DIP_GG_Fixes 1.11.2309) / stable 1.2.78.2, 24 December 2026._
+_Reference: Iron Admiral 1.2.79-beta.3 (DIP_GG_Fixes 1.11.2311) / stable 1.2.78.2, 24 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
 ## 1. Iron Admiral - what is different
 
-*Iron Admiral* extends DIP The Great Game with a campaign and battle AI add-on, a deeper economy and historical data changes. This chapter outlines the new mechanics so that you can use them; the full list with reasons is in CHANGELOG_EN.txt in the Mods folder.
+*Iron Admiral* extends DIP The Great Game with a campaign and battle AI add-on, a deeper economy and historical data changes. This chapter outlines the new mechanics so that you can use them. The full list with reasons is in CHANGELOG_EN.txt in the Mods folder.
 
 - Battle AI - how the enemy fights
 - Your ships in battle
@@ -22,7 +22,7 @@ _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's bu
 
 The add-on writes what it does to MelonLoader/Latest.log - useful when something looks odd.
 
-*Submarines.* Iron Admiral is built on DIP, and DIP switched submarines off. You can switch them back on at F10 > Campaign AI > Submarines (343); this needs a restart. They are still experimental, and the work to bring them back goes on beta by beta.
+*Submarines.* Iron Admiral is built on DIP, and DIP switched submarines off. You can switch them back on at F10 > Campaign AI > Submarines (343). This needs a restart. They are still experimental, and the work to bring them back goes on beta by beta.
 
 *Language.* The mod's own texts (windows, reports, tooltips) are in English. The game itself can stay in your language.
 
@@ -32,13 +32,13 @@ The add-on writes what it does to MelonLoader/Latest.log - useful when something
 
 *No free kills.* A division that cannot outrun your pursuit stops fleeing and fights. Slow, damaged ships are detached so that the rest keeps its speed.
 
-*Capital ships act too.* An enemy battleship or cruiser with torpedoes and a speed edge closes in; when it is outranged or cannot penetrate your armour, it shortens the distance instead of dying at long range.
+*Capital ships act too.* An enemy battleship or cruiser with torpedoes and a speed edge closes in. When it is outranged or cannot penetrate your armour, it shortens the distance instead of dying at long range.
 
 *Target selection.* Guns prefer damaged targets in range, heavy guns aim at the heaviest enemy ships, secondary guns watch the nearest torpedo threat.
 
 *National doctrines.* Each navy fights in its own style - some keep range and line, others charge with torpedoes and accept losses, others fight only with an advantage.
 
-*What it means for you:* screen your capital ships, keep destroyers ready to break up torpedo attacks, and do not expect a beaten enemy to run away quietly. *Since 1.2.54 - fleet battle doctrine:* the enemy battle line moves up first and its destroyers attack once the lines are engaged; a clearly weaker enemy sends its torpedoes first and its valuable ships withdraw under cover of the cheaper ones. Destroyers with reload torpedoes turn away, reload and return. Cruisers guard their battleships, support their destroyers and pin your line from the other flank. Fire is spread over several targets. Each navy and period has its own doctrine (Mods\battleDoctrines.csv). During battle, a dispatch about a ship appears briefly above it.
+*What it means for you:* screen your capital ships, keep destroyers ready to break up torpedo attacks, and do not expect a beaten enemy to run away quietly. *Since 1.2.54 - fleet battle doctrine:* the enemy battle line moves up first and its destroyers attack once the lines are engaged. A clearly weaker enemy sends its torpedoes first and its valuable ships withdraw under cover of the cheaper ones. Destroyers with reload torpedoes turn away, reload and return. Cruisers guard their battleships, support their destroyers and pin your line from the other flank. Fire is spread over several targets. Each navy and period has its own doctrine (Mods\battleDoctrines.csv). During battle, a dispatch about a ship appears briefly above it.
 
 ## 3. Your ships in battle
 
@@ -58,7 +58,7 @@ The add-on writes what it does to MelonLoader/Latest.log - useful when something
 - *AI light forces:* when the AI side has only light ships, one day battle in three opens with its nearest ship at 1.2 times its longest torpedo range (0.8 times at night). It keeps at least 5 km, except at night when it is faster and better informed than you (F10 > Campaign AI > LightForcesStartMinimum, 601). The exception is when those ships are outgunned and outranged and will withdraw at once.
 - *Carrier battles* open far, at about 50 km.
 
-The hour of the battle is chosen by the faster side, or by the side that made the contact (F10 > Campaign AI > BattleHourChoice, 163). If a day battle opened close outside these cases, please send MelonLoader\Latest.log; its [BattleHour] lines show which rule moved the ships.
+The hour of the battle is chosen by the faster side, or by the side that made the contact (F10 > Campaign AI > BattleHourChoice, 163). If a day battle opened close outside these cases, please send MelonLoader\Latest.log. Its [BattleHour] lines show which rule moved the ships.
 
 *Hull bars and rust.* The structure and flotation bars are shown by default. If you see black bars, untick F10 > Graphics > HideHullBars (469). The rust on the hulls is intended: ships weather at sea.
 
@@ -66,7 +66,7 @@ The hour of the battle is chosen by the faster side, or by the side that made th
 
 *Experience matters more.* The gap between green and veteran crews is much wider than in the base game: veterans shoot, aim and repair far better, untrained crews far worse. Training is worth its money.
 
-*Surrender.* Well-trained crews fight on longer before striking their colours; green crews give up sooner.
+*Surrender.* Well-trained crews fight on longer before striking their colours. Green crews give up sooner.
 
 *Prizes.* A ship that surrenders in a campaign battle is captured by the winner if the winner still has ships in the battle. It goes into repair with a green crew and brings its design with it, so you can build more of the type.
 
@@ -74,11 +74,11 @@ The hour of the battle is chosen by the faster side, or by the side that made th
 
 ## 5. Campaign AI and diplomacy
 
-*AI navies that keep building.* An AI power short of money builds cruisers instead of leaving its yards empty; it spends freely on research only while it has a surplus and cuts research when it runs a deficit, so it saves up for ships. It does not expand shipyards while in deficit.
+*AI navies that keep building.* An AI power short of money builds cruisers instead of leaving its yards empty. It spends freely on research only while it has a surplus and cuts research when it runs a deficit, so it saves up for ships. It does not expand shipyards while in deficit.
 
 *Balance of power.* When your fleet grows far stronger than any rival, AI powers may receive emergency naval funding - but only nations that are solvent.
 
-*Diplomacy with consequences.* Relations worsen much faster than they improve; provocation and expansion build friction quickly and wars can cascade. Keeping an empire in check is meant to be hard.
+*Diplomacy with consequences.* Relations worsen much faster than they improve. Provocation and expansion build friction quickly and wars can cascade. Keeping an empire in check is meant to be hard.
 
 *Economic collapse.* A nation whose economy collapses gets a grace period before it is dissolved.
 
@@ -96,7 +96,7 @@ The hour of the battle is chosen by the faster side, or by the side that made th
 
 A great power whose treasury stays in debt must act. Three historical remedies exist:
 
-*War loan* - the debt is cleared and money is credited at once; it is repaid over years with interest, and a bankruptcy is remembered by the lenders.
+*War loan* - the debt is cleared and money is credited at once. It is repaid over years with interest, and a bankruptcy is remembered by the lenders.
 *Money printing* - cash at once, but inflation rises sharply and the public grows restless.
 *Fleet cuts* - no new money and no new battleships or battlecruisers for a time, but cheaper upkeep.
 
@@ -109,7 +109,7 @@ The AI chooses by its situation (at war it borrows or prints, in peace it cuts f
 *Inflation* is a yearly rate that raises the price of everything you pay for - building, upkeep, research, all of it. It is a surcharge at the current rate, not a growing price level: when inflation falls, prices fall back with it, and budgets stay in today's money. Deflation is possible and makes things cheaper.
 
 *What raises it:* borrowing, printing money, grants, reparations, loot and other sudden windfalls - the larger they are compared with the size of your economy, the stronger the effect. Printing money is far worse than borrowing.
-*What lowers it:* cutting your spending and time - without new shocks inflation settles back to a normal low level. Research slows a rising inflation; only large spending cuts push prices below zero.
+*What lowers it:* cutting your spending and time - without new shocks inflation settles back to a normal low level. Research slows a rising inflation. Only large spending cuts push prices below zero.
 
 *Credit has a price.* Loans cost the inflation rate plus a margin set by your *credit rating* - debt compared with your economy, deficits, war and a past bankruptcy all make it worse, and lenders ask even more when inflation runs very high. Inflation also eats into the real value of debt. *Savings keep their value* - unspent cash earns interest a little below inflation.
 
@@ -139,7 +139,7 @@ Refits follow the same logic.
 
 *National research.* Each great power researches some fields faster and others slower, following its historical strengths - for you and for the AI alike.
 
-*Gunnery.* Armour penetration is recalculated from ballistic physics and checked against historical tables; rangefinder advances raise long-range accuracy much more than in the base game, as they did in reality.
+*Gunnery.* Armour penetration is recalculated from ballistic physics and checked against historical tables. Rangefinder advances raise long-range accuracy much more than in the base game, as they did in reality.
 
 *Ships.* Treaty-era tonnage limits apply to capital ship hulls, radar helps at night and in bad weather, and many hull and armour limits were corrected so that the AI can design working ships.
 
@@ -153,17 +153,17 @@ Research is slower and the economy tighter than in the base game - choices matte
 
 *Monthly report* - a short treasury summary after each turn with warnings for important events. It can be switched off from the report itself.
 
-*Updates* - at game start the mod checks for a newer version and offers a Download button; the new version is downloaded only after your click, or by itself if you switched that on (F10 227). Missing 3D models and ship designs shared by other players are downloaded at game start (F10 376, 319).
+*Updates* - at game start the mod checks for a newer version and offers a Download button. The new version is downloaded only after your click, or by itself if you switched that on (F10 227). Missing 3D models and ship designs shared by other players are downloaded at game start (F10 376, 319).
 
 *Settings* - press *F10* anywhere in the game to open the mod settings panel: every new mechanic, grouped by battle AI, crews and prizes, campaign AI, economy, diplomacy and information, with an ON/OFF switch and a short description. A click applies and saves at once. Fine tuning of the numbers stays in UserData/MelonPreferences.cfg, section [DIP_GG_Fixes].
 
-*Problem report* - F10, tab *Tools*, button *Create problem report*: one zip on your desktop with the logs, your mod settings and a check of your Mods folder. Attach it to your post when something goes wrong; the mod does not send the report. Logs, ship designs and battle replays are sent only if you switched that on (F10 158, 637, 488). Optional usage counters stay on your PC - the mod asks once at the first start.
+*Problem report* - F10, tab *Tools*, button *Create problem report*: one zip on your desktop with the logs, your mod settings and a check of your Mods folder. Attach it to your post when something goes wrong. The mod does not send the report. Logs, ship designs and battle replays are sent only if you switched that on (F10 158, 637, 488). Optional usage counters stay on your PC - the mod asks once at the first start.
 
-*Adding a report on GitHub* - 1. sign in at github.com (a free account is enough); 2. open github.com/KlaudiuszLedwoch/Iron-Admiral/issues (F10, Ministry of Spanners: *Open GitHub issues*) and pick the issue about your problem, or click *New issue*; 3. write what happened - nation, year, what you did and what you expected; 4. drag the report zip (or MelonLoader/Latest.log) from your desktop into the comment box, or click the attach line under it, and wait until the link to the file appears in the text; 5. click *Comment* (*Create* for a new issue). Files up to 25 MB. Nexus and Steam do not take files - attach them on GitHub and post the link there.
+*Adding a report on GitHub* - 1. sign in at github.com (a free account is enough). 2. open github.com/KlaudiuszLedwoch/Iron-Admiral/issues (F10, Ministry of Spanners: *Open GitHub issues*) and pick the issue about your problem, or click *New issue*. 3. write what happened - nation, year, what you did and what you expected. 4. drag the report zip (or MelonLoader/Latest.log) from your desktop into the comment box, or click the attach line under it, and wait until the link to the file appears in the text. 5. click *Comment* (*Create* for a new issue). Files up to 25 MB. Nexus and Steam do not take files - attach them on GitHub and post the link there.
 
 ## 12. Fog of war
 
-*Strategic map.* Foreign task forces are shown only as well as your reconnaissance allows that month: era (wireless, direction finding, aircraft, radar), your reconnaissance technology and intelligence budget compared with the other powers, distance from your nearest port, and your own task forces nearby - a stationary group patrols a wider area, cruisers and destroyers act as scouts. A force you know well is drawn where it is; one known poorly is drawn in roughly the right place without a route; one nobody has found is not drawn at all.
+*Strategic map.* Foreign task forces are shown only as well as your reconnaissance allows that month: era (wireless, direction finding, aircraft, radar), your reconnaissance technology and intelligence budget compared with the other powers, distance from your nearest port, and your own task forces nearby - a stationary group patrols a wider area, cruisers and destroyers act as scouts. A force you know well is drawn where it is. One known poorly is drawn in roughly the right place without a route. One nobody has found is not drawn at all.
 
 *Contact reports.* The battle window and the window of an enemy group show the enemy as reported: ship types can be wrong and ships can be missing. Light ships in your own force make the report better.
 
@@ -177,41 +177,41 @@ Every part can be switched off in the settings panel (F10, group *Fog of war*).
 
 For every ship of a custom battle the game looks in three places, in this order.
 
-*1. Shared designs* - the designs in your Designs folder. Iron Admiral puts its historical classes there (real ships rebuilt from historical data, saved only when the game accepts them) together with the Shippack designs, and your own designs count too. For every ship the game takes the best design its nation has the technologies for: the newest by the technologies used in the ship, and among those up to 2 years apart the one with the best battle record. Most designs have none yet: among them the strongest is taken (guns, armour, speed; for a carrier her aircraft), and about equally strong ones are drawn. The year of the design does not matter.
+*1. Shared designs* - the designs in your Designs folder. Iron Admiral puts its historical classes there (real ships rebuilt from historical data, saved only when the game accepts them) together with the Shippack designs, and your own designs count too. For every ship the game takes the best design its nation has the technologies for: the newest by the technologies used in the ship, and among those up to 2 years apart the one with the best battle record. Most designs have none yet: among them the strongest is taken (guns, armour, speed - for a carrier her aircraft), and about equally strong ones are drawn. The year of the design does not matter.
 
 *2. Pregenerated designs* - predefined design files. Iron Admiral ships none: the game's own built-in ones were made for technologies that DIP removed, so none of them can load. The *Pregenerated* button in the custom battle screen is therefore *Off* when the game starts, and the game skips this step instead of spending time on designs that fail.
 
 *3. The ship generator* - builds a new ship for the nation and year when nothing above fits.
 
-*What to do:* keep *Shared Designs* on to fight with historical classes. Turn *Pregenerated* on only if you have installed predefined design files made for DIP yourself; it stays on until you quit the game. To keep it on for good, use the setting *CustomBattlePregenerated* in the settings panel (*F10*).
+*What to do:* keep *Shared Designs* on to fight with historical classes. Turn *Pregenerated* on only if you have installed predefined design files made for DIP yourself. It stays on until you quit the game. To keep it on for good, use the setting *CustomBattlePregenerated* in the settings panel (*F10*).
 
 ## 14. Division orders in battle
 
-*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+8*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies; with no crippled enemy in sight it waits by the main body), *Keep range* (hold a set distance from the nearest enemy warship in sight: the division steers round him on that circle, broadside on, closing in or opening the range as needed; the distance starts at the range when you give the order and is changed with the *-1 km* / *+1 km* buttons of the panel; the *IZ* button sets it inside your leader's immune zone against that enemy's main battery) and the game's own movement.
+*The orders panel* sits at the top of the battle screen and folds away. Select a division and give it an order with the buttons or with *Alt+1* to *Alt+8*: *Screen* (stay with the capital ships and break up torpedo attacks), *Scout* (go out, report, pull back when pressed), *Torpedo* (close to torpedo range, fire, withdraw to reload and come back), *Free action* (fight what it can beat at 0.7 of its own gun range, or hunt), *Hunt* (chase a chosen target), *Finish off* (go for enemy ships that are already badly damaged - with torpedoes against ships its guns cannot sink - while keeping clear of undamaged enemies. With no crippled enemy in sight it waits by the main body), *Keep range* (hold a set distance from the nearest enemy warship in sight: the division steers round him on that circle, broadside on, closing in or opening the range as needed. The distance starts at the range when you give the order and is changed with the *-1 km* / *+1 km* buttons of the panel. The *IZ* button sets it inside your leader's immune zone against that enemy's main battery) and the game's own movement.
 
 *Tags.* The order in force is shown above the division and on its card. A move or retreat order you give by hand takes command back from the mod until you set an order again.
 
 *Torpedo evasion.* Your ships turn away from torpedoes they have sighted, timed by their turning circle and speed - not before the torpedoes are seen.
 
-*Range tags.* With a division selected, identified enemy ships carry a small distance tag above their class label, measured from that division. The tag also shows your ship's *immune zone* against that enemy's main battery (*IZ 13-18*: between 13 and 18 km neither your belt nor your deck is pierced by his shells; *+* = up to the limit of his gun's range; *no IZ* = there is no such range). The zone holds against that one gun only, and it is not invulnerability: superstructure, guns and fire control are still hit. In the designer a line under the top bar gives the zone of the design against a calibre you pick (*<* / *>*), beam-on and at 60 degrees.
+*Range tags.* With a division selected, identified enemy ships carry a small distance tag above their class label, measured from that division. The tag also shows your ship's *immune zone* against that enemy's main battery (*IZ 13-18*: between 13 and 18 km neither your belt nor your deck is pierced by his shells, *+* = up to the limit of his gun's range, *no IZ* = there is no such range). The zone holds against that one gun only, and it is not invulnerability: superstructure, guns and fire control are still hit. In the designer a line under the top bar gives the zone of the design against a calibre you pick (*<* / *>*), beam-on and at 60 degrees.
 
 *Dispatches.* A short dispatch about a ship appears above it when something happens to it - torpedoes launched, a division breaking off, a surrender.
 
 ## 15. Ballistics from physics and technology
 
-*Range is what the shell reaches.* A gun's range is no longer a number from a table. The shell leaves the muzzle at the velocity of the gun as built - calibre, barrel length and gun generation (Mk) as you researched them - with the weight and the nose shape (blunt, pointed, streamlined) of the shell technologies your navy has. The mount can elevate as far as its generation allows: Mk 1 13.5 degrees, Mk 2 15, Mk 3 20, Mk 4 30, Mk 5 45. The range is the distance that shell flies at that elevation, drag included. A 15-inch Mk 3 gun reaches about 22 km, as HMS Warspite did at 20 degrees; a Mk 4 mount at 30 degrees about 30 km.
+*Range is what the shell reaches.* A gun's range is no longer a number from a table. The shell leaves the muzzle at the velocity of the gun as built - calibre, barrel length and gun generation (Mk) as you researched them - with the weight and the nose shape (blunt, pointed, streamlined) of the shell technologies your navy has. The mount can elevate as far as its generation allows: Mk 1 13.5 degrees, Mk 2 15, Mk 3 20, Mk 4 30, Mk 5 45. The range is the distance that shell flies at that elevation, drag included. A 15-inch Mk 3 gun reaches about 22 km, as HMS Warspite did at 20 degrees, a Mk 4 mount at 30 degrees about 30 km.
 
 *Beyond that range* a shell keeps the physical arc: a shot at an extreme range plunges steeply instead of flying the game's flat line.
 
-*Historical shells.* Muzzle velocity and shell weight follow the real guns of each calibre and generation (gaps between known guns interpolated); drag comes from range tables of real guns (15"/42, 5"/51).
+*Historical shells.* Muzzle velocity and shell weight follow the real guns of each calibre and generation (gaps between known guns interpolated). Drag comes from range tables of real guns (15"/42, 5"/51).
 
 *HE against thin plating.* A high-explosive shell that meets plating thinner than a quarter of its calibre blows through it and bursts inside instead of on the surface.
 
 *Barrels* rise to the elevation of the shot you see.
 
-*Penetration from physics.* What a shell pierces follows from the speed and the angle at which it strikes: up close a fast, flat shell meets the belt; at long range a shell falling steeply meets the deck. The values are checked against the published figures of real guns. The gun window shows them for every range, with the striking speed and angle.
+*Penetration from physics.* What a shell pierces follows from the speed and the angle at which it strikes: up close a fast, flat shell meets the belt. At long range a shell falling steeply meets the deck. The values are checked against the published figures of real guns. The gun window shows them for every range, with the striking speed and angle.
 
-*What it means for you:* the range shown in the designer is the real range of your guns with your technologies; research of shells and mounts lengthens it, not the calendar.
+*What it means for you:* the range shown in the designer is the real range of your guns with your technologies. Research of shells and mounts lengthens it, not the calendar.
 
 ## 16. Occupied lands - decisions
 
@@ -219,7 +219,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *The AI decides too*, every month and for every province it holds, starting with the provinces closest to autonomy.
 
-*Costs.* Garrisons and payments cost several times what they did; a long occupation drains the treasury. Relations with the nation whose lands you hold fall within the game's range of -100 to +100.
+*Costs.* Garrisons and payments cost several times what they did. A long occupation drains the treasury. Relations with the nation whose lands you hold fall within the game's range of -100 to +100.
 
 ## 17. Lost territory
 
@@ -227,17 +227,17 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Every month* the holder of lost territory is thought worse of (less when the holder is an ally). An AI power joins a war the holder is already fighting once the attitude is hostile, or declares war itself when its fleet is clearly stronger than the holder's. At war, its army attacks a lost province next to its own land. A won war returns up to two lost provinces at the peace, ports first.
 
-*Weights.* A core province counts in full, a colony half, a jewel in the crown such as India three quarters (the most developed quarter of the world's provinces). A single lost colony is a grievance, not a cause for war; two colonies or one core province are.
+*Weights.* A core province counts in full, a colony half, a jewel in the crown such as India three quarters (the most developed quarter of the world's provinces). A single lost colony is a grievance, not a cause for war. Two colonies or one core province are.
 
 *For you:* the same rules apply to your own lost provinces - your relations with the holder fall and your army attacks them when you are at war.
 
 ## 18. Technology diffusion and catch-up
 
-*Known technologies spread.* A technology that other navies already have is researched faster, the more navies know it and the further behind the researcher is; a technology ten years ahead of what anyone else has is researched at half speed. This applies to you and to the AI.
+*Known technologies spread.* A technology that other navies already have is researched faster, the more navies know it and the further behind the researcher is. A technology ten years ahead of what anyone else has is researched at half speed. This applies to you and to the AI.
 
-*Catch-up.* A great power far behind the average level of the fields (below 70 percent) receives a technology known to every other power each turn; one somewhat behind (below 85 percent) every second turn. The technology arrives fully researched.
+*Catch-up.* A great power far behind the average level of the fields (below 70 percent) receives a technology known to every other power each turn, one somewhat behind (below 85 percent) every second turn. The technology arrives fully researched.
 
-*Why.* In the period navies watched each other closely; what one fleet fielded, the others had within a few years. It also keeps the AI navies from fighting the 1930s with the hulls of 1905.
+*Why.* In the period navies watched each other closely. What one fleet fielded, the others had within a few years. It also keeps the AI navies from fighting the 1930s with the hulls of 1905.
 
 *Research speed by nation* stays: each great power researches some fields faster and others slower, as its history had it.
 
@@ -249,7 +249,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Making weight.* A design that comes out overweight loses light guns first - smallest calibre first, in pairs, the secondary battery keeping at least four mounts - before the armour is cut, and a small weight asymmetry (under one percent of handling penalty) no longer throws the attempt away.
 
-*Shared designs.* The AI also draws on shared designs - Iron Admiral's historical classes, the Shippack and your own designs. When the newest one it could take is more than 10 years behind its own technologies, the ship generator designs a new ship instead (at most once a year per ship type, and not while the nation has a design of its own from the last 10 years); if that fails, the AI takes the shared design after all. It takes the best design its nation has the technologies for: the newest by the technologies used in the ship, and among those up to 2 years apart the one with the best battle record. Most designs have none yet: among them the strongest is taken (guns, armour, speed; for a carrier her aircraft), and about equally strong ones are drawn. The year of the design does not matter.
+*Shared designs.* The AI also draws on shared designs - Iron Admiral's historical classes, the Shippack and your own designs. When the newest one it could take is more than 10 years behind its own technologies, the ship generator designs a new ship instead (at most once a year per ship type, and not while the nation has a design of its own from the last 10 years). If that fails, the AI takes the shared design after all. It takes the best design its nation has the technologies for: the newest by the technologies used in the ship, and among those up to 2 years apart the one with the best battle record. Most designs have none yet: among them the strongest is taken (guns, armour, speed - for a carrier her aircraft), and about equally strong ones are drawn. The year of the design does not matter.
 
 *Historical weights.* Battleship machinery is heavier and cruiser machinery lighter per horsepower than in the base game, fuel for range follows real ships, secondary mounts and casemates weigh what the period's did.
 
@@ -261,7 +261,7 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Three answers.* You can refit it in your own yards at a premium, sell the buyer a licence to do it in theirs for a share of the cost, or decline - a refused request costs a little goodwill, and a request left unanswered for three months lapses.
 
-*Yard work* is paid monthly while it lasts; the *Refits* tab of the ship trade window lists requests and jobs in progress.
+*Yard work* is paid monthly while it lasts. The *Refits* tab of the ship trade window lists requests and jobs in progress.
 
 *Refusing an order costs relations.* Refusing a shipbuilding order lowers the buyer's relations with you, and accepting one raises them. The order window shows both effects under "Diplomatic effect" before you choose. An alliance needs relations at the top of the scale, so a refusal can end it. To keep an ally, accept the order, or offer a lower price in the trade window (AI orders tab). A discount counts as a gift.
 
@@ -269,48 +269,48 @@ For every ship of a custom battle the game looks in three places, in this order.
 
 *Spacing.* AI divisions keep a sea room between ships of one and a half times the game's default and avoid collisions, so a line of battle no longer fights board to board.
 
-*Doctrine.* Each navy and period fights by its own doctrine (Mods\\battleDoctrines.csv): the battle line moves up first and the destroyers attack once the lines are engaged; a clearly weaker force sends its torpedoes first and withdraws its valuable ships under cover of the cheaper ones; destroyers with reload torpedoes turn away, reload and return; cruisers guard their battleships and pin your line from the other flank; fire is spread over several targets.
+*Doctrine.* Each navy and period fights by its own doctrine (Mods\\battleDoctrines.csv): the battle line moves up first and the destroyers attack once the lines are engaged. A clearly weaker force sends its torpedoes first and withdraws its valuable ships under cover of the cheaper ones. Destroyers with reload torpedoes turn away, reload and return. Cruisers guard their battleships and pin your line from the other flank. Fire is spread over several targets.
 
 ## 22. Torpedo settings and targets in battle
 
-*Settings.* Before it was fired, a torpedo of the period was set either for a short, fast run or for a long, slow one; from the First World War some navies added an extreme-range setting for firing into a battle line. Which settings a ship has depends on her navy and on the torpedo propulsion technology she carries - the numbers come from the navies' own torpedoes of each generation (some navies had a single setting for a long time). *Choosing.* AI ships, and your ships left on Auto, take the fastest setting that still reaches the point where the torpedo meets the target, with a safety allowance; the extreme-range setting is used only against a battle line beyond the long range. A ship with loaded tubes and a possible shot fires first and resets the tubes afterwards. *Your orders.* The torpedo setting strip below the division orders sets the selected ship's division; with Shift held it sets only that ship; Auto gives the choice back. *Cost.* A change resets the tubes: they are ready again about a minute later (F10, Ministry of Cunning Tactics). Every change is reported in the battle dispatches. *Modifiers.* The torpedo diameter and the propulsion type now multiply each other instead of adding up, so a setting keeps its share of the range whatever the diameter. The old Fast propulsion component works like the standard one. *Target priorities.* The torpedo targets strip below it lists the ship classes (BB, BC, CA, CL, DD, TB, TR); click them in order of importance - the first click is the most important. The tubes of the division then aim at the nearest enemy of the most important class within their range, and a division under the Torpedo attack order charges the nearest enemy of that class. With no listed class in reach the ship chooses as before; a target you give a ship yourself is kept. Shift sets one ship only, Clear removes the list. Classes are those of the contact reports, so a ship not yet identified may be of another class than reported. AI ships keep their own rules (F10, Ministry of Cunning Tactics: TorpedoTargetPriority).
+*Settings.* Before it was fired, a torpedo of the period was set either for a short, fast run or for a long, slow one. From the First World War some navies added an extreme-range setting for firing into a battle line. Which settings a ship has depends on her navy and on the torpedo propulsion technology she carries - the numbers come from the navies' own torpedoes of each generation (some navies had a single setting for a long time). *Choosing.* AI ships, and your ships left on Auto, take the fastest setting that still reaches the point where the torpedo meets the target, with a safety allowance. The extreme-range setting is used only against a battle line beyond the long range. A ship with loaded tubes and a possible shot fires first and resets the tubes afterwards. *Your orders.* The torpedo setting strip below the division orders sets the selected ship's division. With Shift held it sets only that ship. Auto gives the choice back. *Cost.* A change resets the tubes: they are ready again about a minute later (F10, Ministry of Cunning Tactics). Every change is reported in the battle dispatches. *Modifiers.* The torpedo diameter and the propulsion type now multiply each other instead of adding up, so a setting keeps its share of the range whatever the diameter. The old Fast propulsion component works like the standard one. *Target priorities.* The torpedo targets strip below it lists the ship classes (BB, BC, CA, CL, DD, TB, TR). Click them in order of importance - the first click is the most important. The tubes of the division then aim at the nearest enemy of the most important class within their range, and a division under the Torpedo attack order charges the nearest enemy of that class. With no listed class in reach the ship chooses as before. A target you give a ship yourself is kept. Shift sets one ship only, Clear removes the list. Classes are those of the contact reports, so a ship not yet identified may be of another class than reported. AI ships keep their own rules (F10, Ministry of Cunning Tactics: TorpedoTargetPriority).
 
 *Why the torpedo button shows Off.* Crews under automatic torpedo fire hold a shot that cannot reach: a target beyond torpedo range, a target faster than the torpedo, or a small ship far off and not closing. While the shot is held, the game's button shows Off and a line above the bottom bar gives the reason. The mode you chose comes back by itself once a shot is possible. Manual shots are never held. Switch: F10 > Battle AI > TorpedoSensePlayer (38).
 
 ## 23. Air strikes and naval aviation
 
-*Our carrier in custom battles.* In a custom battle of 1915-1945 (switch #177, CustomBattleCarrier) your side has a carrier beyond the horizon. Its torpedo aircraft attack in daylight, in waves, the largest enemy ship your side has detected - your ships, your aircraft or its own gunfire must have given it away. With no enemy in sight the strike waits below deck, not fuelled and not armed, so it adds no danger to the carrier. With the first contact it is armed and brought up and flies off about a minute and a half later; a wave that loses the contact flies to the last known position and turns back if it finds nothing there (the panel on the right of the custom battle setup sets the number of waves and aircraft per wave).
+*Our carrier in custom battles.* In a custom battle of 1915-1945 (switch #177, CustomBattleCarrier) your side has a carrier beyond the horizon. Its torpedo aircraft attack in daylight, in waves, the largest enemy ship your side has detected - your ships, your aircraft or its own gunfire must have given it away. With no enemy in sight the strike waits below deck, not fuelled and not armed, so it adds no danger to the carrier. With the first contact it is armed and brought up and flies off about a minute and a half later. A wave that loses the contact flies to the last known position and turns back if it finds nothing there (the panel on the right of the custom battle setup sets the number of waves and aircraft per wave).
 
-*Scouts.* With no enemy in sight a carrier that takes part in the battle sends 2 to 4 aircraft of the waiting strike ahead to search, without a load: two from an air group of up to 35 aircraft, three up to 47, four from 48. Each searches its own sector up to 100 km out and sees as far as a spotting aircraft (at most 20 km). The first search goes towards the last contact, or the way your ships were heading at the start of the battle; the next ones to the right and left of it. The scout that finds the enemy reports, two scouts keep touch outside anti-aircraft range, and the strike is armed and flies off. If nothing is found they come home, and the next search follows after the usual time between waves, in daylight and flying weather. Scouts belong to the air group: those shot down are missing from the strike. Their card "Scouts" has a Return button. The AI scouts by the same rules. Switch #581, NavalAviationCarrierScouts.
+*Scouts.* With no enemy in sight a carrier that takes part in the battle sends 2 to 4 aircraft of the waiting strike ahead to search, without a load: two from an air group of up to 35 aircraft, three up to 47, four from 48. Each searches its own sector up to 100 km out and sees as far as a spotting aircraft (at most 20 km). The first search goes towards the last contact, or the way your ships were heading at the start of the battle, the next ones to the right and left of it. The scout that finds the enemy reports, two scouts keep touch outside anti-aircraft range, and the strike is armed and flies off. If nothing is found they come home, and the next search follows after the usual time between waves, in daylight and flying weather. Scouts belong to the air group: those shot down are missing from the strike. Their card "Scouts" has a Return button. The AI scouts by the same rules. Switch #581, NavalAviationCarrierScouts.
 
-*The aircraft of the year.* Up to 1925 the Short 184 seaplane (HMS Ben-my-Chree made the first sinking by an air-dropped torpedo in August 1915), from 1926 the Fairey Swordfish, in 1940-1942 the Albacore and the Swordfish by turns. Each type flies at its own speed; ailerons, elevators and rudders move with the flight.
+*The aircraft of the year.* Up to 1925 the Short 184 seaplane (HMS Ben-my-Chree made the first sinking by an air-dropped torpedo in August 1915), from 1926 the Fairey Swordfish, in 1940-1942 the Albacore and the Swordfish by turns. Each type flies at its own speed. Ailerons, elevators and rudders move with the flight.
 
 *How they attack - as in the sources.* The waves come in high over their own fleet (the airmen rock their wings over our ships), glide down from about 8 km, level off 1.5 km short and make a straight, level run at wave-top height. The two halves of a wave attack on both bows, about 45 degrees off (the anvil attack). The torpedo is dropped at no more than 100 knots, from 10-15 m, 700-900 m from the ship, and runs the way the aircraft flies. After the drop the aircraft presses on low and hops over the ship at about mast height before climbing away.
 
-*The defence.* Guns below 4 in fire at the aircraft at any height (tracers, shell bursts); heavier guns fire into the sea ahead of aircraft running in low to bring them down with the splashes. With the anti-aircraft director technology (custom battles: from 1930) guns of 4-5.5 in also fire as dual-purpose AA, and with the 20-40 mm automatic guns technology (custom battles: from 1937) every ship carries light automatic AA mountings the game does not show (one per 4000 t, up to 12). The chance of a kill grows with the year.
+*The defence.* Guns below 4 in fire at the aircraft at any height (tracers, shell bursts). Heavier guns fire into the sea ahead of aircraft running in low to bring them down with the splashes. With the anti-aircraft director technology (custom battles: from 1930) guns of 4-5.5 in also fire as dual-purpose AA, and with the 20-40 mm automatic guns technology (custom battles: from 1937) every ship carries light automatic AA mountings the game does not show (one per 4000 t, up to 12). The chance of a kill grows with the year.
 
-*Aerial torpedoes* carry a smaller warhead than ship torpedoes: half before 1930, 0.6 to 1940, 0.75 after.
+*Aerial torpedoes* follow the aerial torpedo technology of the nation that flies the aircraft (levels 1 to 7), the same for you and the AI. The warhead grows from about 70 to 410 kg of TNT, and the share of torpedoes that fail on hitting the water falls: 40, 40, 25, 15, 15, 15 and 3%. In custom battles the level follows the year of the battle.
 
-*Cameras.* During a strike the buttons Aircraft, Torpedo (at the water) and Free camera follow a plane or its torpedo. A label over each wave and the pilots' radio talk show who is attacking; the same lines go to the dispatch log.
+*Cameras.* During a strike the buttons Aircraft, Torpedo (at the water) and Free camera follow a plane or its torpedo. A label over each wave and the pilots' radio talk show who is attacking. The same lines go to the dispatch log.
 
 *Naval Aviation research.* A technology type in the Tactics tab, 32 technologies from 1912 to 1944: reconnaissance (seaplane stations, airships, flying boats, long-range patrol, airborne radar), aircraft on ships, aerial torpedoes, carriers and aircraft types, and the defence against aircraft. The reconnaissance technologies send air patrols from your ports: enemy forces within their range (about 100 km for seaplane stations, 400 km airships, 500 km flying boats, 900 km long-range patrol, 1000 km with airborne radar) are found more easily - but not when the weather grounds the aircraft (switch #182). Air reports often mistake ship types: airships and seaplanes most, radar least.
 
-*In campaign battles* an air strike follows the research instead of the year: the attacking nation needs a seaplane carrier and an aerial torpedo; the carrier technologies decide the number of waves and aircraft, the aircraft types the aircraft and its attack, the aerial torpedo the warhead. The defending ships' anti-aircraft technologies decide how well their light guns shoot, and the splash barrage of the heavy guns needs the splash barrage technology. In custom battles the year still decides.
+*In campaign battles* an air strike follows the research instead of the year: the attacking nation needs a seaplane carrier and an aerial torpedo. The carrier technologies decide the number of waves and aircraft, the aircraft types the aircraft and its attack, the aerial torpedo the warhead. The defending ships' anti-aircraft technologies decide how well their light guns shoot, and the splash barrage of the heavy guns needs the splash barrage technology. In custom battles the year still decides.
 
-*Spotting aircraft.* With the ship catapult, battleships and cruisers launch a spotter in daylight that reports the fall of shot: a better hit chance beyond 12 km, in full from 18 km, and more with air spotting procedures (switch #183; custom battles: catapult from 1922, spotting from 1925). The aircraft are flown: fired off the catapult before the main battery opens, they circle on your side of the target out of reach of its anti-aircraft fire, and at dusk alight in the wake of their ship and are hoisted in; the bonus counts only while the aircraft is up (switch #185).
+*Spotting aircraft.* With the ship catapult, battleships and cruisers launch a spotter in daylight that reports the fall of shot: a better hit chance beyond 12 km, in full from 18 km, and more with air spotting procedures (switch #183, custom battles: catapult from 1922, spotting from 1925). The aircraft are flown: fired off the catapult before the main battery opens, they circle on your side of the target out of reach of its anti-aircraft fire, and at dusk alight in the wake of their ship and are hoisted in. The bonus counts only while the aircraft is up (switch #185).
 
 *Which guns fire at aircraft.*
 - *Under 4 in:* fire at aircraft directly, always.
-- *4 to 5.5 in:* fire directly as dual-purpose guns once your navy has the high-angle director technology (campaign: the third anti-aircraft technology; custom battles: from 1930). Before that, they only join the splash barrage.
+- *4 to 5.5 in:* fire directly as dual-purpose guns once your navy has the high-angle director technology (campaign: the third anti-aircraft technology, custom battles: from 1930). Before that, they only join the splash barrage.
 - *Over 5.5 in:* never fire at aircraft directly. They only add to the splash barrage against low-flying torpedo planes.
-- *Light guns:* from the light automatic guns technology (campaign: the fifth anti-aircraft technology; custom battles: from 1937), every ship also has light 20-40 mm mountings that are not drawn: one per 4,000 t, at most 12.
+- *Light guns:* from the light automatic guns technology (campaign: the fifth anti-aircraft technology, custom battles: from 1937), every ship also has light 20-40 mm mountings that are not drawn: one per 4,000 t, at most 12.
 
 *Giving your aircraft a target.*
 1. Click the squadron card in the bottom-right row. The squadron strip opens.
 2. Click an enemy ship, on the water or by its icon. Its name appears in the Target cell.
 3. Press Strike. With no enemy selected, the squadron attacks the nearest one.
 
-Return sends the squadron back to its carrier. Fighters also have two Patrol buttons and Escort (one button for each of your strike squadrons). *Patrol Fleet*, the normal order, takes on enemy aircraft within 25 km of any ship of yours, those near its carrier first; a patrol called to ships far ahead leaves the carrier uncovered for a while. *Patrol Carrier* stays with the carrier and takes on only aircraft within 25 km of her. The card shows CAP fleet or CAP carrier. The order holds until you change it, also for the next patrol from that carrier. Neither follows aircraft that are flying home. A patrol takes on enemy aircraft anywhere within 25 km of its carrier as soon as they come there. With switch #595, NavalAviationPatrolFullWatch, off, it looks only 6 km round her at first, and further out the longer it finds nobody. Round your other ships the search always grows like that. Switch #592, NavalAviationPatrolStaysClose, sets the order your patrols start with; the AI always guards its whole fleet. An enemy you cannot see cannot be selected.
+Return sends the squadron back to its carrier. Fighters also have two Patrol buttons and Escort (one button for each of your strike squadrons). *Patrol Fleet*, the normal order, takes on enemy aircraft within 25 km of any ship of yours, those near its carrier first. A patrol called to ships far ahead leaves the carrier uncovered for a while. *Patrol Carrier* stays with the carrier and takes on only aircraft within 25 km of her. The card shows CAP fleet or CAP carrier. The order holds until you change it, also for the next patrol from that carrier. Neither follows aircraft that are flying home. A patrol takes on enemy aircraft anywhere within 25 km of its carrier as soon as they come there. With switch #595, NavalAviationPatrolFullWatch, off, it looks only 6 km round her at first, and further out the longer it finds nobody. Round your other ships the search always grows like that. Switch #592, NavalAviationPatrolStaysClose, sets the order your patrols start with. The AI always guards its whole fleet. An enemy you cannot see cannot be selected.
 
 *When carriers do not launch.* Aircraft do not take off at night, in poor visibility, or in wind above the limit of their period: about Beaufort 4 for the aircraft of the 1910s, Beaufort 6 in the 1920s and Beaufort 7 from the 1930s. A wave held back by night or weather is tried again when conditions improve. Aircraft already in the air do not turn back when the weather gets worse.
 
@@ -324,13 +324,13 @@ Return sends the squadron back to its carrier. Fighters also have two Patrol but
 
 *Service record.* Every design (ship class) keeps a record across games: battles, victories, draws, defeats and ships of the class sunk, from campaign and custom battles (switch #180, UserData/IronAdmiral/design_stats.csv). The designer shows the record of the design on the slipway under the top bar.
 
-*The best record is preferred.* A design with at least 3 battles and a score of 0.55 or more counts as proven and is taken before the historical classes; within each group the better record goes first (switch #181). Score = (won + half the draws + 1) / (battles + 2), less half the share of the class's ships sunk per battle; no record = 0.5.
+*The best record is preferred.* A design with at least 3 battles and a score of 0.55 or more counts as proven and is taken before the historical classes. Within each group the better record goes first (switch #181). Score = (won + half the draws + 1) / (battles + 2), less half the share of the class's ships sunk per battle. No record = 0.5.
 
 ## 25. Shared designs exchange and your name
 
 Ship designs made by players travel between all Iron Admiral players, together with their battle records and the names of their designers.
 
-*How a design gets in* - switch on *Share logs* and *Share designs* (F10 158 and 637; the game also asks in the main menu). Then each design you save in the designer is sent to the author a few seconds later, and the battle record of your designs after each battle. Every file is signed and checked: a design must load and build in the game. Accepted designs and their records are published on GitHub and given to every player.
+*How a design gets in* - switch on *Share logs* and *Share designs* (F10 158 and 637, the game also asks in the main menu). Then each design you save in the designer is sent to the author a few seconds later, and the battle record of your designs after each battle. A design or battle record that could not be sent is tried again later, also after the next start of the game. Every file is signed and checked: a design must load and build in the game. Accepted designs and their records are published on GitHub and given to every player.
 
 *How you get them* - at every game start the mod downloads the designs it does not have yet and adds them to your shared designs (F10: *DesignExchange*). No new beta is needed.
 
@@ -338,7 +338,7 @@ Ship designs made by players travel between all Iron Admiral players, together w
 
 *What it changes* - the AI and the designer rank shared designs by their battle record: designs that win are used more, designs that lose drop out. When the AI has the technologies used in a shared design of the type it needs, it takes that design instead of designing a new ship, so turns and the start of a new campaign are shorter.
 
-While one of the two switches is off, no designs and no battle records are sent. Your Windows user name is removed from the logs. The files sent are deleted after 90 days; published designs stay. A saved game or your aircraft places on a carrier go out only when you click the button for it, battle replays only with *Share replays* on (F10 488); replays may be shown publicly on the mod's Discord and replay page. More: github.com/KlaudiuszLedwoch/Iron-Admiral/wiki/Shared-designs
+While one of the two switches is off, no designs and no battle records are sent. The names of your Windows user and your PC, folder paths, web addresses and access keys are taken out of the logs first. The files sent are deleted after 90 days. Published designs stay. A saved game or your aircraft places on a carrier go out only when you click the button for it, battle replays only with *Share replays* on (F10 488). Replays may be shown publicly on the mod's Discord and replay page. More: github.com/KlaudiuszLedwoch/Iron-Admiral/wiki/Shared-designs
 
 ## 26. Credits and licences
 
@@ -361,12 +361,12 @@ Measured on 18 November 2026 (beta 415): the same battle of 6 ships at 3840x2160
 *No mod effects* 35-45 fps. *Sea* (haze, foam, mist, lightning, weather) 37-38. *Hull* (steel, rust, ship and camera rock, deck over water) 37. *Long wake* 30-38. *Foam along the hull* 32-36. *Side spray and bow slam* 30-36. *Fire glow and debris* 43-48. No single effect dominates any more.
 
 *Game settings that help*
-- Shadow Details High -> Medium: every shadow-casting object is extra draw work for the processor; the biggest processor saving in battles with many ships.
+- Shadow Details High -> Medium: every shadow-casting object is extra draw work for the processor - the biggest processor saving in battles with many ships.
 - Anti Aliasing 8X -> 2X or Off with FXAA on: mostly a graphics card cost, but 8X at 4K is very expensive and FXAA already smooths the edges.
 - VSync: keep it on - it caps the frame rate at the screen refresh and adds no work.
 
 *Mod settings (F10)*
-- AdaptiveQuality (#328): when the frame rate falls below the floor (default 30 fps, 45 recommended) the mod lowers the game's quality step by step and then switches its own effects off (hull foam, wake, mist, fire glow and others); above the upper value (60 fps) they come back. As the last steps it draws the 3D scene at a lower resolution (1920x1080, then 1280x720) - the order tiles, cards, labels and windows of the mod are drawn on top at full resolution and stay sharp. A step that gives no frames (the processor is the limit) is skipped. Everything returns when the battle ends.
+- AdaptiveQuality (#328): when the frame rate falls below the floor (default 30 fps, 45 recommended) the mod lowers the game's quality step by step and then switches its own effects off (hull foam, wake, mist, fire glow and others). Above the upper value (60 fps) they come back. As the last steps it draws the 3D scene at a lower resolution (1920x1080, then 1280x720) - the order tiles, cards, labels and windows of the mod are drawn on top at full resolution and stay sharp. A step that gives no frames (the processor is the limit) is skipped. Everything returns when the battle ends.
 - Independent of the frame rate, the mod's sea effects are dropped when the camera is far from the ships: some from 1.5 km, the rest from 4 km.
 - The frame counter (FpsCounter) shows next to the number whether the processor (CPU limit) or the graphics card (GPU limit) holds the frame rate back.
 - Short of frames in a large battle: VisualHullFoam and VisualWake off give the most.
@@ -374,9 +374,9 @@ Measured on 18 November 2026 (beta 415): the same battle of 6 ships at 3840x2160
 
 Most of the processor time in a battle goes to the game itself - the number of ships and shells at once. Graphics settings change that only a little.
 
-*Anti-aliasing and resolution.* Adaptive quality never changes your anti-aliasing setting (since beta 795). The steps that draw the 3D scene at 1920x1080 or 1280x720 are used only where the graphics API supports dynamic resolution; with DirectX 11 they are skipped, and the log says so. Off by default since December 2026: VisualHullCaustic (light reflected from the water on the hull) and VisualSeaMist (the low haze above the wake).
+*Anti-aliasing and resolution.* Adaptive quality never changes your anti-aliasing setting (since beta 795). The steps that draw the 3D scene at 1920x1080 or 1280x720 are used only where the graphics API supports dynamic resolution. With DirectX 11 they are skipped, and the log says so. Off by default since December 2026: VisualHullCaustic (light reflected from the water on the hull) and VisualSeaMist (the low haze above the wake).
 
-*Storm foam.* In a real storm the foam on the waves is drawn as a net of fine lines with ragged edges instead of closed grey patches. Overcast, rain and clear weather keep the foam they had. The change is only in the picture, it has no effect on the battle. Switch 558 VisualStormFoam (F10 > Ministry of Pretty Pictures), on by default; off = the foam of the earlier versions. It needs the mod's own sea (VisualOcean).
+*Storm foam.* In a real storm the foam on the waves is drawn as a net of fine lines with ragged edges instead of closed grey patches. Overcast, rain and clear weather keep the foam they had. The change is only in the picture, it has no effect on the battle. Switch 558 VisualStormFoam (F10 > Ministry of Pretty Pictures), on by default, off = the foam of the earlier versions. It needs the mod's own sea (VisualOcean).
 
 ## 28. Citadel: armour, buoyancy and bulkheads
 
@@ -387,14 +387,14 @@ The citadel is the armoured box in the middle of the ship that holds the engines
 The citadel is where your main belt reaches - not a fixed part of the hull. A hull section outside the main belt counts as an unarmoured end even if the game calls it citadel (switch CitadelByBelt, #420, on). The designer shows the citadel length and warns when an engine, boiler or magazine section lies outside the main belt (CitadelDesignerWarning, #421). A short belt saves weight but leaves vital spaces in the ends: a hit there goes straight to the machinery or a magazine.
 
 *How shells get in - penetration*
-Every hit is computed from the gun: historical shell weight and muzzle velocity by calibre and gun generation, range, angle of fall and the angle to the plate, and the armour quality. A shell that defeats the belt and the deck behind it enters the citadel; one that does not stays in the end or on the plate.
-- Inner belt and deck layers: the game counts an inner layer as 2.2x (first) or 3x (second) thicker. ArmorLayersPhysics (#417, on) replaces that by the stack itself: plates in layers resist less than one solid plate of the same total (de Marre rule), but a front plate of at least 0.08 of the shell calibre strips the cap of an AP shell, and the plate behind then resists 15 % better (ArmorLayersDecap, #418). At 45 deg and more the front plate turns the shell; a front plate of 0.25-0.75 calibre can also damage it.
+Every hit is computed from the gun: historical shell weight and muzzle velocity by calibre and gun generation, range, angle of fall and the angle to the plate, and the armour quality. A shell that defeats the belt and the deck behind it enters the citadel. One that does not stays in the end or on the plate.
+- Inner belt and deck layers: the game counts an inner layer as 2.2x (first) or 3x (second) thicker. ArmorLayersPhysics (#417, on) replaces that by the stack itself: plates in layers resist less than one solid plate of the same total (de Marre rule), but a front plate of at least 0.08 of the shell calibre strips the cap of an AP shell, and the plate behind then resists 15 % better (ArmorLayersDecap, #418). At 45 deg and more the front plate turns the shell. A front plate of 0.25-0.75 calibre can also damage it.
 - Fuze: a shell whose fuze delay runs out in the space between the belt and the inner layer bursts there, before the inner plate.
 
 *Reserve of buoyancy*
-The game sinks every ship when water equal to 75 % of her displacement is inside, whatever her shape. Iron Admiral uses her own reserve: limit = displacement x 0.75 x (freeboard / draught compared with a 1916 dreadnought, 0.6-1.25). A high-sided ship takes more water before she goes; a low freeboard monitor or an overloaded design less. The designer shows the reserve of buoyancy in tonnes and the part of it inside the citadel (CitadelBuoyRule, #453, on).
+The game sinks every ship when water equal to 75 % of her displacement is inside, whatever her shape. Iron Admiral uses her own reserve: limit = displacement x 0.75 x (freeboard / draught compared with a 1916 dreadnought, 0.6-1.25). A high-sided ship takes more water before she goes. A low freeboard monitor or an overloaded design less. The designer shows the reserve of buoyancy in tonnes and the part of it inside the citadel (CitadelBuoyRule, #453, on).
 - Flooded ends alone do not sink a ship with a closed citadel: the ends hold 30-40 % of the sections and stay under the limit.
-- A ship whose structure is wrecked but whose citadel is still closed does not sink at once: she stays afloat as a wreck. The same holds for a ship the game would sink from flooding while the water is still below her limit. Either way she is a cripple: her speed is cut to half, her guns hit with about 50 % of their usual chance, and she settles by the bow or the stern. She goes down when a citadel compartment floods, when the water passes her limit, or 10 minutes of battle time after she was first held, when her crew abandons her (Bismarck was a gunnery wreck for about 40 minutes).
+- A ship whose structure is wrecked but whose citadel is still closed does not sink at once: she stays afloat as a wreck. The same holds for a ship the game would sink from flooding while the water is still below her limit. Either way she is a cripple: her speed is cut to half, her guns hit with half of their usual chance, and she settles by the bow or the stern. She goes down when a citadel compartment floods, when the water passes her limit, or 10 minutes of battle time after she was first held, when her crew abandons her (Bismarck was a gunnery wreck for about 40 minutes).
 - One hit floods at most the struck compartment and one neighbour.
 
 *Transverse bulkheads*
@@ -404,7 +404,7 @@ Transverse bulkheads close the citadel fore and aft. The bulkheads component of 
 Hulls of the period are divided along the centreline, so a torpedo or a hit below the waterline floods one side only. The water on one side heels the ship (the heel is drawn on the model when VisualShipRock is on). The crew counterfloods the other side: the speed comes from the anti-flooding component (none, 1, 2, 3) and the crew training. Counterflooding brings her upright but the water taken in counts against her reserve of buoyancy. Over 20 deg of heel she capsizes - Szent Istvan 1918, Bretagne 1940 and Oklahoma 1941 rolled over this way. A liquid-loaded side protection (torpedo belt 4-5) spreads the water across its layers and heels her much less.
 
 *What this means for designs*
-- Cover all engines, boilers and magazines with the main belt; the designer warning tells you when you do not.
+- Cover all engines, boilers and magazines with the main belt. The designer warning tells you when you do not.
 - Freeboard is buoyancy: a deep, low hull sinks sooner.
 - Bulkheads, anti-flooding and torpedo protection are not decoration: they decide whether a torpedoed battleship limps home, lists and capsizes, or settles as a wreck.
 - The log (MelonLoader/Latest.log, tags [Citadel], [Buoyancy], [Bulkheads]) shows every hold, list and sinking with its numbers.
@@ -416,7 +416,7 @@ Some numbers are not in the sources and are estimates to be checked against more
 
 *How layers count*
 With ArmorLayersPhysics (#417, on) the inner belt and deck layers no longer count 2.2x and 3x thicker. The plates of a stack resist together like one plate of (T1^1.4 + T2^1.4 + ...)^(1/1.4) - always less than one solid plate of the same total. Layers pay only in three ways:
-- Decapping: a plate in front of at least 0.08 of the shell calibre, thinner than the plate behind it, strips the cap of an AP shell; the plate behind resists 15 % more. Full effect up to 30 deg from the plate normal, none from 45 deg (there the front plate only turns the shell: +5 %).
+- Decapping: a plate in front of at least 0.08 of the shell calibre, thinner than the plate behind it, strips the cap of an AP shell. The plate behind resists 15 % more. Full effect up to 30 deg from the plate normal, none from 45 deg (there the front plate only turns the shell: +5 %).
 - A shell damaged or yawed by a front plate of 0.25-0.75 calibre: up to +15 % on the plate behind.
 - A short fuze may burst the shell in the gap between the layers.
 
@@ -426,7 +426,7 @@ With ArmorLayersPhysics (#417, on) the inner belt and deck layers no longer coun
 - 40 mm main belt + 340 mm inner belt: 352 mm stack, decapped x1.15 = about 405 mm
 - 150 mm main belt + 230 mm inner belt: 314 mm stack, decapped and damaged = about 376 mm
 - 286 mm main belt + 94 mm inner belt: 328 mm stack, no decapping (the front plate is the thicker one), damaged x1.15 = about 377 mm
-Figures computed with the mod's own formulas; the shell itself, range and armour quality decide the rest.
+Figures computed with the mod's own formulas. The shell itself, range and armour quality decide the rest.
 
 *Best belt against 381 mm*
 - Main belt (outer): 35-40 mm - just over 0.08 x 381 = 30.5 mm. It is there to strip the cap, not to stop the shell. It also sets where the citadel is, so it must still run over all engines, boilers and magazines.
@@ -449,16 +449,16 @@ Every shot in Iron Admiral is worked out from the gun to the last compartment it
 Each calibre and gun generation fires a shell of its historical weight at its historical muzzle velocity. The mount's elevation limit comes from the gun generation, so older guns simply cannot reach as far. The shell's shape follows the technology of the day, and air drag slows it along the whole flight - a heavy shell keeps its speed, a light one loses it.
 
 *The flight*
-From that comes the real time of flight and the angle at which the shell falls. At long range it drops steeply onto the deck; at short range it strikes the side almost flat. Fire control, radar and the gun generation decide how well the salvo is aimed; range, sea state and night widen the spread.
+From that comes the real time of flight and the angle at which the shell falls. At long range it drops steeply onto the deck. At short range it strikes the side almost flat. Fire control, radar and the gun generation decide how well the salvo is aimed. Range, sea state and night widen the spread.
 
 *The impact*
-Where the shell lands matters as much as what it is. The angle of fall and the target's heading together give the angle to the plate. The plate's thickness and the quality of the armour of its year decide whether it holds. High explosive meets turrets and barbettes by their real plate; superstructure has its own protection by ship type. A shell can pass straight through a thin target without bursting.
+Where the shell lands matters as much as what it is. The angle of fall and the target's heading together give the angle to the plate. The plate's thickness and the quality of the armour of its year decide whether it holds. High explosive meets turrets and barbettes by their real plate. Superstructure has its own protection by ship type. A shell can pass straight through a thin target without bursting.
 
 *The citadel*
 The citadel is wherever your main belt reaches - not a fixed part of the hull. Engines, boilers and magazines outside it are open to any hit. Behind the belt, the inner belts and decks count by physics, plate by plate as one stack. How a stack behaves depends on how it is built: a plate can change the shell before the next plate meets it, and a fuze can burst a shell where it does the least harm. The game's old "inner layer counts double or triple" rule is gone.
 
 *After the hit*
-Water does not simply fill a bar. Each ship has her own reserve of buoyancy from her freeboard and draught. A closed citadel keeps a ship with wrecked ends afloat; a flooded side heels her until the crew counterfloods - or she rolls over. Bulkheads, anti-flooding systems and torpedo protection decide which.
+Water does not simply fill a bar. Each ship has her own reserve of buoyancy from her freeboard and draught. A closed citadel keeps a ship with wrecked ends afloat. A flooded side heels her until the crew counterfloods - or she rolls over. Bulkheads, anti-flooding systems and torpedo protection decide which.
 
 *For everyone*
 The same model applies to your ships and to the AI's. Every hit is written to the log with its numbers, so anyone who wants to check the work can.
@@ -469,11 +469,11 @@ The same model applies to your ships and to the AI's. Every hit is written to th
 
 Your naval air arm is as good as its pilots. Every nation has a pilot skill - green, trained, veteran or elite - shown with the reserve of trained pilots in the CV tab (P on the campaign map).
 
-*Training and the budget.* The Naval Aviation slider pays for schools, flying hours and spare aircraft. A higher budget trains pilots to a higher standard and builds up the reserve; a low one leaves the schools short. Training takes time: a whole year at the full budget turns green pilots into trained ones, and no school makes a veteran.
+*Training and the budget.* The Naval Aviation slider pays for schools, flying hours and spare aircraft. A higher budget trains pilots to a higher standard and builds up the reserve. A low one leaves the schools short. Training takes time: a whole year at the full budget turns green pilots into trained ones, and no school makes a veteran.
 
-*Combat.* Training gives a lot, but real fighting is something else. Pilots who survive their first battles learn fast; after about ten battles they are veterans. Skill does not grow evenly: for a long time little works, then almost everything does. Green pilots are shot down far more often by flak and fighters and seldom hit; veterans come home and hit; in the air a better pilot wins most fights, and an elite pilot against a green one wins almost all of them.
+*Combat.* Training gives a lot, but real fighting is something else. Pilots who survive their first battles learn fast. After about ten battles they are veterans. Skill does not grow evenly: for a long time little works, then almost everything does. Green pilots are shot down far more often by flak and fighters and seldom hit. Veterans come home and hit. In the air a better pilot wins most fights, and an elite pilot against a green one wins almost all of them.
 
-*Losses.* Every aircraft lost takes its pilot with it. The gap is filled from the reserve of trained pilots; when the reserve is empty, green pilots fill it and the whole air group gets worse. Losing your veterans in one great battle sets your air arm back by many months - as happened to Japan in 1942.
+*Losses.* Every aircraft lost takes its pilot with it. The gap is filled from the reserve of trained pilots. When the reserve is empty, green pilots fill it and the whole air group gets worse. Losing your veterans in one great battle sets your air arm back by many months - as happened to Japan in 1942.
 
 *Aces.* Fighter victories are credited to named fighter pilots of your nation - famous fighter aviators of its history. A pilot with five aircraft shot down becomes an ace and is promoted as his score grows. Dive bomber and torpedo pilots - famous strike aviators of each nation - are credited with their hits, the ships they sank and their combat missions. The dispatch log reports new aces, ships sunk by a named pilot and famous pilots killed in action. The CV tab lists the 30 best fighter aces, dive bomber pilots and torpedo pilots of all nations with rank and score.
 
@@ -483,7 +483,7 @@ Switch: PilotSkill (F10 #468).
 
 *Technology rating.* The World tab shows a line such as Advanced (2nd/8, 71 techs). The word compares the number of technologies your nation has researched with the other active great powers. The bracket gives your place among them, how many great powers are counted, and how many technologies you have researched. A lead of two or three technologies among nearly equal nations reads Average, not Very advanced.
 
-*Aircraft and weather.* Aircraft do not fly in a storm. The wind an air strike can still fly in depends on your aviation technology, not on the calendar year; for the newest aviation in the game the limit is wind force 7 on the Beaufort scale. The same rule now holds in custom battles.
+*Aircraft and weather.* Aircraft do not fly in a storm. The wind an air strike can still fly in depends on your aviation technology, not on the calendar year. For the newest aviation in the game the limit is wind force 7 on the Beaufort scale. The same rule now holds in custom battles.
 
 *Air hits on the hull.* A bomb, an aerial torpedo, a hangar explosion or a mine that strikes the hull now wrecks the struck hull section and kills crew. Before, such a hit on an aircraft carrier was lost. How hard these hits are is still being tuned.
 
@@ -499,27 +499,27 @@ Switch: PilotSkill (F10 #468).
 
 *Other languages.* Iron Admiral has its texts in English and German. In any other game language a text of the mod without a translation is shown in English, not as a raw key.
 
-*Ministry windows.* The paper background of the ministry windows is drawn again; in many sessions the windows had fallen back to a plain colour.
+*Ministry windows.* The paper background of the ministry windows is drawn again. In many sessions the windows had fallen back to a plain colour.
 
 ## 33. Fuel: oil, coal and the market
 
 Every great power burns oil and coal - its fleet at sea, its economy and its army. What its own provinces do not produce must be imported. Finances window > *Fuel* shows your output, your needs, the deficit, your suppliers and the prices you pay.
 
-*Demand* comes from real consumption in 1913 and the late 1930s, scaled by your GDP in the campaign; at war with a great power oil demand rises sharply.
+*Demand* comes from real consumption in 1913 and the late 1930s, scaled by your GDP in the campaign. At war with a great power oil demand rises sharply.
 
-*Suppliers* are historical (the US, Russia, Romania, Mexico, the Dutch East Indies, Persia, Venezuela...). Low relations bring sanctions, lower still an embargo; at war a supplier sends nothing. A monthly notice warns you first.
+*Suppliers* are historical (the US, Russia, Romania, Mexico, the Dutch East Indies, Persia, Venezuela...). Low relations bring sanctions, lower still an embargo. At war a supplier sends nothing. A monthly notice warns you first.
 
-*The market*: each month the price of a barrel of oil and a ton of coal - the historical price of the year moved by world supply and demand. An embargo makes the other suppliers dearer; good relations give a discount, bad ones a surcharge.
+*The market*: each month the price of a barrel of oil and a ton of coal - the historical price of the year moved by world supply and demand. An embargo makes the other suppliers dearer. Good relations give a discount, bad ones a surcharge.
 
-*Freight*: the longer the sea route, the dearer; a large merchant fleet makes it cheaper, tanker losses dearer. Imports are paid from the treasury every month.
+*Freight*: the longer the sea route, the dearer. A large merchant fleet makes it cheaper, tanker losses dearer. Imports are paid from the treasury every month.
 
 *Surplus*: set your price for each buyer - cheap (relations improve), market, expensive or embargo (relations worsen).
 
 *Price limit*: set the highest price you pay (Auto = any price). Above your limit nothing is bought that month.
 
-*Shortage* (blockade or your limit) slows GDP growth and shipyards, and keeps oil-fired ships in port - the biggest first, destroyers last; crews in port do not train at sea. You get a month to choose which squadrons sail.
+*Shortage* (blockade or your limit) slows GDP growth and shipyards, and keeps oil-fired ships in port - the biggest first, destroyers last. Crews in port do not train at sea. You get a month to choose which squadrons sail.
 
-*Synthetic oil*: with coal and the oil-firing technology for ships you can build coal-to-oil plants (Fuel panel, Build plant). A plant takes three years and much money; its oil costs several times imported crude, but no blockade stops it. How much you can make depends on your coal, and the plants burn coal (about 1.7 t for every ton of oil).
+*Synthetic oil*: with coal and the oil-firing technology for ships you can build coal-to-oil plants (Fuel panel, Build plant). A plant takes three years and much money. Its oil costs several times imported crude, but no blockade stops it. How much you can make depends on your coal, and the plants burn coal (about 1.7 t for every ton of oil).
 
 Same rules for the AI. Switches: F10 > Economy, 522-545.
 
@@ -528,44 +528,44 @@ Same rules for the AI. Switches: F10 > Economy, 522-545.
 ## 34. Spotting aircraft and catapults (battleships and cruisers)
 
 There is no catapult part to place in the designer. A ship carries a spotting aircraft by itself when all of these hold:
-- it is a battleship, battlecruiser, heavy or light cruiser;
-- it displaces at least 10,000 tons;
-- it was designed in 1922 or later;
-- in a campaign your nation has researched *Shipboard Catapult* (Naval Aviation); in a custom battle the battle is in 1922 or later.
+- it is a battleship, battlecruiser, heavy or light cruiser,
+- it displaces at least 10,000 tons,
+- it was designed in 1922 or later,
+- in a campaign your nation has researched *Shipboard Catapult* (Naval Aviation), in a custom battle the battle is in 1922 or later.
 
 Smaller or older ships carry no aircraft.
 
-*How you see it.* In daylight, shortly before the main battery opens fire, the aircraft is fired off the catapult. The dispatch log reports "spotting aircraft catapulted", and the aircraft looks for the enemy: with no enemy known it searches ahead of the ship, 12-18 km out, several aircraft side by side; when your side sees an enemy it goes there and stays in touch; when your ship has a target it circles on your side of it, in poor visibility closer in and all the way round it, out of reach of its anti-aircraft guns; an enemy that is lost is looked for where it was last seen. At dusk, or when its ship sinks, it lands in the wake and is hoisted in.
+*How you see it.* In daylight, shortly before the main battery opens fire, the aircraft is fired off the catapult. The dispatch log reports "spotting aircraft catapulted", and the aircraft looks for the enemy: with no enemy known it searches ahead of the ship, 12-18 km out, several aircraft side by side. When your side sees an enemy it goes there and stays in touch. When your ship has a target it circles on your side of it, in poor visibility closer in and all the way round it, out of reach of its anti-aircraft guns. An enemy that is lost is looked for where it was last seen. At dusk, or when its ship sinks, it lands in the wake and is hoisted in.
 
 *What it does.* While the aircraft can see your ship's target it reports the fall of shot beyond what the ship's own control top can see. Hit chance rises from about 12 km and reaches its full bonus at about 18 km: +10% with the catapult, +25% once *Aerial Gunnery Spotting* is researched (in custom battles from 1925). There is no bonus at night, when no aircraft is up, or while the target is farther from the aircraft than it can see (up to 20 km, less in poor visibility).
 
-*Switches.* F10 > Battle AI: NavalAviationSpotting (183) turns the bonus on or off; NavalAviationSpotterPlanes (185) flies the aircraft (off = the bonus without the aircraft).
+*Switches.* F10 > Battle AI: NavalAviationSpotting (183) turns the bonus on or off. NavalAviationSpotterPlanes (185) flies the aircraft (off = the bonus without the aircraft).
 
 ## 35. Dive bombers
 
-Carrier strike waves include dive bombers where the nation flew them: the United States, Japan, Germany and Britain in the late 1930s, the other nations from 1936 with a small share. In a campaign the period follows your newest carrier aircraft type from the Naval Aviation technologies; in a custom battle it follows the battle year.
+Carrier strike waves include dive bombers where the nation flew them: the United States, Japan, Germany and Britain in the late 1930s, the other nations from 1936 with a small share. In a campaign the period follows your newest carrier aircraft type from the Naval Aviation technologies. In a custom battle it follows the battle year.
 
-*Air group.* The share of fighters and dive bombers follows the historical air groups of each navy (for example the US carriers of 1936 carried about half dive bombers, and Ark Royal in 1939 Skuas beside her Swordfish). In the carrier designer a line of buttons lets you set the shares yourself in tenths; the rest are torpedo bombers. The setting is kept with the design. AI designs keep the historical mix.
+*Air group.* The share of fighters and dive bombers follows the historical air groups of each navy (for example the US carriers of 1936 carried about half dive bombers, and Ark Royal in 1939 Skuas beside her Swordfish). In the carrier designer a line of buttons lets you set the shares yourself in tenths. The rest are torpedo bombers. The setting is kept with the design. AI designs keep the historical mix.
 
 *In battle.* Dive bombers fly in high, at about 3,000 m, roll into a steep dive over the target and release at about 600 m. The bomb hits the deck or the upper works: towers, funnels, guns. Accuracy rises from about 15% in the 1920s to about 35% around 1940, and heavy flak lowers it.
 
-*The bomb.* The weight and type follow the nation and year. Early general-purpose bombs burst on the deck and wreck the upper works; later semi-armour-piercing and armour-piercing bombs can go through a deck and explode inside. An armoured flight deck stops most bombs, a wooden deck lets them into the hangar, and hits often start fires. Turrets and barbettes are almost immune.
+*The bomb.* The weight and type follow the nation and year. Early general-purpose bombs burst on the deck and wreck the upper works. Later semi-armour-piercing and armour-piercing bombs can go through a deck and explode inside. An armoured flight deck stops most bombs, a wooden deck lets them into the hangar, and hits often start fires. Turrets and barbettes are almost immune.
 
 *What you see.* The dispatch log lists each wave's make-up (torpedo, dive bombers, fighters), and the battle results list dive bomber hits as they list torpedo hits.
 
-*Switches.* F10 > Battle AI: CarrierDiveBombers (341) and CarrierFighters (342); F10 > Ship design: CarrierAirMix for the designer buttons. Pilot training and aces: see the pilots topic.
+*Switches.* F10 > Battle AI: CarrierDiveBombers (341) and CarrierFighters (342). F10 > Ship design: CarrierAirMix for the designer buttons. Pilot training and aces: see the pilots topic.
 
 ## 36. Settings panel (F10)
 
 *The settings panel* opens with *F10* anywhere in the game - on the campaign map, in the designer and in battle - and closes with F10, Esc or the X in its corner. (The key can be changed in UserData/MelonPreferences.cfg, entry SettingsPanelKey.)
 
-*Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description; a click on the button changes the switch at once and saves the settings file.
+*Tabs.* Every on/off switch of the mod sits in one tab: Battle AI, Gunnery & damage, Fog of war, Crews & prizes, Campaign AI, Ship design, Economy, Diplomacy, Display, Logs, Info & updates, Tools. Each row shows the ON/OFF button, the number and name of the switch and a short description. A click on the button changes the switch at once and saves the settings file.
 
 *Numbers.* Every switch has a small grey number before its name (#1 to #313), the same number as in these Help chapters and in the changelog - "switch #65" means the row marked #65 in the panel. A number never changes: a switch added in a later version gets the next free number and is listed at the end of its tab. The chapter titles show which numbers they cover.
 
 *When a change works.* Battle options act from the next decision of the AI or the next shot, campaign options from the next turn, options marked (after restart) only after the game is started again. The switches are not stored in your save, so you can change them in the middle of a campaign.
 
-*New version.* The first time a new version of the mod starts, the switches that change the rules of the game (battle, damage, fog of war, crews, economy, AI, ship design, aviation, diplomacy) go back to their defaults once, because the mod is balanced on them. A message lists them, with a button to this panel. Everything that is only your view of the game stays as you set it: picture, sea, smoke, display, panels, messages, controls, performance, logs and privacy. If one of these gets a new meaning in a version, it goes back once and the changelog says so; logs and privacy never do.
+*New version.* The first time a new version of the mod starts, the switches that change the rules of the game (battle, damage, fog of war, crews, economy, AI, ship design, aviation, diplomacy) go back to their defaults once, because the mod is balanced on them. A message lists them, with a button to this panel. Everything that is only your view of the game stays as you set it: picture, sea, smoke, display, panels, messages, controls, performance, logs and privacy. If one of these gets a new meaning in a version, it goes back once and the changelog says so. Logs and privacy never do.
 
 *Pages.* When a tab has more switches than fit, the arrows < and > at the bottom turn the pages.
 
@@ -936,7 +936,7 @@ How shells fly, hit, pierce armour and do damage, and how many hits a ship of ea
 [OFF] In the first battle after the game is started it counts 2.5 times: a ship with 40 % damage sinks at her first hit.
 
 *#638 DeckTubeFlaskLocal* (default ON)
-[ON] When a shell bursts the air flask of a torpedo on deck, the ship takes only local damage and catches fire. If the warhead itself goes off, nothing changes. The same for your ships and the AI's.
+[ON] When a shell bursts the air flask of a torpedo on deck, the ship takes only local damage. If the warhead itself goes off, nothing changes. The same for your ships and the AI's.
 [OFF] As before: on destroyers and torpedo boats the damage of such a burst is multiplied and can sink the ship at once.
 
 *#46 HistoricalGuns* (default ON)
@@ -1268,8 +1268,8 @@ Continued from the previous chapter.
 [OFF] Seaplane stations without a carrier cost nothing.
 
 *#232 DesignAhead* (default ON)
-[ON] While you are on the world map in your turn (also while you click, give orders or look at the fleet, finances and diplomacy windows), the AI great powers prepare their new ship designs in the background, so the end of turn is shorter. A single design step can make the screen pause for 1-2 s.
-[OFF] The AI designs its new ships only at the end of turn.
+[ON] While you are on the world map in your turn (also while you click, give orders or look at the fleet, finances and diplomacy windows), the AI great powers prepare their new ship designs in the background, so the end of turn is shorter. Each design step holds the screen, and a single pause can last several seconds. A lower DesignAheadLoad makes the pauses rarer, not shorter. Switched off, there are no such pauses, but the end of turn takes longer.
+[OFF] The AI designs its new ships only at the end of turn: no pauses on the map, but a longer end of turn.
 
 ## 57. Settings #233-234, #245-246, #248, #260-261: Campaign AI (5/7)
 
@@ -1280,7 +1280,7 @@ Continued from the previous chapter.
 [OFF] No background designing while the mouse rests (DesignAhead decides).
 
 *#234 DesignAheadLoad* (default OFF)
-[ON] The share of time (percent, 5-100) the background ship design may take on the map. After each design step the game runs freely for the rest, e.g. 15 = a 1 s step is followed by about 6 s of free play.
+[ON] The share of time (percent, 5-100) the background ship design may take on the map. After each design step the game runs freely for the rest, e.g. 15 = a 1 s step is followed by about 6 s of free play. Lower = the pauses come less often, but each one is as long as before (up to several seconds), and fewer designs are ready before the end of turn. To have no such pauses, switch DesignAhead off (the end of turn then takes longer).
 [OFF] 100 = no pauses between design steps (fastest, most stutter).
 
 *#245 NightShortRange* (default ON)
@@ -1512,7 +1512,7 @@ Continued from the previous chapter.
 
 *#181 DesignStatsPreferBest* (default ON)
 [ON] A nation takes the best ready design it has the technologies for: of the newest ones (newest technology used in the ship, and up to 2 years older) the one with the best battle record, then the strongest.
-[OFF] The strongest of the newest ones; battle records do not affect which designs nations pick.
+[OFF] The strongest of the newest ones. Battle records do not affect which designs nations pick.
 
 *#197 TurretArmorDefault* (default ON)
 [ON] Ship designer: a newly added gun calibre gets turret armour at once - a 25 mm roof and walls as thick as the gun's calibre (within the designer's limits), casemates and the player's own values are left alone.
@@ -1804,7 +1804,7 @@ Continued from the previous chapter.
 [OFF] No province is returned this way.
 
 *#623 PeaceBreakByParty* (default ON)
-[ON] A republic ruled by nationalists or communists may break a peace treaty when its fleet is at least 1.3 times the enemy's, an absolute monarchy at 2 times. Neither does so in the first 12 months after the peace. Other republics and constitutional monarchies keep their treaties. You break a treaty only by your own answer to an event; the price depends on your government. The Rivals tab refuses a war against a treaty partner, unless you rule an absolute monarchy with twice the enemy's fleet. Your ally's war never makes you break a treaty.
+[ON] A republic ruled by nationalists or communists may break a peace treaty when its fleet is at least 1.3 times the enemy's, an absolute monarchy at 2 times. Neither does so in the first 12 months after the peace. Other republics and constitutional monarchies keep their treaties. You break a treaty only by your own answer to an event. The price depends on your government. The Rivals tab refuses a war against a treaty partner, unless you rule an absolute monarchy with twice the enemy's fleet. Your ally's war never makes you break a treaty.
 [OFF] No republic breaks a treaty, an absolute monarchy may do so at once.
 
 *#279 PeaceLoserNoCapitalShips* (default ON)
@@ -1936,7 +1936,7 @@ Continued from the previous chapter.
 [OFF] Ships sink with the game's own motion and effects.
 
 *#633 MagazineSinking* (default ON)
-[ON] After a magazine explosion a large ship goes down by the end that was hit and is gone after 60 to 90 seconds; one that turns keel up floats for up to 2 minutes. How steep she goes and whether she rolls over follows from her weight, her speed and where the water comes in. When a main magazine amidships or two main magazines at once explode, she breaks in two. The part of the wreck above the water still stops shells, torpedoes and ships; once she is completely under, nothing of her does. Needs "Spectacular sinking" (211).
+[ON] After a magazine explosion a large ship goes down by the end that was hit and is gone after 60 to 90 seconds. One that turns keel up floats for up to 2 minutes. How steep she goes and whether she rolls over follows from her weight, her speed and where the water comes in. When a main magazine amidships or two main magazines at once explode, she breaks in two. The part of the wreck above the water still stops shells, torpedoes and ships. Once she is completely under, nothing of her does. Needs "Spectacular sinking" (211).
 [OFF] As before: large ships do not blow up this way, they sink slowly, stay afloat for many minutes and stop them all that time.
 
 *#628 SinkingFiresStay* (default ON)
@@ -1996,7 +1996,7 @@ Continued from the previous chapter.
 [OFF] The campaign loading screen shows any tip of the game.
 
 *#635 LoadWeightsInOrder* (default ON)
-[ON] After a campaign is loaded, the weights and costs of all ships are worked out one after the other. The map stands still for a much shorter time; the weights and costs are the same.
+[ON] After a campaign is loaded, the weights and costs of all ships are worked out one after the other. The map stands still for a much shorter time. The weights and costs are the same.
 [OFF] The game's own way: a large campaign can stand still for a long time after loading.
 
 *#311 PortFitHighlight* (default ON)
@@ -2004,12 +2004,12 @@ Continued from the previous chapter.
 [OFF] Selecting a task force does not colour your ports.
 
 *#594 BrandLogo* (default ON)
-[ON] The Iron Admiral logo is in the lower right corner of every screen, also with the interface hidden, so that it is on your recordings, streams and screenshots. It is faint while you use the mouse and clear after three seconds without it. It also becomes clear with the usual shortcuts for screenshots and recording (Windows, Steam, NVIDIA, AMD, Discord): at once with those that begin with Win, Alt or Ctrl+Shift. With PrtScn or F12 alone the picture is taken before that, so the logo can still be faint on it. It moves out of the way of panels and buttons and takes no clicks. The mod only reacts to these shortcuts while the game is in front; it records nothing. If you changed the shortcuts, or start OBS, a Discord stream or a recording with the mouse, the mod does not notice it: the logo is then as faint or clear as the mouse leaves it.
+[ON] The Iron Admiral logo is in the lower right corner of every screen, also with the interface hidden, so that it is on your recordings, streams and screenshots. It is faint while you use the mouse and clear after three seconds without it. It also becomes clear with the usual shortcuts for screenshots and recording (Windows, Steam, NVIDIA, AMD, Discord): at once with those that begin with Win, Alt or Ctrl+Shift. With PrtScn or F12 alone the picture is taken before that, so the logo can still be faint on it. It moves out of the way of panels and buttons and takes no clicks. The mod only reacts to these shortcuts while the game is in front. It records nothing. If you changed the shortcuts, or start OBS, a Discord stream or a recording with the mouse, the mod does not notice it: the logo is then as faint or clear as the mouse leaves it.
 [OFF] No logo.
 
 ## 78. Settings #148-152: Logs (1/2)
 
-Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game; leave them off unless the author asks for them. These chapters explain 11 switches of this tab.
+Extra lines in the MelonLoader log (Latest.log) for problem reports. They do not change the game. Leave them off unless the author asks for them. These chapters explain 11 switches of this tab.
 
 *#148 ArmorDiagnostics* (default OFF)
 [ON] Log only: tests whether the game's penetration depends on target aspect, records impact angles, side/deck hit chances and hit types per battle. No effect on gameplay.
@@ -2080,7 +2080,7 @@ Update check, beta channel, sharing, problem reports and save compatibility. The
 [OFF] A save with parts or technologies that no longer exist may fail to load.
 
 *#158 ShareLogs* (default OFF)
-[ON] Share logs with the author: battle logs, errors and the session log are sent to help fix and balance the mod and teach the battle AI from the way players fight (the Windows user name is removed; a random tester number and your name, if you typed one, are added).
+[ON] Share logs with the author: the log of each battle, an error found in the log (of the mod, the game or another mod) with the lines around it and the last lines of the log, and the session log when the game is closed, to help fix and balance the mod and teach the battle AI from the way players fight. Taken out first: the names of the Windows user and the PC, folder paths, web addresses and access keys. A random tester number and your name, if you typed one, are added. An error report or session log that could not be sent waits on your PC (the newest 6 at most) and goes after a later start of the game. After 14 days, or if this switch is off by then, it is deleted unsent.
 [OFF] No logs, designs or battle records are sent (default).
 
 *#637 ShareDesigns* (default OFF)
