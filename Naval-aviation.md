@@ -125,6 +125,8 @@ Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Adm
 
 It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
 
+**Own hull models (experimental, since 1.2.79-beta.5).** Switch F10 640 on (Ministry of Silly Hulls) and restart the game. The ship designer then offers carrier hulls with their real shape: HMS Illustrious (Britain), Graf Zeppelin (Germany), USS Lexington, USS Essex and USS Langley (USA) and Shinano, Soryu and Hosho (Japan). The other carriers are drawn as before: a carrier model over the hull of another ship. For now only you can design them, computer nations keep the carrier hulls of the game. They have been tried in campaigns for a short time only, so please report anything odd. Leave the switch on as long as a campaign has ships or designs with these hulls; without it the hulls are unknown to the game.
+
 ## Carrier designer and mount places (betas 863-872)
 
 A carrier is designed like any other ship: pick a CV hull, set displacement, speed, armour and the air group (fighters, dive bombers, torpedo bombers), then place the island, funnels and guns. The hull is drawn with one of 17 historical carrier models, chosen by nation and year - for example Langley, Lexington, Hornet, Essex and Midway for the USA, Hosho, Akagi, Soryu, Zuiho and Shinano for Japan, Colossus, Illustrious and Implacable for Britain, Graf Zeppelin for Germany.
