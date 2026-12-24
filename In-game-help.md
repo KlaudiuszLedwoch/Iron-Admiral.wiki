@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
+_Reference: Iron Admiral 1.2.79-beta.1 (DIP_GG_Fixes 1.11.2309) / stable 1.2.78.2, 24 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -935,6 +935,10 @@ How shells fly, hit, pierce armour and do damage, and how many hits a ship of ea
 [ON] Damage a ship brings from the campaign counts the same as damage in the battle.
 [OFF] In the first battle after the game is started it counts 2.5 times: a ship with 40 % damage sinks at her first hit.
 
+*#638 DeckTubeFlaskLocal* (default ON)
+[ON] When a shell bursts the air flask of a torpedo on deck, the ship takes only local damage and catches fire. If the warhead itself goes off, nothing changes. The same for your ships and the AI's.
+[OFF] As before: on destroyers and torpedo boats the damage of such a burst is multiplied and can sink the ship at once.
+
 *#46 HistoricalGuns* (default ON)
 [ON] Historical rate of fire and range of naval guns by calibre and gun generation (Mk) - each generation fires and reaches like real guns of its period (DIP compressed most ranges)
 [OFF] Rate of fire and range of every gun as in the game data (DIP compressed most ranges).
@@ -1240,7 +1244,7 @@ Continued from the previous chapter.
 Continued from the previous chapter.
 
 *#207 SeaRepair* (default ON)
-[ON] Campaign (experimental until tested): ships at sea make makeshift repairs - their damage falls a little every turn, but never below half of the worst damage since their last repair in port.
+[ON] Campaign: ships at sea make makeshift repairs - their damage falls a little every turn, but never below half of the worst damage since their last repair in port.
 [OFF] Damaged ships stay as damaged as they are until they reach a port.
 
 *#208 SeaRepairPerTurn* (default OFF)
@@ -1891,6 +1895,14 @@ Continued from the previous chapter.
 [ON] The flames of a burning magazine or turret are yellow to orange-red.
 [OFF] They are blue-white, as in the game.
 
+*#582 VisualTracersGpu* (default ON)
+[ON] The tracers of the light anti-aircraft guns are moved by the graphics card instead of the processor. The picture stays the same, and so do hits and losses. If the card cannot do it, the processor draws them as before. The line above the description shows what is in use.
+[OFF] The processor draws them as before.
+
+*#583 VisualWhitecapsGpu* (default ON)
+[ON] The foam patches on the crests of high waves are sized, turned and faded by the graphics card instead of the processor. The picture stays the same. When you switch this, the sea has no whitecaps for a few seconds.
+[OFF] The processor draws them as before.
+
 *#168 BattleDispatchPanel* (default ON)
 [ON] During battle the last dispatches (hits, damage, torpedo attacks, identification, withdrawals) stay in a panel on the left of the screen, newest first, it folds to a tab (key F6)
 [OFF] Dispatches appear only for a few seconds above the ship they concern.
@@ -1922,6 +1934,10 @@ Continued from the previous chapter.
 *#211 SpectacularSinking* (default ON)
 [ON] Large ships sink spectacularly - torpedoed on one side they capsize, a magazine hit blows them up (turrets thrown off, fires, bow-first plunge), others break their back or settle burning.
 [OFF] Ships sink with the game's own motion and effects.
+
+*#633 MagazineSinking* (default ON)
+[ON] After a magazine explosion a large ship goes down by the end that was hit and is gone after 60 to 90 seconds; one that turns keel up floats for up to 2 minutes. How steep she goes and whether she rolls over follows from her weight, her speed and where the water comes in. When a main magazine amidships or two main magazines at once explode, she breaks in two. The part of the wreck above the water still stops shells, torpedoes and ships; once she is completely under, nothing of her does. Needs "Spectacular sinking" (211).
+[OFF] As before: large ships do not blow up this way, they sink slowly, stay afloat for many minutes and stop them all that time.
 
 *#628 SinkingFiresStay* (default ON)
 [ON] Fires and smoke stay on a sinking ship.
