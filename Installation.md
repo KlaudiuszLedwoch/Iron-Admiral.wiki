@@ -49,6 +49,7 @@ Use this when you already have MelonLoader 0.7.3 (0.6.6 also works), or the inst
 5. Unzip it straight into the game folder (Steam: right-click the game > *Manage* > *Browse local files*), so that the MelonLoader folder, version.dll and dobby.dll sit next to Ultimate Admiral Dreadnoughts.exe.
 6. Start the game once (a few minutes, internet needed), then close it.
 7. Unzip Iron_Admiral_<version>_MANUAL_Mods_only.zip into the game folder so that <game folder>\Mods\TweaksAndFixes.dll exists. With the *Nexus Manual* file: unzip it anywhere and copy its Mods folder into the game folder.
+   **Copy the contents, not the unpacked folder.** The files belong directly in <game folder>\Mods. A folder such as Mods\Iron_Admiral_<version> or Mods\Mods must not be there: the game may then load the old mod file from it, also after later updates.
 8. Start the game.
 
 ## D. Updating
@@ -66,6 +67,17 @@ Use this when you already have MelonLoader 0.7.3 (0.6.6 also works), or the inst
 2. Without the backup: delete version.dll, dobby.dll, the MelonLoader folder and the Mods folder from the game folder, then verify the game files in Steam.
 
 ## F. Troubleshooting
+
+### The game still shows the old behaviour after an update
+
+The label in the main menu shows the new version, but new functions are missing or a repaired fault is still there. The usual reason is an old copy of Iron Admiral inside the Mods folder, for example `Mods\Iron_Admiral_1.2.77.10\Mods\DIP_GG_Fixes.dll`. It gets there when the unpacked folder itself is copied into Mods instead of its contents. MelonLoader then finds two copies of the mod and can load the old one, even though the update put the new file in place.
+
+1. Close the game.
+2. Open <game folder>\Mods (Steam: right-click the game > *Manage* > *Browse local files*) and search it for DIP_GG_Fixes.dll. There must be exactly one, directly in Mods.
+3. If there is another one in a subfolder, move that whole subfolder (for example Iron_Admiral_1.2.77.10) out of Mods, to the desktop for example. Leave the files directly in Mods where they are.
+4. Start the game. To check it, open <game folder>\MelonLoader\Latest.log: the line *Melon Assembly loaded* must say `.\Mods\DIP_GG_Fixes.dll`, without a folder in between.
+
+### Other problems
 
 - **".NET 6.0 runtime" error at game start:** MelonLoader 0.7.3 (like 0.6.6) runs on .NET 6. Install the [.NET Desktop Runtime 6.0 (Windows x64)](https://dotnet.microsoft.com/download/dotnet/6.0). The installer checks this since version 1.2.14.
 - **Mods-only zip extracted as loose files named Mods\...:** some unpackers did this with zips up to 1.2.13; use 1.2.14 or newer, or create the Mods folder yourself.
