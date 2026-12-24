@@ -2,9 +2,9 @@
 
 _Wiki as of 24 December 2026. Stable line: **Iron Admiral 1.2.78.2**. Beta line: **1.2.79-beta.4**._
 
-_Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
+_Reference: Iron Admiral 1.2.79-beta.4 (DIP_GG_Fixes 1.11.2312) / stable 1.2.78.2, 24 December 2026._
 
-Iron Admiral is a free mod for Ultimate Admiral: Dreadnoughts, built on DIP The Great Game 1.3.5, TweaksAndFixes 3.21.1 and MelonLoader 0.6.6. It adds a battle and campaign AI that fights back, a deeper economy, fog of war, occupation and independence mechanics, series production, division, torpedo and gun orders in battle, and a historical overhaul of ballistics, penetration, damage, gun performance and ship weights.
+Iron Admiral is a free mod for Ultimate Admiral: Dreadnoughts, built on DIP The Great Game 1.3.5, TweaksAndFixes 3.21.1 and MelonLoader 0.7.3. It adds a battle and campaign AI that fights back, a deeper economy, fog of war, occupation and independence mechanics, series production, division, torpedo and gun orders in battle, and a historical overhaul of ballistics, penetration, damage, gun performance and ship weights.
 
 I develop the mod alone; this wiki is where I keep the player-facing documentation current between releases. Every page whose content depends on the version names the build it describes in its *Reference* line, and the reference is always the newest beta.
 
@@ -35,6 +35,6 @@ I develop the mod alone; this wiki is where I keep the player-facing documentati
 ## Two lines
 
 - **Stable** (branch `main`, 1.2.78.2): bug fixes, and the beta features that have spent three days in the beta without reported problems. Up to 1.2.74 (25 October 2026) both lines were released together while the damage model was being finished; since 26 October they are separate again.
-- **Beta** (branch `beta`, versions like 1.2.78-beta.K; right after a stable release the beta line has the same version): new features and the historical overhaul; several builds a day are normal. The game's F10 panel has a *Beta updates* switch, and the in-game updater tells you when a newer build exists.
+- **Beta** (branch `beta`, versions like 1.2.79-beta.K; right after a stable release the beta line has the same version): new features and the historical overhaul; several builds a day are normal. The game's F10 panel has a *Beta updates* switch, and the in-game updater tells you when a newer build exists.
 
 Every mechanic has its own switch in the F10 settings panel, so anything you do not like can be turned off without leaving the game.
