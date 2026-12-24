@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.4. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.5. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16080,6 +16080,25 @@ BATTLE
 
 TEXTS
 - The help and technology texts about aerial torpedoes are now in German in the German game.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1734. IRON ADMIRAL 1.2.79-BETA.5 (DIP_GG_FIXES 1.11.2313) - CARRIERS WITH THEIR OWN HULLS, SUBMARINE SPEEDS - 2026-12-24
+--------------------------------------------------------------------------
+
+SHIP DESIGN
+- New, experimental: carriers with a hull model of their own, with their real shape: HMS Illustrious (Britain), Graf Zeppelin (Germany), USS Lexington, USS Essex and USS Langley (USA) and Shinano, Soryu and Hosho (Japan). Until now a carrier was another ship's hull with a carrier drawn over it. Switch them on with F10 640 (Ministry of Silly Hulls) and restart the game. They are off at first. Only the nations named here have such a hull so far; it stands in their ship designer beside the other carrier hulls.
+- In campaigns these hulls have been tried for a short time only, so please report anything odd. For now only you can design them, computer nations keep the carrier hulls of the game; the texts in F10 and in the help still say otherwise. Leave the switch on as long as a campaign has ships or designs with these hulls.
+- The other carriers look as before.
+- New, experimental: a fleet submarine with a hull model of its own in the ship designer, F10 641 (Ministry of Silly Hulls), after a restart, off at first. For Britain, France, Germany, the USA, Russia, Italy, Austria-Hungary, Japan, Spain and China. Computer nations do not use this hull.
+- Fixed: the button for a random design no longer deletes your design of a carrier or submarine. A window says that there is no random design for these types.
+- Known: on USS Lexington many gun places are close together, so not every place can carry a twin gun at the same time; on the four older submarine hulls the boats are still drawn too large; the overview in the designer still calls a submarine a Destroyer Design; the bow splash of the carriers is too bright; aircraft taking off from HMS Illustrious appear some metres above the deck instead of rolling along it.
+
+SUBMARINES
+- Historical surface speeds per hull and engine (fleet boat 21 kn, cruiser submarine up to 23.5 kn). The high-capacity battery (17.2 kn submerged) now comes only with its component; without it a design keeps the lead-acid battery (8.5 kn).
+- Submarine designs keep to the surface speed of their hull and engine. Before, the speed field went from 26 to 45 kn on the larger hulls. Older designs that were too fast are lowered to the limit when you open them in the designer.
+- The splash at the bow of a submarine is smaller and fainter.
+- Fixed: submarine designs are no longer sold or given to other nations as surface ships, and other nations no longer ask you to build one that way. Ships already in a save stay.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

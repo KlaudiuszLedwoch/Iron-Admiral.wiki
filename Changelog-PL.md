@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.4. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.5. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16075,6 +16075,25 @@ BITWA
 
 TEKSTY
 - Teksty pomocy i technologii o torpedach lotniczych są w niemieckiej wersji gry po niemiecku.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1734. IRON ADMIRAL 1.2.79-BETA.5 (DIP_GG_FIXES 1.11.2313) - LOTNISKOWCE Z WŁASNYMI KADŁUBAMI, PRĘDKOŚCI OKRĘTÓW PODWODNYCH - 2026-12-24
+--------------------------------------------------------------------------
+
+PROJEKTOWANIE OKRĘTÓW
+- Nowość, eksperymentalna: lotniskowce z własnym modelem kadłuba, w swoim prawdziwym kształcie: HMS Illustrious (Wielka Brytania), Graf Zeppelin (Niemcy), USS Lexington, USS Essex i USS Langley (USA) i Shinano, Soryu i Hosho (Japonia). Dotąd lotniskowiec był kadłubem innego okrętu z narysowanym na nim lotniskowcem. Włącznik: F10 640 (zakładka Ministry of Silly Hulls), potem restart gry. Na początku jest wyłączony. Na razie taki kadłub mają tylko wymienione tu kraje; jest on w ich projektancie obok pozostałych kadłubów lotniskowców.
+- W kampanii te kadłuby były wypróbowane tylko przez krótki czas, dlatego ważne są zgłoszenia wszystkiego, co wygląda dziwnie. Na razie projektuje je tylko gracz, a kraje sterowane przez komputer pozostają przy kadłubach lotniskowców z gry; teksty w F10 i w pomocy mówią jeszcze inaczej. Przełącznik powinien pozostać włączony, dopóki kampania ma okręty lub projekty z tymi kadłubami.
+- Pozostałe lotniskowce wyglądają jak dotąd.
+- Nowość, eksperymentalna: okręt podwodny floty z własnym modelem kadłuba w projektancie, F10 641 (zakładka Ministry of Silly Hulls), po restarcie gry, na początku wyłączony. Dla Wielkiej Brytanii, Francji, Niemiec, USA, Rosji, Włoch, Austro-Węgier, Japonii, Hiszpanii i Chin. Kraje sterowane przez komputer nie używają tego kadłuba.
+- Poprawione: przycisk losowego projektu nie kasuje już projektu lotniskowca ani okrętu podwodnego. Okno informuje, że dla tych typów nie ma losowego projektu.
+- Znane: na USS Lexington wiele stanowisk dział leży blisko siebie, więc nie każde przyjmie naraz działo podwójne; na czterech starszych kadłubach okrętów podwodnych okręty są nadal rysowane za duże; podgląd w projektancie nadal nazywa okręt podwodny Destroyer Design; bryzg na dziobie lotniskowców jest zbyt jasny; samoloty startujące z HMS Illustrious pojawiają się kilka metrów nad pokładem, zamiast się po nim toczyć.
+
+OKRĘTY PODWODNE
+- Historyczne prędkości nawodne zależne od kadłuba i silnika (okręt floty 21 w., krążownik podwodny do 23,5 w.). Bateria o dużej pojemności (17,2 w. pod wodą) działa tylko z odpowiednim podzespołem; bez niego projekt ma baterię ołowiową (8,5 w.).
+- Projekty okrętów podwodnych trzymają się prędkości nawodnej kadłuba i silnika. Dotąd pole prędkości na większych kadłubach miało zakres od 26 do 45 w. Starsze projekty, które były za szybkie, są obniżane do limitu przy otwarciu w projektancie.
+- Bryzg na dziobie okrętu podwodnego jest mniejszy i słabszy.
+- Poprawione: projekty okrętów podwodnych nie są już sprzedawane ani przekazywane innym krajom jako okręty nawodne, a inne kraje nie proszą już o ich budowę w ten sposób. Okręty, które już są w zapisie, zostają.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

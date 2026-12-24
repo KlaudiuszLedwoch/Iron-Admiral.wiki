@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.79-beta.4 (DIP_GG_Fixes 1.11.2312) / stable 1.2.78.2, 24 December 2026._
+_Reference: Iron Admiral 1.2.79-beta.5 (DIP_GG_Fixes 1.11.2313) / stable 1.2.78.2, 24 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -351,6 +351,8 @@ Iron Admiral builds on the work of other modders. Thank you to all of them.
 *MelonLoader* - LavaGang, Apache License 2.0.
 
 *Fleet Operations* - wangchuanyu666 (MaoDDi), MIT licence. *CV Barebone* - ChonkE, MIT licence. *Ultimate Admiral's Shippack* - Badkapp and MarineWerft. Ship and aircraft models - prontotorpedo and the authors named in Mods\IronAdmiral_Models\CREDITS.txt.
+
+*Own hull models* - HMS Illustrious (87) by SB-129, German Aircraft Carrier Graf Zeppelin (low poly) by Goetz von Berlichingen, USS Lexington by kriss50, USS Essex (CV-9) by kriss50, USS Langley by kriss50, IJN Shinano by xNotDumb, IJN Soryu by 42manako, Japanese Aircraft Carrier Hosho by kriss50, WWII Submarine by Anex. CC BY 4.0, changed for Iron Admiral.
 
 Ideas from other mods (UAD Vanilla Plus, Custom Task Force Names) are credited in the notice file. Full licence texts: Mods\IronAdmiral_licenses. List of all parts and their authors: Mods\IronAdmiral_NOTICE.md.
 
@@ -1565,6 +1567,14 @@ Continued from the previous chapter.
 *#313 RefitRules* (default OFF)
 [ON] Refits as in the period - refits take 50% longer.
 [OFF] Refits take the game's normal time.
+
+*#640 OwnCarrierHull* (default OFF - applies after a game restart)
+[ON] Carriers with a hull model of their own, with their real shape: HMS Illustrious (Britain), Graf Zeppelin (Germany), USS Lexington, USS Essex and USS Langley (USA) and Shinano, Soryu and Hosho (Japan). They stand in the ship designer beside the other carrier hulls, and computer nations can use them too. Experimental. Leave it on as long as a campaign has ships or designs with these hulls.
+[OFF] These hulls are not offered.
+
+*#641 OwnSubmarineHull* (default OFF - applies after a game restart)
+[ON] A fleet submarine with a hull model of its own in the ship designer. Experimental. Leave it on as long as a campaign has submarines or designs with this hull.
+[OFF] The hull is not offered.
 
 ## 66. Settings #122-128: Economy (1/3)
 
