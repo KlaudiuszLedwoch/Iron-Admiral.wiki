@@ -61,7 +61,7 @@ Since 1.2.79-beta.3 (not in the stable version 1.2.78.2). How hard an aerial tor
 | 6 | Torpex Filling | 370 kg (247 kg of Torpex) | 15% |
 | 7 | Drag Ring and Shroud Ring | 408 kg (272 kg of Torpex) | 3% |
 
-The warheads follow real torpedoes (NavWeaps). The failure rates of levels 1 to 6 are assumptions of the mod, no source gives them; at the end of the war good runs of the US Mark 13 "approached 100 percent". Of the failed torpedoes about half sink or run cold, the others leave their course. The torpedo protection of the ship hit counts as for ship torpedoes. One case is not right yet: in battles where no ship has torpedo tubes, battleships take too little damage from aerial torpedoes, destroyers and light cruisers too much.
+The warheads follow real torpedoes (NavWeaps). The failure rates of levels 1 to 6 are assumptions of the mod, no source gives them; at the end of the war good runs of the US Mark 13 "approached 100 percent". Of the failed torpedoes about half sink or run cold, the others leave their course. The torpedo protection of the ship hit counts as for ship torpedoes. In battles where no ship has torpedo tubes, the strength of a hit is still calculated in a different way than in other battles. This is being worked on (#324).
 
 ## Dive bombers
 
