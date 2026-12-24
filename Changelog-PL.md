@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.5. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.6. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16094,6 +16094,26 @@ OKRĘTY PODWODNE
 - Projekty okrętów podwodnych trzymają się prędkości nawodnej kadłuba i silnika. Dotąd pole prędkości na większych kadłubach miało zakres od 26 do 45 w. Starsze projekty, które były za szybkie, są obniżane do limitu przy otwarciu w projektancie.
 - Bryzg na dziobie okrętu podwodnego jest mniejszy i słabszy.
 - Poprawione: projekty okrętów podwodnych nie są już sprzedawane ani przekazywane innym krajom jako okręty nawodne, a inne kraje nie proszą już o ich budowę w ten sposób. Okręty, które już są w zapisie, zostają.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1735. IRON ADMIRAL 1.2.79-BETA.6 (DIP_GG_FIXES 1.11.2314) - OKRĘTY PODWODNE W KAMPANII, WŁASNE WARTOŚCI KADŁUBÓW LOTNISKOWCÓW - 2026-12-24
+--------------------------------------------------------------------------
+
+PROJEKTOWANIE OKRĘTÓW I LOTNISKOWCE
+- Osiem lotniskowców z własnym modelem kadłuba (F10 640) ma teraz także własne wartości kształtu kadłuba, stateczności, pływalności, zasięgu, zwrotności i widoczności. Dotąd wszystkie osiem miało takie same. Masa silników się nie zmienia, więc projekty z beta.5 ważą tyle co dotąd.
+- Szerokość i zanurzenie okrętu podwodnego floty z własnym modelem kadłuba (F10 641) można teraz także zwiększać, a nie tylko zmniejszać.
+- Bryzg na dziobie lotniskowców z własnym modelem kadłuba jest mniejszy i słabszy.
+- Samoloty z HMS Illustrious (własny model kadłuba) startują teraz z pokładu lotniczego, a nie wysoko nad nim.
+- Od tej bety, już przy aktualizacji do niej, F10 343, 374, 640 i 641 zostają po aktualizacji moda tak, jak są ustawione. Jeśli wcześniejsza aktualizacja wyłączyła któryś z nich, trzeba go włączyć przed dalszą grą w kampanii, która go potrzebuje. Tylko aktualizacja z 1.2.78-beta.905 lub starszej jeden raz wyłącza 343 i 374.
+- Opis F10 640 i pomoc mówią teraz prawdę: lotniskowce z własnym modelem kadłuba projektuje na razie tylko gracz, a kraje sterowane przez komputer pozostają przy kadłubach lotniskowców z gry.
+- Znane: samoloty nie podążają dokładnie za ruchem pokładu, więc na HMS Illustrious mogą być trochę nad nim lub pod nim; na pozostałych lotniskowcach z gry samoloty nadal startują nad pokładem; na USS Lexington wiele stanowisk dział leży blisko siebie, więc nie każde przyjmie naraz działo podwójne; na czterech starszych kadłubach okrętów podwodnych okręty są nadal rysowane za duże; podgląd w projektancie nadal nazywa okręt podwodny Destroyer Design.
+
+OKRĘTY PODWODNE W KAMPANII
+- Nowość, eksperymentalna: przy włączonym F10 343 (zakładka Ministry of Grand Schemes, po restarcie gry, na początku wyłączony) w kampanii można zamawiać okręty podwodne. 14 klas pojawia się wraz z technologiami, dla gracza i dla krajów sterowanych przez komputer. Dotąd nie było żadnej klasy do zamówienia. Klasy stawiające miny pozostają zablokowane.
+- Nowość, eksperymentalna: przy włączonym także F10 374 (na początku wyłączony) okno pyta, który własny projekt okrętu podwodnego dostaną zamówione okręty. Mają wyporność, atak, prędkość, zasięg, skrytość i koszt tego projektu i zachowują go po zapisaniu i wczytaniu gry, także po usunięciu projektu. Okręty bez projektu mają wartości swojej klasy.
+- Pomoc w grze ma nowy rozdział "Submarines in the campaign" (po angielsku i niemiecku): która technologia daje którą klasę i jak zamówić okręty według własnego projektu.
+- Sprawdziłem to tylko w kampaniach zaczynających się w 1930 roku i nie przez dłuższy czas, dlatego ważne są zgłoszenia wszystkiego, co wygląda dziwnie.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

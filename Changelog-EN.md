@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.5. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.6. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16099,6 +16099,26 @@ SUBMARINES
 - Submarine designs keep to the surface speed of their hull and engine. Before, the speed field went from 26 to 45 kn on the larger hulls. Older designs that were too fast are lowered to the limit when you open them in the designer.
 - The splash at the bow of a submarine is smaller and fainter.
 - Fixed: submarine designs are no longer sold or given to other nations as surface ships, and other nations no longer ask you to build one that way. Ships already in a save stay.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1735. IRON ADMIRAL 1.2.79-BETA.6 (DIP_GG_FIXES 1.11.2314) - SUBMARINES IN THE CAMPAIGN, CARRIER HULLS WITH VALUES OF THEIR OWN - 2026-12-24
+--------------------------------------------------------------------------
+
+SHIP DESIGN AND CARRIERS
+- The eight carriers with a hull model of their own (F10 640) now also have values of their own for hull form, stability, floatability, endurance, turning and visibility. Until now all eight had the same. The engines keep their weight, so designs made with beta.5 weigh the same as before.
+- Beam and draught of the fleet submarine with a hull model of its own (F10 641) can now be made larger as well, not only smaller.
+- The bow splash of the carriers with a hull model of their own is smaller and fainter.
+- Aircraft of HMS Illustrious (own hull model) now take off from her flight deck, not high above it.
+- From this beta on, and already with the update to it, F10 343, 374, 640 and 641 stay as you have set them when the mod is updated. If an earlier update has put one of them back to off, switch it on again before you go on with a campaign that needs it. Only an update from 1.2.78-beta.905 or older puts 343 and 374 back to off once.
+- The texts of F10 640 and of the help now say it right: only you can design the carriers with a hull model of their own for now, computer nations keep the carrier hulls of the game.
+- Known: aircraft do not follow the moving deck exactly, so on HMS Illustrious they can be a little above or below it; on the other carriers of the game aircraft still take off above the deck; on USS Lexington many gun places are close together, so not every place can carry a twin gun at the same time; on the four older submarine hulls the boats are still drawn too large; the overview in the designer still calls a submarine a Destroyer Design.
+
+SUBMARINES IN THE CAMPAIGN
+- New, experimental: with F10 343 on (Ministry of Grand Schemes, restart the game, off at first), submarines can be ordered in a campaign. 14 classes come with the technologies, for you and for the computer nations. Until now there was no class to order. The minelaying classes stay locked.
+- New, experimental: with F10 374 on as well (off at first), a window asks which of your submarine designs the ordered boats get. They have the displacement, attack, speed, range, stealth and cost of that design and keep it after saving and loading, also if you delete the design later. Boats without a design have the values of their class.
+- The help has a new chapter "Submarines in the campaign": which technology brings which class and how to order boats of your own design.
+- I have tried this only in campaigns that begin in 1930 and not over a longer time, so please report anything odd.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
