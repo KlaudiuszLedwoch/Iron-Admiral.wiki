@@ -1,5 +1,5 @@
 **Iron Admiral**
-stable 1.2.78.2 / beta 1.2.79-beta.3
+stable 1.2.78.2 / beta 1.2.79-beta.4
 
 **Start**
 - [Home](Home)
@@ -81,6 +81,7 @@ stable 1.2.78.2 / beta 1.2.79-beta.3
 - [Naval aviation](Naval-aviation)
   - [Spotting aircraft](Naval-aviation#spotting-aircraft)
   - [Air strikes in the campaign](Naval-aviation#air-strikes-in-the-campaign)
+  - [Aerial torpedoes by technology](Naval-aviation#aerial-torpedoes-by-technology)
   - [Dive bombers](Naval-aviation#dive-bombers)
   - [Aircraft and anti-aircraft fire in battle](Naval-aviation#aircraft-and-anti-aircraft-fire-in-battle)
   - [Pilots, training and aces (beta.439)](Naval-aviation#pilots-training-and-aces-beta439)

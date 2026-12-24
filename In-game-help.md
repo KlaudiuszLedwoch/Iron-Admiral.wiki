@@ -1,6 +1,6 @@
 # In-game help: Iron Admiral - new mechanics
 
-_Reference: Iron Admiral 1.2.79-beta.3 (DIP_GG_Fixes 1.11.2311) / stable 1.2.78.2, 24 December 2026._
+_Reference: Iron Admiral 1.2.79-beta.4 (DIP_GG_Fixes 1.11.2312) / stable 1.2.78.2, 24 December 2026._
 
 _This page mirrors the chapter **Iron Admiral - new mechanics** of the game's built-in Help (main menu / Esc -> Help), 81 sections, as they stand in the newest beta. It is generated from `payload/Mods/help.csv` and `English.lng` in the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral) at every release; a chapter added in a beta may not be in the stable line yet._
 
@@ -2052,7 +2052,7 @@ Continued from the previous chapter.
 [OFF] Nothing is timed.
 
 *#228 TorpedoReference* (default ON)
-[ON] Every battle writes the range and speed of each ship's torpedoes on every setting to UserData\IronAdmiral\torpedo_reference.csv - the source of the torpedo table on the wiki.
+[ON] Every battle writes the range and speed of each ship's torpedoes on every setting to UserData/IronAdmiral/torpedo_reference.csv - the source of the torpedo table on the wiki.
 [OFF] No torpedo reference file is written.
 
 *#264 CostDiagnostics* (default ON)

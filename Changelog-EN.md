@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.3. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.4. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16064,6 +16064,22 @@ BATTLE
 SETTINGS (F10)
 - Fixed: with the game in a language other than English or German, some texts of the mod showed as codes such as #$IA_Tip_54. They now appear in English.
 - Log sharing (F10 158): an error report now holds the error itself (of the mod, the game or another mod) with the lines of the log around it. An error report or session log that could not be sent goes after a later start (deleted after 14 days or when 158 is off). More is taken out of the logs first: PC name, folder paths, web addresses, access keys. If you already share logs, you are asked once more; until you answer, no log is sent.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1733. IRON ADMIRAL 1.2.79-BETA.4 (DIP_GG_FIXES 1.11.2312) - SAVES, AERIAL TORPEDOES, SALE LIST - 2026-12-24
+--------------------------------------------------------------------------
+
+CAMPAIGN
+- Fixed: closing the game while a campaign was still loading, or right after it, could leave a broken save of 1 byte. The mod had put the previous save back; now no save is written in that moment and the save on the disk stays as it is.
+- When a campaign was not loaded completely, a window now says so and asks to load it again. Nothing you do in such a session can be saved, but the save on the disk stays unchanged.
+- Ship trade window: long rows of the sale list are cut and end with "...", the whole text stands in the tooltip.
+
+BATTLE
+- In battles where no ship has torpedo tubes, a hit by an aerial torpedo is now calculated like in all other battles: the torpedo protection of the ship that is hit decides. Battleships take more damage there than before, destroyers less.
+
+TEXTS
+- The help and technology texts about aerial torpedoes are now in German in the German game.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

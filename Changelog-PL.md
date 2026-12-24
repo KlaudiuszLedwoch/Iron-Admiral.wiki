@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.3. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.4. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16059,6 +16059,22 @@ BITWA
 USTAWIENIA (F10)
 - Poprawione: przy grze w języku innym niż angielski i niemiecki część tekstów moda pokazywała się jako kody, np. #$IA_Tip_54. Teraz pojawiają się po angielsku.
 - Udostępnianie logów (F10 158): raport błędu zawiera teraz sam błąd (moda, gry albo innego moda) i linie logu wokół niego. Raport błędu lub log sesji, którego nie udało się wysłać, idzie po późniejszym starcie gry (usuwany po 14 dniach albo gdy 158 jest wyłączone). Z logów usuwane jest wcześniej więcej: nazwa komputera, ścieżki folderów, adresy internetowe, klucze dostępu. Kto już udostępnia logi, zobaczy pytanie jeszcze raz; do odpowiedzi żaden log nie jest wysyłany.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1733. IRON ADMIRAL 1.2.79-BETA.4 (DIP_GG_FIXES 1.11.2312) - ZAPISY, TORPEDY LOTNICZE, LISTA SPRZEDAŻY - 2026-12-24
+--------------------------------------------------------------------------
+
+KAMPANIA
+- Poprawione: zamknięcie gry w czasie wczytywania kampanii albo zaraz po nim mogło zostawić uszkodzony zapis o wielkości 1 bajta. Mod przywracał wtedy poprzedni zapis; teraz w takiej chwili zapis nie powstaje, a zapis na dysku pozostaje bez zmian.
+- Gdy kampania nie wczytała się do końca, okno informuje o tym i prosi o ponowne wczytanie. W takiej sesji niczego nie da się zapisać, ale zapis na dysku pozostaje bez zmian.
+- Okno handlu okrętami: długie wiersze listy sprzedaży są skracane i kończą się znakiem „...”, cały tekst jest w podpowiedzi.
+
+BITWA
+- W bitwach, w których żaden okręt nie ma wyrzutni torped, trafienie torpedą lotniczą liczy się teraz tak samo jak we wszystkich innych bitwach: decyduje ochrona przeciwtorpedowa trafionego okrętu. Pancerniki dostają tam większe uszkodzenia niż dotąd, niszczyciele mniejsze.
+
+TEKSTY
+- Teksty pomocy i technologii o torpedach lotniczych są w niemieckiej wersji gry po niemiecku.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
