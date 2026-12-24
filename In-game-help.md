@@ -1947,6 +1947,10 @@ Continued from the previous chapter.
 [ON] Large ships tilt as they go down: bow first after a magazine explosion, over on their side when they capsize, broken or with a list otherwise. Needs SpectacularSinking (211).
 [OFF] They go down almost level.
 
+*#639 TooltipDelay* (default ON)
+[ON] A tooltip appears only after the mouse has rested on the same element for the set time: 0 to 3 seconds, 0.5 at first, 0 = at once. Moving to the next element starts the wait again. The tooltip goes as soon as the mouse leaves. The part panel in the ship designer and the port panel on the campaign map keep the game's own wait. The slider stands in F10 on the tab Ministry of Looking.
+[OFF] The game's own wait of 0.1 second.
+
 *#225 EraMap* (default OFF)
 [ON] The campaign map looks like an atlas of the period - a map of each decade (1890, 1900 ... 1940) from Mods\\IronAdmiral_Maps replaces the game's map texture as the years pass (no map files = the game's own map)
 [OFF] The game's own campaign map.
