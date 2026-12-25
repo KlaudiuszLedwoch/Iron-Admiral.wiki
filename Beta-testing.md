@@ -1547,12 +1547,17 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 
 ## What I am watching (newest beta)
 
-- **Penetration shown versus penetration used.** Since 1.2.74 the hit uses the physical penetration. Since 1.2.75-beta.5 the gun window shows the same physical values in every game language (before, only the English game got them). Still open: the penetration estimator shown when hovering over an enemy ship comes from the game.
-- **AI estimate of penetration.** Since 1.2.75-beta.5 the battle AI judges whether its main guns can pierce a belt with the same physics as the hit, using the largest gun on the ship. I am watching the test battles for AI ships that still turn away from fights they would win.
-- **Damage of shells passing clean through.** A test battle on 1.2.75-beta.3 (26 October) showed the pass-through damage still a small share of a penetration in the same place, except at the ends of light ships. Guns of 6 inch and smaller are next for recalibration of penetration.
-- **AI ship designs and torpedoes.** AI destroyers with few torpedo tubes and light cruisers with poor torpedoes or none.
-- **Surrender.** Light cruisers surrendering at moderate damage in test battles.
+These changes of the betas 9-14 have not been tried in the game yet, or only in one test battle. A report with the log helps most here (F10, Ministry of Spanners, Create problem report).
 
+- **Ordering ships (#243).** Does the order window still refuse a ship with an unreadable reason?
+- **End of a war (#720) and peace offers after loading (#693).** Does the notice come once, with the right winner and treaty?
+- **Invasion tonnage on the map (#734).** Do the two parts add up, and do they fit what you see at sea?
+- **Designs of computer nations.** Do nations such as France, Italy or Japan get new heavy cruisers and destroyers again, and are they sensible?
+- **Orders after turning away from torpedoes.** Does a division that lost its leader follow your last order?
+- **Mines in battle.** Does the ship list to the side where the mine exploded?
+- **Hour of battle window (#727).** Is the report on the enemy force still covered on your screen?
+- **Submarine battles.** Distances of sonar and hydrophones, results of depth charges, and the result window.
+- **Not repaired yet:** fleets that move to a port of another nation (#183), ships that circle without orders (#686), undamaged ships that sink from one hit (#735, the known cause is repaired). A log from the newest beta is needed for each.
 ## What I watched in the 1.2.69 betas
 
 - **AI fleet age.** The monthly `[FleetAge]` report: in 1922 the AI powers had hull technologies of 1895–1919 against the player's 1936. Technology diffusion (beta.38) should close part of the gap; the report will show whether "newest hull unlocked" moves.

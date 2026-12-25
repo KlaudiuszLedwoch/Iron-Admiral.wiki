@@ -1,6 +1,6 @@
 # Naval aviation
 
-_Reference: Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026, for the carrier hulls and their guns. The other sections were last checked on 1.2.78-beta.1015, 16 December 2026, except where they name a newer version._
+_Reference: Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026, for the carrier hulls and their guns; 1.2.79-beta.14 for the Carrier Island. The other sections were last checked on 1.2.78-beta.1015, 16 December 2026, except where they name a newer version._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -131,7 +131,7 @@ It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/U
 
 ## Carrier designer and mount places (betas 863-872)
 
-A carrier is designed like any other ship: pick a CV hull, set displacement, speed, armour and the air group (fighters, dive bombers, torpedo bombers), then place the island, funnels and guns.
+A carrier is designed like any other ship: pick a CV hull, set displacement, speed, armour and the air group (fighters, dive bombers, torpedo bombers), then open Main Towers, place the **Carrier Island** and add the guns, at least one. The funnel is built into the island, so there is nothing to choose in the funnel list. The island needs no technology. Since 1.2.79-beta.14 the designer says so when it is missing.
 
 **Mount places (until 1.2.79-beta.6).** Each carrier model can have mount places of its own - where the island, secondary towers, funnels, guns and casemate guns stand on that model. A model with a mount file uses only those places; they follow the model when the hull changes size. A model without a file keeps the mount places of its hull.
 
