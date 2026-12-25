@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.10. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.11. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16244,6 +16244,15 @@ To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministr
 NAPRAWY
 - Naprawiono: mina w bitwie uszkadza i zalewa teraz okręt w jednym miejscu burty, a okręt przechyla się na tę stronę. Uszkodzenie i zalanie sprawdzono w jednej bitwie testowej, strony wybuchu nie sprawdzono. Ta aktualizacja włącza wszystkim jednorazowo przełącznik BattleMines (F10), potem pozostaje on tak, jak go ustawi gracz.
 - Zmienione, jeszcze nie sprawdzone w grze: okno wyboru godziny bitwy zasłania mniej z raportu o siłach przeciwnika (#727).
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1740. IRON ADMIRAL 1.2.79-BETA.11 (DIP_GG_FIXES 1.11.2319) - WYNIK BITEW OKRĘTÓW PODWODNYCH, TONAŻ INWAZJI - 2026-12-25
+--------------------------------------------------------------------------
+
+NAPRAWY
+- Naprawiono: po bitwie okrętów podwodnych okno wyniku nie pokazuje już jako zatopionych statków, które się poddały, ale nadal pływają. Sprawdzono w jednej bitwie testowej.
+- Zmienione, jeszcze nie sprawdzone w grze: Mapa pokazuje teraz, ile tonażu inwazji potrzeba na desant, a ile z powodu okrętów wroga w pobliżu (#734).
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

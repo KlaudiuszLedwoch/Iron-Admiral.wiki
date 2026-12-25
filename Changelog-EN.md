@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.10. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.11. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16249,6 +16249,15 @@ A beta: please report anything odd, with the log (F10, Ministry of Spanners, Cre
 REPAIRS
 - Repaired: a mine in a battle now damages and floods a ship in one place on her side, and she lists to that side. Damage and flooding were tried in one test battle, the side of the explosion was not. This update switches BattleMines (F10) on once for everybody, afterwards it stays as you set it.
 - Changed, not tried in the game yet: the window for the hour of battle covers less of the report on the enemy force (#727).
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1740. IRON ADMIRAL 1.2.79-BETA.11 (DIP_GG_FIXES 1.11.2319) - RESULT OF SUBMARINE BATTLES, INVASION TONNAGE - 2026-12-25
+--------------------------------------------------------------------------
+
+REPAIRS
+- Repaired: after a submarine battle, ships that gave up but are still afloat are no longer shown as sunk in the result window. Tried in one test battle.
+- Changed, not tried in the game yet: The map now shows how much of an invasion's needed tonnage is for the landing and how much is due to enemy warships nearby (#734).
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
