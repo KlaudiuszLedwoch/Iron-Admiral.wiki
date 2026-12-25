@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.11. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.12. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16253,6 +16253,15 @@ To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministr
 NAPRAWY
 - Naprawiono: po bitwie okrętów podwodnych okno wyniku nie pokazuje już jako zatopionych statków, które się poddały, ale nadal pływają. Sprawdzono w jednej bitwie testowej.
 - Zmienione, jeszcze nie sprawdzone w grze: Mapa pokazuje teraz, ile tonażu inwazji potrzeba na desant, a ile z powodu okrętów wroga w pobliżu (#734).
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1741. IRON ADMIRAL 1.2.79-BETA.12 (DIP_GG_FIXES 1.11.2320) - KONIEC WOJNY, PROPOZYCJE POKOJU - 2026-12-25
+--------------------------------------------------------------------------
+
+NAPRAWY
+- Zmienione, jeszcze nie sprawdzone w grze: Gdy kończy się Twoja wojna, komunikat podaje punkty zwycięstwa, zwycięzcę i traktat pokojowy (#720).
+- Zmienione, jeszcze nie sprawdzone w grze: Propozycja pokoju, która czeka podczas wczytywania kampanii, już nie przepada (#693).
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

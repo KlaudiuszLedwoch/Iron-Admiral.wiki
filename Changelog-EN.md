@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.11. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.12. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16258,6 +16258,15 @@ A beta: please report anything odd, with the log (F10, Ministry of Spanners, Cre
 REPAIRS
 - Repaired: after a submarine battle, ships that gave up but are still afloat are no longer shown as sunk in the result window. Tried in one test battle.
 - Changed, not tried in the game yet: The map now shows how much of an invasion's needed tonnage is for the landing and how much is due to enemy warships nearby (#734).
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1741. IRON ADMIRAL 1.2.79-BETA.12 (DIP_GG_FIXES 1.11.2320) - END OF A WAR, PEACE OFFERS - 2026-12-25
+--------------------------------------------------------------------------
+
+REPAIRS
+- Changed, not tried in the game yet: When one of your wars ends, a notice now names the victory points, the winner and the peace treaty (#720).
+- Changed, not tried in the game yet: A peace offer that waits while a campaign is loading is no longer lost (#693).
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
