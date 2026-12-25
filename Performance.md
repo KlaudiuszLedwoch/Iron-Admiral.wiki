@@ -1,6 +1,6 @@
 # Frame rate - what costs what
 
-_Reference: Iron Admiral 1.2.79-beta.8 (DIP_GG_Fixes 1.11.2316), 25 December 2026. The effect measurements below are from beta 419 (18 November 2026)._
+_Reference: Iron Admiral 1.2.79-beta.9 (DIP_GG_Fixes 1.11.2317), 25 December 2026. The effect measurements below are from beta 419 (18 November 2026)._
 
 ## Measured cost of the mod's effects
 
@@ -39,6 +39,7 @@ No single effect dominates any more.
 
   The order tiles, squadron cards, labels and windows of the mod are drawn on top at full resolution and stay sharp. Above the upper value (60 fps) for 12 s it steps back up. A step that gives no frames is skipped (resolution steps when the processor is the limit, effect steps when the graphics card is). Everything returns when the battle ends.
 - Independent of the frame rate, the mod's sea effects are dropped when the camera is far from the ships: some from 1.5 km, the rest from 4 km.
+- **VisualCloudsGpu** (F10 580, on by default since 1.2.79-beta.9): the graphics card draws the smoke of anti-aircraft shells, burning ships and burning oil. The picture stays the same, the processor has less to do in battles with much smoke. If the card cannot do it, the processor draws the smoke as before.
 - The frame counter (**FpsCounter**) shows next to the number whether the processor (CPU limit) or the graphics card (GPU limit) holds the frame rate back.
 - Short of frames in a large battle: **VisualHullFoam** and **VisualWake** off give the most.
 - Off by default since December 2026: **VisualHullCaustic** (light reflected from the water on the hull) and **VisualSeaMist** (the low haze above the wake).
