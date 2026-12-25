@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.8. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.9. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16203,6 +16203,38 @@ OKRĘTY PODWODNE I KAMPANIA
 - Znane: kadłub zanurzonego okrętu podwodnego gracza rysuje się na panelu rozkazów, gdy oba są w tym samym miejscu ekranu.
 - Znane: w oknie wyniku bitwy na liście okrętów brakuje własnych okrętów podwodnych.
 - Znane: w starszych kampaniach większość niszczycieli komputera nie ma bomb głębinowych, więc okręty podwodne gracza napotykają na początku słabszy opór.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1738. IRON ADMIRAL 1.2.79-BETA.9 (DIP_GG_FIXES 1.11.2317) - DYM RYSOWANY PRZEZ KARTĘ GRAFICZNĄ, SONAR I TORPEDY WEDŁUG ŹRÓDEŁ - 2026-12-25
+--------------------------------------------------------------------------
+
+BITWY, OKRĘTY PODWODNE I KAMPANIA
+- Dym po pociskach przeciwlotniczych, płonących okrętach i płonącej ropie rysuje teraz karta graficzna (F10 580 VisualCloudsGpu, domyślnie włączone). Obraz się nie zmienia, a procesor ma mniej pracy w bitwach z dużą ilością dymu. Jeśli karta tego nie potrafi, dym rysuje jak dotąd procesor.
+- Przy obliczaniu stateczności okrętu, w projektowaniu i gdy komputer projektuje nowe okręty, okręt jest ważony raz, a nie osobno dla każdej części (F10 636 StabilityWeighOnce, domyślnie włączone). Wyniki są takie same.
+- Rysowanie lotu pocisków wymaga mniej pracy procesora. Obraz się nie zmienia.
+- Naprawiono: okręt trafiony torpedą okrętu podwodnego nabiera teraz wody w miejscu trafienia, a nie w przypadkowym przedziale. Po takim trafieniu okręty mogą tonąć szybciej niż dotąd.
+- Naprawiono: w oknie wyniku bitwy na liście okrętów są teraz także własne okręty podwodne.
+- Naprawiono: kadłub zanurzonego okrętu podwodnego gracza nie rysuje się już na panelu rozkazów.
+- Naprawiono: śruba zanurzonego okrętu podwodnego nie świeci już na zielono.
+- Bitwa własnych okrętów podwodnych, na którą gracz nie odpowiedział, liczy się po zakończeniu tury jako rezygnacja: nie ma bitwy ani strat po żadnej stronie.
+- Naprawiono: bitwa z okrętami podwodnymi w kampanii, w której żadna strona nie traci okrętu, jest także w oknie wyniku remisem, a nie zwycięstwem.
+- Naprawiono: kampanie, których zapis podaje charakter AI nieobecny w danych gry, znowu się wczytują, zamiast pokazywać puste floty (#370).
+- Stracone transportowce mogą teraz obniżyć PKB mocarstwa najwyżej o 10 % w jednym miesiącu. Wcześniej PKB mógł spaść o połowę w jeden miesiąc. Dotyczy to gracza i komputera (#680). Dotąd widziano to u państwa gracza.
+- Zmienione, jeszcze nie sprawdzone: torpeda lotnicza uszkadza i zalewa okręt w miejscu trafienia.
+- Zmienione, jeszcze nie sprawdzone: odległości wykrywania okrętu podwodnego przez eskortę odpowiadają źródłom historycznym. Obserwatorzy mogą go zobaczyć z odległości do 3 km, ale rzadko. Sonar wykrywa go z odległości do 1,2, 1,5 lub 2,3 km, a hydrofony słyszą go do 1,8, 2,5 lub 3 km, zależnie od poziomu.
+- Zmienione, jeszcze nie sprawdzone: bomby głębinowe także odpowiadają źródłom historycznym. Trzy najstarsze poziomy zatapiają okręt podwodny rzadziej, a Hedgehog i Squid częściej. Atak, który go nie zatopi, rzadziej go uszkadza.
+- Zmienione, jeszcze nie sprawdzone: dwie najstarsze torpedy okrętów podwodnych mają zasięg 730 i 1370 m zamiast 1840 m, a okręty podwodne z tymi torpedami czekają w zasadzce bliżej celu.
+- Zmienione, jeszcze nie sprawdzone: bitwa dwóch zespołów oddalonych od siebie na mapie odbywa się w ich pobliżu, a okręt gracza, który nie jest w żadnym porcie ani zespole, nie pojawia się już w bitwie (#736).
+- Zmienione, jeszcze nie sprawdzone: ramki kontaktów przeciwnika pozostają na ekranie, także gdy jest ich dużo.
+- Zmienione, jeszcze nie sprawdzone: sąsiednie miejsca na działa na kadłubie Lexington przyjmują teraz działa podwójne obok siebie.
+- Do szukania błędu (#728): gdy okręty w bitwie nagle zmienią miejsce, zapisze to log. Jeśli gracz to zauważy, prosimy o zgłoszenie problemu.
+- Sprostowanie do 1.2.79-beta.8 (#718): pocisk, który powoduje błąd jeszcze w locie, zostaje usunięty dopiero po 30 błędach. Pocisk, który zakończył lot, zostaje usunięty przy pierwszym błędzie. Przyczyna błędu nie jest jeszcze znana.
+- Pomoc: przełącznik F10 644 AiFitsDepthCharges jest teraz opisany w rozdziale o okrętach podwodnych.
+- Znane: w zasadzce wszystkie okręty podwodne przeciwnika mogą nadal leżeć po jednej stronie okrętów gracza, gdy eskorta osłania drugą.
+- Znane: w starszych kampaniach większość niszczycieli komputera nie ma bomb głębinowych, więc okręty podwodne gracza napotykają na początku słabszy opór.
+- Znane: w oknie wyniku bitwy z okrętami podwodnymi linia „Ships Sunk” może liczyć transportowiec, który nadal pływa. Kampania księguje tylko okręty naprawdę zatopione.
+- Znane: ciężka porażka w jednej bitwie może zakończyć kampanię, bo może zbyt mocno obniżyć prestiż morski gracza. Tak ma być.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

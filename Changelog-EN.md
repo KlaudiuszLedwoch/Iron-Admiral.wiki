@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.8. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.9. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16208,6 +16208,38 @@ SUBMARINES AND CAMPAIGN
 - Known: the hull of your submerged submarine is drawn over the order panel when both are in the same place on the screen.
 - Known: your own submarines are missing in the list of ships in the result window of a battle.
 - Known: in older campaigns most destroyers of the computer have no depth charges, so your submarines meet less resistance at first.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1738. IRON ADMIRAL 1.2.79-BETA.9 (DIP_GG_FIXES 1.11.2317) - SMOKE BY THE GRAPHICS CARD, SONAR AND TORPEDOES BY THE SOURCES - 2026-12-25
+--------------------------------------------------------------------------
+
+BATTLES, SUBMARINES AND CAMPAIGN
+- The smoke of anti-aircraft shells, burning ships and burning oil is now drawn by the graphics card (F10 580 VisualCloudsGpu, on by default). The picture stays the same. The processor has less work in battles with much smoke. If the card cannot do it, the processor draws the smoke as before.
+- When the stability of a ship is worked out, in the designer and when the computer designs new ships, the ship is weighed once instead of once for every part (F10 636 StabilityWeighOnce, on by default). The results are the same.
+- Drawing the flight of shells takes less work of the processor. The picture stays the same.
+- Repaired: a ship hit by the torpedo of a submarine now takes in water where the torpedo hit, not in a random part. Ships can sink faster from such a hit than before.
+- Repaired: your own submarines now stand in the list of ships in the result window of a battle.
+- Repaired: the hull of your submerged submarine is no longer drawn over the order panel.
+- Repaired: the propeller of a submerged submarine no longer shines green.
+- A battle of your own submarines that was offered and not answered counts as declined when the turn ends: there is no battle and no loss on either side.
+- Repaired: a submarine battle in the campaign in which neither side loses a ship is a draw in the result window too, not a victory.
+- Repaired: campaigns whose save names an AI character that is missing from the game data load again instead of showing empty fleets (#370).
+- Lost transports can now lower the GDP of a great power by at most 10 % in one month. Before, GDP could halve in a single month. This holds for the player and for the computer (#680). Seen so far with the nation of the player.
+- Changed, not tried yet: a torpedo of an aircraft damages and floods a ship where it hits.
+- Changed, not tried yet: how far escorts find a submarine follows historical sources. Lookouts may see her up to 3 km away, but seldom. A sonar finds her up to 1.2, 1.5 or 2.3 km away and hydrophones hear her up to 1.8, 2.5 or 3 km away, depending on their level.
+- Changed, not tried yet: depth charges follow historical sources as well. The three oldest levels sink a submarine less often, Hedgehog and Squid more often, and an attack that does not sink her damages her less often.
+- Changed, not tried yet: the two oldest submarine torpedoes run 730 and 1370 m instead of 1840 m, and the submarines that carry them wait closer to their targets in an ambush.
+- Changed, not tried yet: a battle of two forces that are far apart on the map is placed near them, and a ship of yours that is in no port and in no task force no longer appears in a battle (#736).
+- Changed, not tried yet: the boxes of enemy contacts stay on the screen when there are many of them.
+- Changed, not tried yet: neighbouring gun places on the hull of Lexington now take twin guns next to each other.
+- For the search for a fault (#728): when ships suddenly change their place in a battle, the log now says so. If you see that, please send a problem report.
+- Correction to 1.2.79-beta.8 (#718): a shell that causes an error while still in flight is removed only after 30 errors. A shell whose flight is over is removed at the first error. The cause of the error is still open.
+- Help: the switch F10 644 AiFitsDepthCharges now stands in the chapter on submarines.
+- Known: in an ambush all enemy submarines can still lie on one side of your ships when your escorts cover the other.
+- Known: in older campaigns most destroyers of the computer have no depth charges, so your submarines meet less resistance at first.
+- Known: in the result window of a submarine battle the line "Ships Sunk" can count a transport that is still afloat. The campaign books only the ships that were really sunk.
+- Known: a heavy defeat in a single battle can end a campaign, because it can lower the naval prestige of the player too far. This is intended.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
