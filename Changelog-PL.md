@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.9. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.10. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16235,6 +16235,15 @@ BITWY, OKRĘTY PODWODNE I KAMPANIA
 - Znane: w starszych kampaniach większość niszczycieli komputera nie ma bomb głębinowych, więc okręty podwodne gracza napotykają na początku słabszy opór.
 - Znane: w oknie wyniku bitwy z okrętami podwodnymi linia „Ships Sunk” może liczyć transportowiec, który nadal pływa. Kampania księguje tylko okręty naprawdę zatopione.
 - Znane: ciężka porażka w jednej bitwie może zakończyć kampanię, bo może zbyt mocno obniżyć prestiż morski gracza. Tak ma być.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1739. IRON ADMIRAL 1.2.79-BETA.10 (DIP_GG_FIXES 1.11.2318) - MINY W BITWIE, OKNO GODZINY BITWY - 2026-12-25
+--------------------------------------------------------------------------
+
+NAPRAWY
+- Naprawiono: mina w bitwie uszkadza i zalewa teraz okręt w jednym miejscu burty, a okręt przechyla się na tę stronę. Uszkodzenie i zalanie sprawdzono w jednej bitwie testowej, strony wybuchu nie sprawdzono. Ta aktualizacja włącza wszystkim jednorazowo przełącznik BattleMines (F10), potem pozostaje on tak, jak go ustawi gracz.
+- Zmienione, jeszcze nie sprawdzone w grze: okno wyboru godziny bitwy zasłania mniej z raportu o siłach przeciwnika (#727).
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

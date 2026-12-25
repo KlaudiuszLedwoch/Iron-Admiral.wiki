@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.9. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.10. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16240,6 +16240,15 @@ BATTLES, SUBMARINES AND CAMPAIGN
 - Known: in older campaigns most destroyers of the computer have no depth charges, so your submarines meet less resistance at first.
 - Known: in the result window of a submarine battle the line "Ships Sunk" can count a transport that is still afloat. The campaign books only the ships that were really sunk.
 - Known: a heavy defeat in a single battle can end a campaign, because it can lower the naval prestige of the player too far. This is intended.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1739. IRON ADMIRAL 1.2.79-BETA.10 (DIP_GG_FIXES 1.11.2318) - MINES IN BATTLE, HOUR OF BATTLE WINDOW - 2026-12-25
+--------------------------------------------------------------------------
+
+REPAIRS
+- Repaired: a mine in a battle now damages and floods a ship in one place on her side, and she lists to that side. Damage and flooding were tried in one test battle, the side of the explosion was not. This update switches BattleMines (F10) on once for everybody, afterwards it stays as you set it.
+- Changed, not tried in the game yet: the window for the hour of battle covers less of the report on the enemy force (#727).
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
