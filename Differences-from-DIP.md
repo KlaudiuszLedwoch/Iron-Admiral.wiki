@@ -118,10 +118,10 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
-| Submarines | Abstract campaign submarines only | Submarine designer (submarine hulls, tubes, deck guns); historical submarine and anti-submarine data; submarines in battle as a test feature | beta only, experimental switches (since 1.2.78-beta.41) |
+| Submarines | Abstract campaign submarines only | A ship class of their own (SS) with six hulls and ready designs; historical submarine and anti-submarine data; attacks of enemy submarines on your ships can be fought as battles, in custom battles each side has a submarine | beta only, on by default since 1.2.79-beta.7 |
 | Mines | - | Minefields in the campaign, mine technologies (added to older saves), minelayers | beta only (since 1.2.78-beta.188) |
 
-_Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
+_Reference: submarines Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026; mines Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308), 24 December 2026._
 
 ## Armour and survivability
 

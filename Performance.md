@@ -1,6 +1,6 @@
 # Frame rate - what costs what
 
-_Reference: Iron Admiral 1.2.78-beta.1015 (16 December 2026). The effect measurements below are from beta 419 (18 November 2026)._
+_Reference: Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026. The effect measurements below are from beta 419 (18 November 2026)._
 
 ## Measured cost of the mod's effects
 
@@ -26,7 +26,7 @@ No single effect dominates any more.
 
 ## Mod settings (F10)
 
-- **AdaptiveQuality (#328)** - when the frame rate stays below the floor for 3 s (default 30 fps, 45 recommended) the picture steps down one level:
+- **AdaptiveQuality (#328)** - when the frame rate stays below the floor for 3 s (default 45 fps) the picture steps down one level:
   1. lighter mod effects (fewer flak and smoke puffs, no steel sheen)
   2. mod effects off (hull foam, wake, mist, fire glow and others)
   3. shadows at half distance

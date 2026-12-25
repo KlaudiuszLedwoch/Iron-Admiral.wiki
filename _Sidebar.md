@@ -202,6 +202,7 @@ stable 1.2.78.2 / beta 1.2.79-beta.7
 - [Credits](Credits)
   - [Design packs](Credits#design-packs)
   - [Mods Iron Admiral builds on](Credits#mods-iron-admiral-builds-on)
+  - [Hull models of the carriers and submarines](Credits#hull-models-of-the-carriers-and-submarines)
   - [Players](Credits#players)
 - [Design ranking](Design-ranking)
   - [In numbers](Design-ranking#in-numbers)

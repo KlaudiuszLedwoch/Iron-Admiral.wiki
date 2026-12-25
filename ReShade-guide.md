@@ -1,6 +1,6 @@
 # ReShade with Iron Admiral
 
-_Reference: Iron Admiral 1.2.78-beta.440, ReShade 6.8, 20 November 2026._
+_Reference: the F10 switches named here are those of Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026. Set-up, advice and preset: Iron Admiral 1.2.78-beta.440 with ReShade 6.8, 20 November 2026._
 
 ReShade is a free post-processing tool that works on the finished picture of a game. It runs together with MelonLoader and Iron Admiral: I play with it myself. This page tells you how to set it up for Ultimate Admiral: Dreadnoughts and, above all, which ReShade effects double the effects Iron Admiral already draws - two effects doing the same job cost frames twice and usually look worse.
 

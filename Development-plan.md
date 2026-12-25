@@ -12,7 +12,7 @@ _Updated 22 November 2026 - latest beta 1.2.78-beta.550, stable 1.2.77.9. Bug fi
 1. **Designer fixes** - the citadel note moves to a corner with a close button (#500); deck torpedo tubes on capital ships can explode when hit, multi-gun turret reload by historical figures (#501).
 2. **Admirals** - first my own admiral (Klod76): enemy AI in battle and the autonomy of the player's divisions follow his profile; stylised portrait on the fleet card, the pre-battle screen and the dispatch log.
 3. **Player profiles from battle logs** - a tool that builds a player's tactical profile from his battles; the base for admirals of other players (portraits only with consent).
-4. **Carriers, submarines and mines finished** - submarines diving and fighting in battle, then building them in the campaign (#470).
+4. **Carriers, submarines and mines** - done with 1.2.79-beta.7: carriers and submarines have hulls of their own, submarines fight in custom battles, and attacks of enemy submarines in the campaign can be fought as battles. Still open: battles of your own submarines in the campaign, surfacing and deck guns (#470).
 5. **Citadel and armour layers** - plate by plate instead of fixed multipliers (#116), buoyancy, longitudinal bulkheads.
 6. **Economy that follows history** - coal and oil fields apart (#197), oil logistics, faster campaign start after 1890 (#194).
 7. **Technology tree as one piece** (#363).

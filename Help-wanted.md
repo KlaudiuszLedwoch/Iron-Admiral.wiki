@@ -4,8 +4,6 @@ I develop Iron Admiral alone, and the code, the historical calibration and the b
 
 ## What would help most
 
-- **Mount places for the carrier models.** 16 of the 17 carrier models have no mount places of their own yet. Turn on F10 > Ship design > 510 "CarrierMountEditor", set the places on one model in the ship designer and press "Save and send to the author" - the file comes straight to me and goes into the mod with your name. How it works: [Naval aviation](Naval-aviation#carrier-designer-and-mount-places-betas-863-872), [video](https://youtu.be/_k2ybvMP7-4). Open models: uss_langley, uss_lexington, uss_hornet, uss_essex, uss_midway, hms_colossus, hms_illustrious, hms_implacable, ijn_hosho, ijn_akagi, ijn_soryu, ijn_zuiho, ijn_shinano, it_impero, cn_haihung, foxhole_carrier.
-
 - **A player's manual.** A guide that explains the new mechanics from the player's side: what changed in battle and in the campaign, how to use the division orders, what the F10 switches do, how to read the battle report. The in-game help chapter and the [Campaign guide](Campaign-guide) are the starting material; the wiki is the place for it.
 - **Battle videos.** Recorded battles with commentary, showing the AI, the ballistics and the orders at work. Short clips of single features are as useful as full battles.
 - **Screenshots and the Nexus gallery.** Good screenshots of each feature, with the version it appeared in.

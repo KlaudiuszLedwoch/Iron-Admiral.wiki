@@ -1,6 +1,6 @@
 # Naval aviation
 
-_Reference: Iron Admiral 1.2.78-beta.1015 (DIP_GG_Fixes 1.11.2288), 16 December 2026._
+_Reference: Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026, for the carrier hulls and their guns. The other sections were last checked on 1.2.78-beta.1015, 16 December 2026, except where they name a newer version._
 
 Iron Admiral adds aircraft to the battles: spotting seaplanes off the catapults, carrier torpedo strikes and torpedo bombers flying from shore bases. All of it is in the current beta and can be switched off in the F10 panel. The pictures on this page are screenshots taken by the mod in test battles.
 
@@ -116,7 +116,7 @@ Naval aviation has a budget of its own - the fourth slider in the game's **Finan
 
 Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Admiral/issues/104) - building carriers as real, sinkable ships) the carrier is a ship of your fleet, not a ship "beyond the horizon".
 
-- **Designer:** carrier hulls of their own ship type (CV), drawn with a carrier model that follows the year of the design. Ready historical carrier designs per nation and era, 1914 onwards, each with the air group of its period.
+- **Designer:** eight carrier hulls of their own ship type (CV), each with its own model.
 - **Cost:** a carrier costs three times as much to build and five times as much to keep as a surface ship of its size - the air group, its crews and fuel are part of the bill.
 - **Campaign:** a carrier at sea supports battles of its own forces within its strike radius and reports enemy forces around it. A carrier strike from the campaign map is a battle of its own: it has to be fought or auto-resolved before End Turn, and an auto-resolved strike damages the target ships and costs aircraft just like a fought one.
 - **Battle:** a carrier keeps beyond the enemy's gun range and flies off its air group in waves. A carrier sunk, burning out or surrendered flies off no more waves. A hit in the hangar while aircraft are being prepared is worse the more aircraft and fuel are aboard. A carrier division you have given an order keeps it; a carrier never closes on a distant enemy on its own.
@@ -125,15 +125,17 @@ Since the 1.2.78 beta ([issue #104](https://github.com/KlaudiuszLedwoch/Iron-Adm
 
 It builds on ChonkE's [CV Barebone Modification](https://github.com/XxChonkExX/Ultimate-Admiral-Dreadnoughts-CV-Barebone-Modification) (MIT).
 
-**Own hull models (experimental, since 1.2.79-beta.5).** Switch F10 640 on (Ministry of Silly Hulls) and restart the game. The ship designer then offers carrier hulls with their real shape: HMS Illustrious (Britain), Graf Zeppelin (Germany), USS Lexington, USS Essex and USS Langley (USA) and Shinano, Soryu and Hosho (Japan). The other carriers are drawn as before: a carrier model over the hull of another ship. Since 1.2.79-beta.6 each of the eight has values of its own for hull form, stability, floatability, endurance, turning and visibility, and aircraft of HMS Illustrious take off from her flight deck; they do not follow the moving deck exactly yet. For now only you can design them, computer nations keep the carrier hulls of the game. They have been tried in campaigns for a short time only, so please report anything odd. Leave the switch on as long as a campaign has ships or designs with these hulls; without it the hulls are unknown to the game.
+**Carrier hulls (since 1.2.79-beta.7).** Every aircraft carrier has a hull with a model of its own, in its real shape: USS Langley (technology Seaplane Carrier), Hosho (Seaplane Carrier, Japan only), Soryu (Flying-Off Deck), USS Lexington (Capital Ship Conversion), Graf Zeppelin (Carrier Task Group), HMS Illustrious (Armoured Hangar), USS Essex (Fast Carrier Task Force) and Shinano (Fast Carrier Task Force, Japan only). Only researched technologies count, never the year. A hull of another nation is offered until a nation has researched one of its own of the same or a later technology. The old hulls, borrowed from cruisers, are gone: when an older campaign is opened, ships and designs on them get a ready new design on the nearest new hull. There is no way back, and an older version of the mod cannot open the campaign once it is saved.
+
+**Guns on the carriers (since 1.2.79-beta.7).** The guns that were part of the models are gone. In their places, on the galleries at the edge of the deck and beside the island, are mounts for your own guns from 2 inches up. A carrier from beta.5 or beta.6 with guns on the old places gets the ready design of the same hull when the campaign is loaded.
 
 ## Carrier designer and mount places (betas 863-872)
 
-A carrier is designed like any other ship: pick a CV hull, set displacement, speed, armour and the air group (fighters, dive bombers, torpedo bombers), then place the island, funnels and guns. The hull is drawn with one of 17 historical carrier models, chosen by nation and year - for example Langley, Lexington, Hornet, Essex and Midway for the USA, Hosho, Akagi, Soryu, Zuiho and Shinano for Japan, Colossus, Illustrious and Implacable for Britain, Graf Zeppelin for Germany.
+A carrier is designed like any other ship: pick a CV hull, set displacement, speed, armour and the air group (fighters, dive bombers, torpedo bombers), then place the island, funnels and guns.
 
-**Mount places.** Each carrier model can have mount places of its own - where the island, secondary towers, funnels, guns and casemate guns stand on that model. A model with a mount file uses only those places; they follow the model when the hull changes size. A model without a file keeps the mount places of its hull. Graf Zeppelin has a file; the other models are open (see [Help wanted](Help-wanted)).
+**Mount places (until 1.2.79-beta.6).** Each carrier model can have mount places of its own - where the island, secondary towers, funnels, guns and casemate guns stand on that model. A model with a mount file uses only those places; they follow the model when the hull changes size. A model without a file keeps the mount places of its hull.
 
-**Mount editor** (F10 > Ship design > switch 510 "CarrierMountEditor", off by default):
+**Mount editor (until 1.2.79-beta.6)** (F10 > Ship design > switch 510 "CarrierMountEditor", off by default):
 
 - Open a carrier in the designer; the panel "Carrier mounts" appears. Buttons < and > step through all carrier models.
 - Choose the kind of place: Island / tower, Sec. tower, Funnel, Gun centre, Gun side, Barbette, Casemate.
@@ -142,7 +144,7 @@ A carrier is designed like any other ship: pick a CV hull, set displacement, spe
 - The marker shows what stands there - an island block, a funnel, a gun with its barrel, a casemate.
 - "Save file" stores the places of the model in `Mods\IronAdmiral_Models\<model>.mounts.csv`. "Save and send to the author" also sends the file to me, so it can go into the mod.
 
-Video: [Carrier mount editor](https://youtu.be/_k2ybvMP7-4) (2 min) - setting the mount places of Graf Zeppelin.
+Video: [Carrier mount editor](https://youtu.be/_k2ybvMP7-4) (2 min) - setting the mount places of Graf Zeppelin. It shows the carrier models before 1.2.79-beta.7.
 
 [![Carrier mount editor](https://img.youtube.com/vi/_k2ybvMP7-4/hqdefault.jpg)](https://youtu.be/_k2ybvMP7-4)
 
@@ -158,7 +160,7 @@ Video: [Carrier mount editor](https://youtu.be/_k2ybvMP7-4) (2 min) - setting th
 
 Videos of air strikes (6 November 2026): [Videos](Videos).
 
-The mod takes screenshots of the spectacular moments (strikes, catapult launches, heavy hits, sinkings). They are saved in `UserData\IronAdmiral\screens`, with a JPG copy in `screens\jpg` that can be dragged straight into a GitHub comment, and added to the game's Steam screenshot library. Switches: *AirStrikeScreenshots*, *ScreenshotsJpg*, *ScreenshotsToSteam*.
+With *AirStrikeScreenshots* switched on (off by default) the mod takes screenshots of the spectacular moments (strikes, catapult launches, heavy hits, sinkings). They are saved in `UserData\IronAdmiral\screens`, with a JPG copy in `screens\jpg` that can be dragged straight into a GitHub comment, and added to the game's Steam screenshot library. Switches: *AirStrikeScreenshots*, *ScreenshotsJpg*, *ScreenshotsToSteam*.
 
 ## Switches
 

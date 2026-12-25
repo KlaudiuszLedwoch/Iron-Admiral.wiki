@@ -12,7 +12,7 @@ Battles recorded in Iron Admiral 1.2.77 (betas of 6 November 2026), cut to the a
 
 [![Carrier mount editor](https://img.youtube.com/vi/_k2ybvMP7-4/hqdefault.jpg)](https://youtu.be/_k2ybvMP7-4)
 
-**Carrier mount editor** (2 min) - setting the mount places of the Graf Zeppelin carrier model in the ship designer: island, guns along the deck edges, guns at the bow and stern, casemates. See [Naval aviation](Naval-aviation#carrier-designer-and-mount-places-betas-863-872). [Watch](https://youtu.be/_k2ybvMP7-4)
+**Carrier mount editor** (2 min) - setting the mount places of the Graf Zeppelin carrier model in the ship designer: island, guns along the deck edges, guns at the bow and stern, casemates. It shows the carrier models before 1.2.79-beta.7. See [Naval aviation](Naval-aviation#carrier-designer-and-mount-places-betas-863-872). [Watch](https://youtu.be/_k2ybvMP7-4)
 
 ## Naval aviation, 6 November 2026
 
