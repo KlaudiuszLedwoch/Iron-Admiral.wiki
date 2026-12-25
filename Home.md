@@ -1,6 +1,6 @@
 # Iron Admiral - mod for Ultimate Admiral: Dreadnoughts
 
-_Wiki as of 25 December 2026. Stable line: **Iron Admiral 1.2.78.2**. Beta line: **1.2.79-beta.7**._
+_Wiki as of 25 December 2026. Stable line: **Iron Admiral 1.2.78.2**. Beta line: **1.2.79-beta.8**._
 
 _Reference: Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315) / stable 1.2.78.2, 25 December 2026._
 

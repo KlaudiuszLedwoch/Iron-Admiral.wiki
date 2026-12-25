@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.7. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.8. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16165,6 +16165,49 @@ AIRCRAFT CARRIERS AND SUBMARINES
 - Known: the ready designs of the carriers leave many places of the lightest guns empty. You can fill them in the designer as far as the weight allows.
 - Known: a battle saved in the middle, and a carrier that has only free-standing guns, keep the old guns (from the code, not tried).
 - Known: on USS Lexington many gun places are close together, so not every place can carry a twin gun at the same time.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1737. IRON ADMIRAL 1.2.79-BETA.8 (DIP_GG_FIXES 1.11.2316) - BATTLES OF YOUR OWN SUBMARINES, NEW RULES FOR ESCORTS - 2026-12-25
+--------------------------------------------------------------------------
+
+SUBMARINES AND CAMPAIGN
+- Repaired: the button "Auto Resolve" of a submarine battle in the campaign did nothing in 1.2.79-beta.7. It now resolves the battle and closes the window.
+- When your own submarines attack ships in the campaign, you can now fight the battle yourself. You command the submarines, and the battle shows its goal, for example to sink the transports. This update switches F10 643 SubmarineCampaignBattle (Ministry of Grand Schemes) on once more for everybody, also if you had switched it off, because it now covers your own submarines too. To have all submarine battles resolved automatically, switch it off, it then stays off.
+- This update also switches submarines in the campaign (F10 343 Submarines) and the order window for your own submarine designs (F10 374 SubmarineDesignNumbers) on once more for everybody, also if you had switched them off. To play without submarines, switch F10 343 off and restart the game. To order boats without the window, switch F10 374 off. Both then stay as you set them.
+- Repaired: in the battle of a convoy, submarines can now hit the transports. In beta.7 they could not. Seen with a submarine of the player, not tried yet with those of the computer.
+- Every battle of your own submarines in the campaign is offered to you, one after the other.
+- With the new button "Do Not Attack" you decline a battle of your own submarines: there is no battle and no loss on either side, and the submarines are free for new orders.
+- A submarine of yours with the order "Free attack" goes for the nearest enemy ship, warship or transport. Seen with a transport.
+- Repaired: the hull of your own submarine can now be seen under the water. In beta.7 only the periscope showed.
+- In the automatic result of a battle your submarines take no losses when no enemy ship has depth charges.
+- Repaired: after a search or a hunt for a submarine, your escorts go back to their Screen order or to their course. Not tried yet with Scout and Follow.
+- Submarine, carrier and mine technologies come by research only, no longer by the calendar when a campaign is loaded. Mine technologies that are missing in an older campaign are added to the research list one after the other.
+- Repaired: at the beginning of a battle there are no longer foam trails without a ship.
+- Help corrected: AdaptiveQuality (F10 328) simplifies the picture below 45 frames per second by default, not below 30.
+- Changed, not tried yet: ships with a hydrophone or sonar search for submarines, and ships with depth charges attack them, light cruisers too. A ship without depth charges does not attack submarines at all, and a ship with neither keeps her order. A division with larger ships keeps its course, its escort attacks only a submarine within her range.
+- Changed, not tried yet: in the campaign only depth charges that are built in count. Older ships without them get them only by a refit.
+- Changed, not tried yet: a battle of your own submarines that was offered and not answered counts as declined when the turn ends. While an attack on your ships is open, the turn waits for your answer.
+- Changed, not tried yet: in an ambush the enemy submarines should lie on both sides of your ships.
+- Changed, not tried yet: new destroyers and torpedo boats of the computer carry the newest depth charges their nation has researched (F10 644 AiFitsDepthCharges, on by default). No such new design appeared in the tests.
+- Changed, not tried yet: a shell that causes an error in flight no longer slows down the battle. It is removed instead (#718). The cause of the error is still open.
+- Changed, not tried yet: a ship that cannot be selected properly no longer blocks the selection of the other ships (#737). The cause is still open.
+- Changed, not tried yet: in a custom battle destroyers and torpedo boats have the depth charges their nation has researched. The technologies decide, not the year.
+- Changed, not tried yet: the side that has sunk more tonnage wins a submarine battle that you fight in the campaign. Only a draw has been seen so far.
+- Changed, not tried yet: a submarine that has escaped from a battle keeps this result, also when the battle ends early.
+- Changed, not tried yet: in a custom battle your own submarine starts 5000 m ahead of the enemy fleet, to the side of its course, and moves and attacks at the same scale of distance and speed as the ships. This update switches F10 518 CustomBattleSubs (Ministry of Cunning Tactics) on once more for everybody, also if you had switched it off, because these battles now play differently. To play custom battles without submarines, switch it off, it then stays off.
+- Changed, not tried yet: the torpedoes of submarines on both sides stop at the end of their range, before they ran much farther. A submarine holds her salvo while the torpedoes would not reach the target.
+- Changed, not tried yet: with the battle speeded up, submarines no longer dive and turn too fast, and the estimated place of an enemy submarine no longer changes too quickly.
+- Changed, not tried yet: the values of a submarine of your own design are compared with a standard boat of your researched technology, not of the year.
+- Changed, not tried yet: the result of a submarine battle in the campaign counts only the transports that were really sunk.
+- Changed, not tried yet: the line on the map about a battle with submarines alone on one side now says "Submarines" instead of leaving an empty place.
+- Changed, not tried yet: an aircraft torpedo no longer hits a ship that it passes close ahead or astern of.
+- Changed, not tried yet: the cost and building time of a ship always take her whole series into account.
+- Changed, not tried yet: when the computer adapts a ready destroyer or torpedo boat design, it adds the newest depth charges if the weight allows it.
+- Known: in an ambush all enemy submarines can still lie on one side of your ships.
+- Known: the hull of your submerged submarine is drawn over the order panel when both are in the same place on the screen.
+- Known: your own submarines are missing in the list of ships in the result window of a battle.
+- Known: in older campaigns most destroyers of the computer have no depth charges, so your submarines meet less resistance at first.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

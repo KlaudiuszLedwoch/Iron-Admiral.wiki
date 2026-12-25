@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.7. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.8. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16160,6 +16160,49 @@ LOTNISKOWCE I OKRĘTY PODWODNE
 - Znane: gotowe projekty lotniskowców zostawiają wiele stanowisk najlżejszych dział pustych. Można je obsadzić w konstruktorze, o ile pozwala na to masa.
 - Znane: bitwa zapisana w trakcie oraz lotniskowiec, który ma tylko działa ustawione swobodnie, zachowują dawne działa (wynika z kodu, nie sprawdzono w grze).
 - Znane: na USS Lexington wiele stanowisk dział leży blisko siebie, więc nie każde przyjmie naraz działo podwójne.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1737. IRON ADMIRAL 1.2.79-BETA.8 (DIP_GG_FIXES 1.11.2316) - BITWY WŁASNYCH OKRĘTÓW PODWODNYCH, NOWE ZASADY DLA ESKORTY - 2026-12-25
+--------------------------------------------------------------------------
+
+OKRĘTY PODWODNE I KAMPANIA
+- Naprawiono: przycisk „Auto Resolve” bitwy z okrętami podwodnymi w kampanii nic nie robił w wersji 1.2.79-beta.7. Teraz rozstrzyga bitwę i zamyka okno.
+- Gdy okręty podwodne gracza atakują okręty w kampanii, można teraz samemu stoczyć tę bitwę. Gracz dowodzi okrętami podwodnymi, a bitwa pokazuje cel, na przykład zatopienie transportowców. Ta aktualizacja jeszcze raz włącza wszystkim przełącznik F10 643 SubmarineCampaignBattle (Ministry of Grand Schemes), także tym, którzy go wyłączyli, bo obejmuje teraz również okręty podwodne gracza. Kto chce rozstrzygać wszystkie bitwy okrętów podwodnych automatycznie, może go wyłączyć i pozostanie wyłączony.
+- Ta aktualizacja włącza też jeszcze raz wszystkim okręty podwodne w kampanii (F10 343 Submarines) i okno zamawiania okrętów podwodnych własnego projektu (F10 374 SubmarineDesignNumbers), także tym, którzy je wyłączyli. Kto chce grać bez okrętów podwodnych, może wyłączyć F10 343 i uruchomić grę ponownie. Kto chce zamawiać je bez tego okna, może wyłączyć F10 374. Oba przełączniki pozostają potem tak, jak zostaną ustawione.
+- Naprawiono: w bitwie o konwój okręty podwodne mogą teraz trafić transportowce. W becie.7 nie mogły. Sprawdzono to z okrętem podwodnym gracza, jeszcze nie z okrętami komputera.
+- Gracz może rozegrać każdą bitwę swoich okrętów podwodnych w kampanii, jedną po drugiej.
+- Nowy przycisk „Do Not Attack” pozwala zrezygnować z bitwy własnych okrętów podwodnych: nie ma wtedy bitwy ani strat po żadnej stronie, a okręty podwodne czekają na nowe rozkazy.
+- Okręt podwodny gracza z rozkazem „Free attack” atakuje najbliższy okręt przeciwnika, wojenny lub transportowy. Sprawdzono to z transportowcem.
+- Naprawiono: kadłub własnego okrętu podwodnego widać teraz pod wodą. W becie.7 było widać tylko peryskop.
+- W automatycznym wyniku bitwy okręty podwodne gracza nie ponoszą strat, gdy żaden okręt przeciwnika nie ma bomb głębinowych.
+- Naprawiono: po poszukiwaniu lub pościgu za okrętem podwodnym okręty eskorty gracza wracają do rozkazu Screen lub na swój kurs. Jeszcze nie sprawdzono z rozkazami Scout i Follow.
+- Technologie okrętów podwodnych, lotniskowców i min trzeba zbadać, nie są już przyznawane według kalendarza przy wczytaniu kampanii. Brakujące technologie min w starszej kampanii są dodawane do listy badań po kolei.
+- Naprawiono: na początku bitwy nie ma już śladów piany bez okrętu.
+- Poprawiono pomoc: AdaptiveQuality (F10 328) upraszcza obraz domyślnie poniżej 45 klatek na sekundę, a nie poniżej 30.
+- Zmienione, jeszcze nie sprawdzone: okręty z hydrofonem lub sonarem szukają okrętów podwodnych, a okręty z bombami głębinowymi je atakują, także lekkie krążowniki. Okręt bez bomb głębinowych w ogóle nie atakuje okrętów podwodnych, a okręt bez jednego i drugiego trzyma się swojego rozkazu. Dywizja z większymi okrętami utrzymuje kurs, a jej eskorta atakuje tylko okręt podwodny w swoim zasięgu.
+- Zmienione, jeszcze nie sprawdzone: w kampanii liczą się tylko zamontowane bomby głębinowe. Starsze okręty bez nich dostają je tylko przez przebudowę.
+- Zmienione, jeszcze nie sprawdzone: bitwa własnych okrętów podwodnych, na którą gracz nie odpowiedział, liczy się po zakończeniu tury jako rezygnacja. Gdy trwa atak na okręty gracza, tura czeka na jego odpowiedź.
+- Zmienione, jeszcze nie sprawdzone: w zasadzce okręty podwodne przeciwnika powinny leżeć po obu stronach okrętów gracza.
+- Zmienione, jeszcze nie sprawdzone: nowe niszczyciele i torpedowce komputera mają najnowsze bomby głębinowe zbadane przez ich państwo (F10 644 AiFitsDepthCharges, domyślnie włączone). W testach nie pojawił się żaden taki nowy projekt.
+- Zmienione, jeszcze nie sprawdzone: pocisk, który powoduje błąd w locie, nie spowalnia już bitwy. Zostaje usunięty (#718). Przyczyna błędu nie jest jeszcze znana.
+- Zmienione, jeszcze nie sprawdzone: okręt, którego nie da się poprawnie zaznaczyć, nie blokuje już zaznaczania pozostałych okrętów (#737). Przyczyna nie jest jeszcze znana.
+- Zmienione, jeszcze nie sprawdzone: w bitwie własnej niszczyciele i torpedowce mają bomby głębinowe zbadane przez ich państwo. Decydują technologie, a nie rok.
+- Zmienione, jeszcze nie sprawdzone: bitwę z okrętami podwodnymi rozegraną w kampanii wygrywa strona, która zatopiła większy tonaż. Dotąd widziano tylko remis.
+- Zmienione, jeszcze nie sprawdzone: okręt podwodny, który uciekł z bitwy, zachowuje ten wynik, także gdy bitwa kończy się wcześniej.
+- Zmienione, jeszcze nie sprawdzone: w bitwie własnej okręt podwodny gracza zaczyna 5000 m przed flotą przeciwnika, z boku jej kursu, a płynie i atakuje w tej samej skali odległości i prędkości co okręty. Ta aktualizacja jeszcze raz włącza wszystkim przełącznik F10 518 CustomBattleSubs (Ministry of Cunning Tactics), także tym, którzy go wyłączyli, bo te bitwy przebiegają teraz inaczej. Kto chce grać bitwy własne bez okrętów podwodnych, może go wyłączyć i pozostanie wyłączony.
+- Zmienione, jeszcze nie sprawdzone: torpedy okrętów podwodnych obu stron zatrzymują się na końcu swojego zasięgu, wcześniej płynęły znacznie dalej. Okręt podwodny wstrzymuje salwę, dopóki torpedy nie dosięgłyby celu.
+- Zmienione, jeszcze nie sprawdzone: przy przyspieszonej bitwie okręty podwodne nie zanurzają się i nie obracają już zbyt szybko, a szacowana pozycja okrętu podwodnego przeciwnika nie zmienia się zbyt szybko.
+- Zmienione, jeszcze nie sprawdzone: wartości okrętu podwodnego własnego projektu są porównywane ze standardowym okrętem o zbadanej technologii, a nie z danego roku.
+- Zmienione, jeszcze nie sprawdzone: wynik bitwy z okrętami podwodnymi w kampanii liczy tylko transportowce naprawdę zatopione.
+- Zmienione, jeszcze nie sprawdzone: linia na mapie o bitwie z udziałem samych okrętów podwodnych po jednej stronie pokazuje teraz „Submarines” zamiast pustego miejsca.
+- Zmienione, jeszcze nie sprawdzone: torpeda lotnicza nie trafia już okrętu, który mija tuż przed dziobem lub za rufą.
+- Zmienione, jeszcze nie sprawdzone: koszt i czas budowy okrętu zawsze uwzględniają całą jego serię.
+- Zmienione, jeszcze nie sprawdzone: gdy komputer dostosowuje gotowy projekt niszczyciela lub torpedowca, dodaje najnowsze bomby głębinowe, jeśli pozwala na to masa.
+- Znane: w zasadzce wszystkie okręty podwodne przeciwnika mogą nadal leżeć po jednej stronie okrętów gracza.
+- Znane: kadłub zanurzonego okrętu podwodnego gracza rysuje się na panelu rozkazów, gdy oba są w tym samym miejscu ekranu.
+- Znane: w oknie wyniku bitwy na liście okrętów brakuje własnych okrętów podwodnych.
+- Znane: w starszych kampaniach większość niszczycieli komputera nie ma bomb głębinowych, więc okręty podwodne gracza napotykają na początku słabszy opór.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
