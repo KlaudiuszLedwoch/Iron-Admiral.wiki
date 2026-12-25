@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.13. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.14. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16276,6 +16276,17 @@ A beta: please report anything odd, with the log (F10, Ministry of Spanners, Cre
 REPAIRS
 - Changed, not tried in the game yet: The window for ordering ships should no longer refuse orders with an unreadable reason (#243).
 - Changed, not tried in the game yet: Pointing at a submarine in the window for moving ships no longer causes an error.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1743. IRON ADMIRAL 1.2.79-BETA.14 (DIP_GG_FIXES 1.11.2322) - DESIGNS OF COMPUTER NATIONS, TORPEDO EVASION, CARRIER ISLAND - 2026-12-25
+--------------------------------------------------------------------------
+
+REPAIRS
+- Changed, not tried in the game yet: Computer nations no longer fail to design some ship types in years when only other nations have newer hulls. The generator may also choose slightly older hulls of the nation's own.
+- Changed, not tried in the game yet: When a division loses its leader while turning away from torpedoes, it returns to your last order.
+- Changed, not tried in the game yet: The ship designer now says that a carrier needs the Carrier Island (in Main Towers) instead of asking for a funnel.
+- Changed, not tried in the game yet: The clean-up when the designer opens can no longer remove a design when the list of designs could not be read. No such loss is known.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

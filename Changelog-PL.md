@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.13. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.14. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16271,6 +16271,17 @@ To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministr
 NAPRAWY
 - Zmienione, jeszcze nie sprawdzone w grze: Okno zamawiania okrętów nie powinno już odrzucać zamówień z nieczytelnym powodem (#243).
 - Zmienione, jeszcze nie sprawdzone w grze: Wskazanie okrętu podwodnego w oknie przenoszenia okrętów nie powoduje już błędu.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1743. IRON ADMIRAL 1.2.79-BETA.14 (DIP_GG_FIXES 1.11.2322) - PROJEKTY PAŃSTW KOMPUTERA, UNIK PRZED TORPEDAMI, CARRIER ISLAND - 2026-12-25
+--------------------------------------------------------------------------
+
+NAPRAWY
+- Zmienione, jeszcze nie sprawdzone w grze: Państwa komputera znów projektują niektóre typy okrętów w latach, gdy nowsze kadłuby mają tylko inne państwa. Generator może też wybrać nieco starszy kadłub własnego państwa.
+- Zmienione, jeszcze nie sprawdzone w grze: Gdy dywizja straci okręt prowadzący podczas uniku przed torpedami, wraca do Twojego ostatniego rozkazu.
+- Zmienione, jeszcze nie sprawdzone w grze: Projektant okrętów mówi teraz, że lotniskowiec potrzebuje nadbudówki Carrier Island (w Main Towers), zamiast żądać komina.
+- Zmienione, jeszcze nie sprawdzone w grze: Porządkowanie przy otwarciu projektanta nie może już usunąć projektu, gdy listy projektów nie udało się odczytać. Nie znam przypadku takiej straty.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
