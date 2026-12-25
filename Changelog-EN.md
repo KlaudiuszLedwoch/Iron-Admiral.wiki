@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.12. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.13. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16267,6 +16267,15 @@ A beta: please report anything odd, with the log (F10, Ministry of Spanners, Cre
 REPAIRS
 - Changed, not tried in the game yet: When one of your wars ends, a notice now names the victory points, the winner and the peace treaty (#720).
 - Changed, not tried in the game yet: A peace offer that waits while a campaign is loading is no longer lost (#693).
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1742. IRON ADMIRAL 1.2.79-BETA.13 (DIP_GG_FIXES 1.11.2321) - WINDOWS FOR ORDERING AND MOVING SHIPS - 2026-12-25
+--------------------------------------------------------------------------
+
+REPAIRS
+- Changed, not tried in the game yet: The window for ordering ships should no longer refuse orders with an unreadable reason (#243).
+- Changed, not tried in the game yet: Pointing at a submarine in the window for moving ships no longer causes an error.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.12. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.13. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16262,6 +16262,15 @@ To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministr
 NAPRAWY
 - Zmienione, jeszcze nie sprawdzone w grze: Gdy kończy się Twoja wojna, komunikat podaje punkty zwycięstwa, zwycięzcę i traktat pokojowy (#720).
 - Zmienione, jeszcze nie sprawdzone w grze: Propozycja pokoju, która czeka podczas wczytywania kampanii, już nie przepada (#693).
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1742. IRON ADMIRAL 1.2.79-BETA.13 (DIP_GG_FIXES 1.11.2321) - OKNA ZAMAWIANIA I PRZENOSZENIA OKRĘTÓW - 2026-12-25
+--------------------------------------------------------------------------
+
+NAPRAWY
+- Zmienione, jeszcze nie sprawdzone w grze: Okno zamawiania okrętów nie powinno już odrzucać zamówień z nieczytelnym powodem (#243).
+- Zmienione, jeszcze nie sprawdzone w grze: Wskazanie okrętu podwodnego w oknie przenoszenia okrętów nie powoduje już błędu.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
