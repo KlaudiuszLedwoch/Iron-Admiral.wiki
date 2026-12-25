@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.6. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.7. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16114,6 +16114,52 @@ OKRĘTY PODWODNE W KAMPANII
 - Nowość, eksperymentalna: przy włączonym także F10 374 (na początku wyłączony) okno pyta, który własny projekt okrętu podwodnego dostaną zamówione okręty. Mają wyporność, atak, prędkość, zasięg, skrytość i koszt tego projektu i zachowują go po zapisaniu i wczytaniu gry, także po usunięciu projektu. Okręty bez projektu mają wartości swojej klasy.
 - Pomoc w grze ma nowy rozdział "Submarines in the campaign" (po angielsku i niemiecku): która technologia daje którą klasę i jak zamówić okręty według własnego projektu.
 - Sprawdziłem to tylko w kampaniach zaczynających się w 1930 roku i nie przez dłuższy czas, dlatego ważne są zgłoszenia wszystkiego, co wygląda dziwnie.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1736. IRON ADMIRAL 1.2.79-BETA.7 (DIP_GG_FIXES 1.11.2315) - NOWE KADŁUBY WSZYSTKICH LOTNISKOWCÓW I OKRĘTÓW PODWODNYCH - 2026-12-25
+--------------------------------------------------------------------------
+
+LOTNISKOWCE I OKRĘTY PODWODNE
+- Wszystkie lotniskowce i okręty podwodne mają teraz kadłuby z własnymi modelami, w swoim prawdziwym kształcie. Starych kadłubów, pożyczonych od krążowników, niszczycieli i torpedowców, już nie ma. Nie ma też przełączników F10 640 i 641, nowe kadłuby są zawsze włączone.
+- Lotniskowce: USS Langley, Hosho, Soryu, USS Lexington, Graf Zeppelin, HMS Illustrious, USS Essex i Shinano. Może na nich projektować każdy kraj, a na Hosho i Shinano tylko Japonia. Obcy kadłub jest dostępny, dopóki kraj nie zbada własnego z tej samej lub późniejszej technologii.
+- Okręty podwodne, które gracz może projektować sam, niezależnie od wybranego kraju: Typ UB II (przybrzeżny), Typ U 63 i Typ VII D (oceaniczne), okręt podwodny floty i Typ XXI (floty) oraz Surcouf (krążownik podwodny). Modele: martyn169 (UB II, U 63, VII D, Surcouf), SIpriv (Typ XXI) i Anex (okręt podwodny floty), CC BY 4.0.
+- Działa wszystkich ośmiu lotniskowców stoją teraz tam, gdzie miał je prawdziwy okręt: na galeriach przy krawędzi pokładu i obok nadbudówki, żadne na pokładzie lotniczym. Działa, które były częścią modelu, ciężkie i lekkie, zniknęły, a na ich miejscach są stanowiska na własne działa od 2 cali wzwyż.
+- Mod zawiera gotowe projekty wszystkich ośmiu lotniskowców i wszystkich sześciu okrętów podwodnych. Lotniskowce korzystają z nowych stanowisk dział.
+- Lotniskowiec z bety.5 lub bety.6 na jednym z tych ośmiu kadłubów, z działami na dawnych stanowiskach, dostaje przy wczytaniu kampanii gotowy projekt tego samego kadłuba. Sprawdzono na USS Lexington, jako projekt i jako okręt.
+- Konstruktor nie odrzuca już projektów okrętów podwodnych na tych kadłubach dlatego, że ich wyrzutnie torpedowe leżą blisko siebie.
+- O tym, które z tych kadłubów ma kraj, decydują tylko zbadane technologie, nigdy rok. Lista jest w pomocy gry, w rozdziale "New hulls for carriers and submarines" (po angielsku i niemiecku).
+- Kadłuby okrętów podwodnych przychodzą teraz z technologiami w każdej kampanii, w której okręty podwodne są włączone (F10 343 Submarines).
+- Starsze kampanie: przy otwarciu każdy okręt i projekt na starym kadłubie dostaje gotowy nowy projekt na najbliższym nowym kadłubie. Nazwa, załoga, miejsce, stan i daty zostają; kadłub, działa, pancerz, podzespoły, wyporność i prędkość są z nowego projektu. Nie ma powrotu.
+- Okręty podwodne w kampanii są teraz domyślnie włączone (F10 343 Submarines i F10 374 SubmarineDesignNumbers, zakładka Ministry of Grand Schemes), nadal eksperymentalnie; zamawiają je także kraje sterowane przez komputer. Ta aktualizacja jeden raz włącza oba przełączniki wszystkim, także w trwającej kampanii. Kto chce grać bez okrętów podwodnych, wyłącza F10 343 i uruchamia grę ponownie; kto chce zamawiać bez okna z własnymi projektami, wyłącza F10 374. Oba zostają potem tak, jak są ustawione.
+- Kraje sterowane przez komputer mogą same projektować lotniskowce na tych kadłubach.
+- Okręty podwodne są osobną klasą (SS) i nie liczą się już jako niszczyciele ani torpedowce.
+- Kampania: gdy okręty podwodne wroga atakują okręty gracza, można teraz stoczyć tę bitwę samemu, jak bitwę własną; w oknie można też wybrać rozstrzygnięcie automatyczne. Jest to zawsze zasadzka i nie można jej uniknąć. Okręty podwodne zaczynają niewidoczne; eskorta szuka ich dopiero po pierwszej salwie. Okręty gracza nie mogą opuścić bitwy, zanim się skończy. Każdy walczy z projektem, z którym został zamówiony, a okręt bez projektu z projektem gotowym. Zatopione okręty są stracone, uszkodzone tracą załogę i wymagają naprawy. Ta aktualizacja jeden raz włącza to wszystkim; kto woli, by gra znów sama rozstrzygała te bitwy, wyłącza F10 643 SubmarineCampaignBattle (Ministry of Grand Schemes) i tak już zostaje.
+- Bitwy z okrętami podwodnymi: po każdej salwie dwa najbliższe niszczyciele, torpedowce lub okręty eskortowe w promieniu 5 km przez minutę szukają tam, skąd wyszły torpedy. Ich szansa zależy od hydrofonu lub sonaru i od odległości. Gdy okręt gracza zauważy ślady torped, ostrzeżenie w dzienniku meldunków i nad okrętem podaje ich liczbę, namiar i odległość. Torpedy bez śladu nie dają ostrzeżenia.
+- W zasadzce okręty podwodne wroga leżą około 1,7 do 2,7 km przed największym okrętem gracza i zwykle oddają tylko jedną salwę. Druga pada tylko wtedy, gdy nikt nie szukał okrętu podwodnego, najwcześniej po trzech minutach.
+- Okręty podwodne obu stron rozkładają teraz torpedy salwy w wachlarz zależnie od odległości i długości celu, a jego prędkość i kurs mogą ocenić błędnie.
+- Okręty próbują teraz odwracać się także od torped okrętów podwodnych, gdy ślad zostanie zauważony: okręty komputera, dywizje gracza z rozkazem unikania torped oraz okręty gracza płynące samotnie. Każdy okręt szuka kursu, na którym trafiłoby go najmniej torped, ale nadal może zostać trafiony. Nowy rozkaz gracza ma zawsze pierwszeństwo. Dziennik meldunków podaje, że okręt gracza się odwraca. Ta aktualizacja jeden raz włącza wszystkim F10 199 PlayerAvoidTorpedoes, dzięki czemu dywizje gracza zaczynają bitwę z włączonym unikaniem torped; po wyłączeniu tak już zostaje.
+- Co najmniej połowa salw okrętów podwodnych chybia teraz okrętu, do którego była skierowana; lepsza technologia kierowania ogniem trochę pomaga. W zwartym szyku mogą mimo to trafić inny okręt. Gdy pierwsza salwa zaalarmuje drugą stronę, następne chybiają częściej. Dotyczy to obu stron i wszystkich bitew.
+- Kampania: okręty podwodne wroga nie strzelają już wszystkie do tego samego okrętu: przez trzy minuty po salwie następny wybiera największy inny okręt w swoim zasięgu, jeśli taki jest.
+- W zasadzkach okrętów podwodnych w kampanii torpeda nie trafia już okrętu, który mija tuż przed dziobem lub za rufą.
+- Okręty podwodne w bitwie są teraz rysowane w prawdziwej wielkości, w tej samej skali co okręty nawodne; dotąd były około cztery razy za duże.
+- Naprawiono: po uniku przed torpedami okręty wracają na swój kurs albo do swojego punktu i nie krążą już w miejscu. Nowy rozkaz gracza ma zawsze pierwszeństwo.
+- Naprawiono: okrętów podwodnych przeciwnika nie widać już przez wodę, zanim zostaną wykryte.
+- Naprawiono: obszar wykrytego okrętu podwodnego przeciwnika nie zasłania już obrazu bitwy ciemnym prostokątem. Duży obszar jest teraz pokazany jako mały znacznik z podpisem. Obszar mały na ekranie jest rysowany cienkim pierścieniem (zmienione, jeszcze nie sprawdzone). Ramki z kontaktami pokazują całe wiersze i nie leżą już na panelu Report.
+- Naprawiono: znaczniki mapy kampanii nie zabierają już czasu w bitwie. Przy wielu zespołach na mapie obraz mógł na chwilę stanąć, w teście na 3,6 sekundy.
+- Bitwy własne: okręt podwodny po każdej stronie ma teraz projekt. Jest to najnowszy własny projekt okrętu podwodnego, do którego jego kraj ma technologię, a gdy takiego nie ma, projekt gotowy. Od projektu zależą model i długość, liczba dziobowych wyrzutni w salwie, prędkość i zasięg pod wodą oraz to, jak trudno okręt wykryć i zatopić. Rozkazy wydaje się z jego znacznika; „Withdraw” wycofuje okręt z bitwy, gdy nikt go nie ściga i jest co najmniej 5 km od wroga. Ta aktualizacja jeden raz włącza wszystkim F10 518 CustomBattleSubs; kto chce grać bitwy własne bez okrętów podwodnych, wyłącza go i tak już zostaje.
+- Zmienione, jeszcze nie sprawdzone: lotniskowiec w bitwie własnej dostaje gotowy projekt, gdy żaden projekt z listy nie pasuje; dotąd mógł pojawić się bez dział i nadbudówki.
+- Znane: starsza wersja moda nie otworzy kampanii zapisanej w tej becie (wynika z kodu, nie sprawdzono w grze). Kto może chcieć wrócić, powinien przed aktualizacją skopiować zapis.
+- Znane: w bitwie okręt podwodny jest pod wodą przez całą bitwę i nie używa działa pokładowego, a w bitwie własnej jego projektu nie można wybrać na ekranie przygotowania.
+- Znane: w bitwie własnej okręt podwodny gracza zaczyna, atakuje i dostrzega okręty z większej odległości, niż powinien, i jest za szybki w porównaniu z okrętami nawodnymi. Zostanie to poprawione w następnej becie.
+- Znane: w kampanii bitwy własnych okrętów podwodnych gracza oraz starcia okrętów podwodnych z okrętami podwodnymi nadal rozstrzyga sama gra, a wcześniejsze uszkodzenia okrętu nie liczą się w bitwie.
+- Znane: wiersz na mapie o bitwie z okrętami podwodnymi pozostawia jedną stronę pustą.
+- Znane: niszczyciele i inne okręty eskortowe, które szukają okrętu podwodnego albo go ścigają, tracą rozkaz Screen, Scout lub Follow i same do niego nie wracają. Po pościgu trzeba wydać go ponownie.
+- Zmienione, jeszcze nie sprawdzone: dywizja, która miała rozkaz Follow, Screen, Scout lub odwrotu, wraca do niego po uniku przed torpedami.
+- Zmienione, jeszcze nie sprawdzone: samoloty na lotniskowcu podążają za ruchem pokładu podczas startu i lądowania.
+- Znane: gotowe projekty lotniskowców zostawiają wiele stanowisk najlżejszych dział pustych. Można je obsadzić w konstruktorze, o ile pozwala na to masa.
+- Znane: bitwa zapisana w trakcie oraz lotniskowiec, który ma tylko działa ustawione swobodnie, zachowują dawne działa (wynika z kodu, nie sprawdzono w grze).
+- Znane: na USS Lexington wiele stanowisk dział leży blisko siebie, więc nie każde przyjmie naraz działo podwójne.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

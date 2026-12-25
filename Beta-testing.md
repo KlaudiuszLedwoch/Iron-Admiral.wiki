@@ -2,7 +2,7 @@
 
 _Reference: Iron Admiral 1.2.79-beta.4 (DIP_GG_Fixes 1.11.2312) / stable 1.2.78.2, 24 December 2026._
 
-_Current beta: **1.2.79-beta.6** (24 December 2026). Download: [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
+_Current beta: **1.2.79-beta.7** (25 December 2026). Download: [GitHub releases](https://github.com/KlaudiuszLedwoch/Iron-Admiral/releases) or the *Beta updates* switch in the F10 panel (the beta is not on Nexus)._
 
 Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` saved right after the problem; the log contains the mod's own battle summaries (hit rates, ballistics, hit types, damage by place, generator times), which is what I calibrate from.
 
@@ -1503,6 +1503,7 @@ Reports: the Nexus Posts tab or GitHub Issues. Attach `MelonLoader\Latest.log` s
 | 1.2.79-beta.4 | Saves, aerial torpedoes, sale list (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.79-beta.5 | Carriers with their own hulls, submarine speeds (changelog: [EN](Changelog-EN)) | new - reports welcome |
 | 1.2.79-beta.6 | Submarines in the campaign, carrier hulls with values of their own (changelog: [EN](Changelog-EN)) | new - reports welcome |
+| 1.2.79-beta.7 | New hulls for all carriers and submarines (changelog: [EN](Changelog-EN)) | new - reports welcome |
 
 ## Earlier betas, now in the stable line
 

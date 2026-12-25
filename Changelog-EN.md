@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 24 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.6. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.7. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16119,6 +16119,52 @@ SUBMARINES IN THE CAMPAIGN
 - New, experimental: with F10 374 on as well (off at first), a window asks which of your submarine designs the ordered boats get. They have the displacement, attack, speed, range, stealth and cost of that design and keep it after saving and loading, also if you delete the design later. Boats without a design have the values of their class.
 - The help has a new chapter "Submarines in the campaign": which technology brings which class and how to order boats of your own design.
 - I have tried this only in campaigns that begin in 1930 and not over a longer time, so please report anything odd.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1736. IRON ADMIRAL 1.2.79-BETA.7 (DIP_GG_FIXES 1.11.2315) - NEW HULLS FOR ALL CARRIERS AND SUBMARINES - 2026-12-25
+--------------------------------------------------------------------------
+
+AIRCRAFT CARRIERS AND SUBMARINES
+- All aircraft carriers and submarines now have hulls with models of their own, in their real shape. The old hulls, borrowed from cruisers, destroyers and torpedo boats, are gone. The switches F10 640 and 641 are gone too, the new hulls are always on.
+- Carriers: USS Langley, Hosho, Soryu, USS Lexington, Graf Zeppelin, HMS Illustrious, USS Essex and Shinano. Every nation can design on them, Hosho and Shinano are for Japan only. A hull of another nation is offered until a nation has researched one of its own of the same or a later technology.
+- Submarines you can design yourself, whichever nation you play: Type UB II (coastal), Type U 63 and Type VII D (ocean-going), the fleet submarine and Type XXI (fleet) and Surcouf (cruiser). Models by martyn169 (UB II, U 63, VII D, Surcouf), SIpriv (Type XXI) and Anex (fleet submarine), CC BY 4.0.
+- The guns of all eight carriers now stand where the real ship had them: on the galleries at the edge of the deck and beside the island, none on the flight deck. The guns that were part of the model, heavy and light, are gone, and in their places are mounts for your own guns from 2 inches up.
+- Ready designs for all eight carriers and all six submarines come with the mod. The carriers use the new gun places.
+- A carrier from beta.5 or beta.6 on one of these eight hulls, with guns on the old places, gets the ready design of the same hull when you load the campaign. Tried with USS Lexington, as a design and as a ship.
+- The designer no longer refuses submarine designs on these hulls because their torpedo tubes lie close together.
+- Only researched technologies decide which of these hulls a nation has, never the year. The list is in the help, chapter "New hulls for carriers and submarines".
+- The submarine hulls now come with the technologies in every campaign in which submarines are switched on (F10 343 Submarines).
+- Older campaigns: when you open one, every ship and design on an old hull gets a ready new design on the nearest new hull. Name, crew, place, state and dates stay; hull, guns, armour, components, displacement and speed are those of the new design. There is no way back.
+- Submarines in the campaign are on by default now (F10 343 Submarines and F10 374 SubmarineDesignNumbers, Ministry of Grand Schemes), still experimental; computer nations order them too. This update switches both on once for everybody, also in a campaign that is already running. To play without submarines, switch F10 343 off and restart the game; to order boats without the window for your own designs, switch F10 374 off. Both then stay as you set them.
+- Computer nations can design aircraft carriers on these hulls themselves.
+- Submarines are a ship class of their own (SS) and no longer count as destroyers or torpedo boats.
+- Campaign: when enemy submarines attack your ships, you can now fight the battle yourself, like a custom battle; the window also lets you have it resolved automatically. It is always an ambush, and you cannot avoid it. The boats begin unseen; escorts search for them only after the first salvo. Your ships cannot leave the battle before it ends. Each boat fights with the design she was ordered with, a boat without one with a ready design. Boats sunk are lost, damaged ones lose crew and must be repaired. This update switches it on once for everybody; to have the game resolve all these battles again, switch off F10 643 SubmarineCampaignBattle (Ministry of Grand Schemes), it then stays off.
+- Battles with submarines: after every salvo the two nearest destroyers, torpedo boats or escort ships within 5 km search for a minute where the torpedoes came from. Their chance depends on their hydrophone or sonar and on the distance. When one of your ships sees torpedo tracks, a warning in the dispatch log and above the ship gives number, bearing and distance. Torpedoes without a track give no warning.
+- In an ambush enemy submarines lie about 1.7 to 2.7 km ahead of your largest ship and usually fire only one salvo. A second one follows only if nobody has searched for the boat, three minutes later at the earliest.
+- Submarines on both sides now spread the torpedoes of a salvo by the distance and the length of the target, and they can misjudge her speed and course.
+- Ships now also try to turn away from the torpedoes of submarines once a track has been seen: those of the computer, your divisions with the order to avoid torpedoes and your ships that sail alone. Each ship looks for the course on which the fewest torpedoes would hit her, but she can still be hit. A new order from the player always goes first. The dispatch log says when one of your ships turns away. This update switches F10 199 PlayerAvoidTorpedoes on once for everybody, so that your divisions start a battle with torpedo avoidance on; if you switch it off, it stays off.
+- Half of all submarine salvos or more now miss the ship they were aimed at; better fire control technology helps a little. In a close formation they can still hit another ship. Once the other side is alarmed by the first salvo, later ones miss more often. This holds for both sides and in all battles.
+- Campaign: enemy submarines no longer all fire at the same ship: for three minutes after a salvo the next boat takes the largest other ship within her reach, if there is one.
+- In the submarine ambushes of the campaign a torpedo no longer hits a ship that it passes close ahead or astern of.
+- Submarines in a battle are now drawn in their true size, at the same scale as the ships; before, they were about four times too large.
+- Repaired: after turning away from torpedoes, ships go back to their course or their point and no longer circle. A new order from the player always goes first.
+- Repaired: enemy submarines can no longer be seen through the water before they have been found.
+- Repaired: the area of an enemy submarine in contact no longer covers the battle picture with a dark rectangle. A large area is now shown as a small marker with a label. An area that is small on the screen is drawn as a thin ring (changed, not tried yet). The boxes with the contacts show their full lines and no longer lie on the Report panel.
+- Repaired: in a battle the markers of the campaign map no longer cost time. With many forces on the map they could make the picture stand still for a moment, in a test for 3.6 seconds.
+- Custom battles: the submarine on each side now has a design. It is the newest submarine design of your own that her nation has the technology for, otherwise a ready design. The design gives her model and length, the bow tubes of a salvo, speed and range under the water, and how hard she is to find and to sink. You give your submarine her orders from her marker; "Withdraw" takes her out of the battle when nobody hunts her and she is at least 5 km from the enemy. This update switches F10 518 CustomBattleSubs on once for everybody; to play custom battles without submarines, switch it off, it then stays off.
+- Changed, not tried yet: a carrier in a custom battle gets a ready design when no listed design fits; until now she could arrive without guns and island.
+- Known: an older version of the mod cannot open a campaign saved with this beta (from the code, not tried). Please make a copy of your save before you update if you may want to go back.
+- Known: in a battle a submarine stays under the water for the whole battle and does not use her deck gun, and in a custom battle her design cannot be chosen on the set-up screen.
+- Known: in a custom battle your own submarine starts, attacks and sights ships from farther away than intended, and she is too fast compared with the ships. This will be balanced in the next beta.
+- Known: in a campaign, the game itself still resolves the battles of your own submarines and those of submarines against submarines, and damage a boat already has does not count in the battle.
+- Known: the line on the map about a submarine battle leaves one side empty.
+- Known: destroyers and other escorts that search for or hunt a submarine lose their Screen, Scout or Follow order and do not return to it by themselves. Please give the order again after the hunt.
+- Changed, not tried yet: a division that had a Follow, Screen, Scout or retreat order goes back to it after turning away from torpedoes.
+- Changed, not tried yet: aircraft on a carrier follow the movement of her deck while they take off and land.
+- Known: the ready designs of the carriers leave many places of the lightest guns empty. You can fill them in the designer as far as the weight allows.
+- Known: a battle saved in the middle, and a carrier that has only free-standing guns, keep the old guns (from the code, not tried).
+- Known: on USS Lexington many gun places are close together, so not every place can carry a twin gun at the same time.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
