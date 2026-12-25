@@ -151,7 +151,7 @@ stable 1.2.78.2 / beta 1.2.79-beta.7
   - [Submarines and mines](Differences-from-DIP#submarines-and-mines)
   - [Armour and survivability](Differences-from-DIP#armour-and-survivability)
   - [Battle presentation and weather](Differences-from-DIP#battle-presentation-and-weather)
-  - [Campaign additions in the beta](Differences-from-DIP#campaign-additions-in-the-beta)
+  - [Campaign additions in 1.2.78](Differences-from-DIP#campaign-additions-in-1278)
   - [Sources](Differences-from-DIP#sources)
 - [Differences from SMS](Differences-from-SMS)
   - [Ship design](Differences-from-SMS#ship-design)

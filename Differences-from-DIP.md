@@ -9,7 +9,7 @@ Iron Admiral is built on **DIP The Great Game 1.3.5** (with TweaksAndFixes). I k
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
 | Hulls and parts | Several hundred hulls and superstructures added for new nations and eras | Kept | stable since 1.2.0 |
-| Playable nations | Eleven more nations playable (Portugal, the Netherlands, the Ottoman Empire / Byzantium and others) | Kept; 8 more playable nations taken from DIP Extended | stable since 1.2.0; DIP Extended nations beta only (since 1.2.78-beta.27) |
+| Playable nations | Eleven more nations playable (Portugal, the Netherlands, the Ottoman Empire / Byzantium and others) | Kept; 8 more playable nations taken from DIP Extended | stable since 1.2.0; DIP Extended nations since 1.2.78 |
 | Technology tree | Reworked: technologies removed, added, re-dated | Kept; my research changes sit on top (see below) | stable since 1.2.0 |
 | Refits | Same refit economy as the base game | Kept; a ship already above the current displacement limit can be refitted; treaty-era refit allowance | stable since 1.2.21 |
 | Fire spread, torpedo-tube explosions, torpedo flooding | DIP values | Kept - closer to the record than the base game | stable since 1.2.69 |
@@ -26,7 +26,7 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 | Dispersion | Narrowed almost to a point | The game's own dispersion, wider or tighter with the fire-control technology of the ship | stable since 1.2.69 |
 | Guns and shells by generation | DIP gun table | Rate of fire, range, muzzle velocity and shell weight of every calibre and generation follow real guns of the period | stable since 1.2.69 |
 | Armour penetration | A simpler replacement table | Penetration of every shot from its physics (shell weight, striking velocity, angle of fall, plate quality), checked against historical range tables | stable since 1.2.74 |
-| Penetration on screen and in the AI's judgement | Game table and game estimate | The gun window (every game language) and the AI's "can I penetrate" use the same physics as the hit; the AI judges with its largest gun | beta only (since 1.2.75-beta.5) |
+| Penetration on screen and in the AI's judgement | Game table and game estimate | The gun window (every game language) and the AI's "can I penetrate" use the same physics as the hit; the AI judges with its largest gun | stable since 1.2.74.1 |
 | Armour quality | Each plate multiplied again by its armour technology on top of the penetration table | Plate counted by its quality relative to Krupp cemented armour | stable since 1.2.70 |
 | Angle of impact | Base game handling | Obliquity of the hit counts | stable since 1.2.48 |
 | Shells passing through | Almost harmless | Real damage, by the part of the ship the shell went through (calibration still in progress) | stable since 1.2.73 |
@@ -34,7 +34,7 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 | HE against thin plating | Bursts on the surface | Blows through plating much thinner than its calibre and bursts inside | stable since 1.2.69 |
 | Torpedo damage | Base raised to the WWII level on top of torpedo technologies | The game's base, scaled by the torpedo technologies of the firing ship | stable since 1.2.69 |
 | Aiming at close range | Base game aiming | With a flat trajectory gunners aim AP at the waterline | stable since 1.2.74 |
-| Hit log | - | Every hit logged with calibre, result, place struck and damage; battle summary | stable since 1.2.71; damage actually dealt: beta only (1.2.75-beta.2) |
+| Hit log | - | Every hit logged with calibre, result, place struck and damage; battle summary | stable since 1.2.71; damage actually dealt since 1.2.75 |
 
 _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
@@ -46,7 +46,7 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 | Fuel for range | Much heavier than the base game | Follows real ships of the period | stable since 1.2.69 |
 | Secondary mounts | Light armour weight | Armour weight of secondary mounts as in the period; small guns allowed in casemates | stable since 1.2.69 |
 | AI ship designer | Often fails on overweight designs and old hulls | Newest hulls only, finished designs kept and reused, calibre and turret limits by displacement, light guns trimmed before armour | stable since 1.2.69 |
-| Historical classes | - | Real classes rebuilt from historical data, used first in custom battles and by the AI when they fit (180 classes of 14 navies in the beta since 1.2.75-beta.4; 147 classes of 11 navies in the stable line) | stable since 1.2.48 |
+| Historical classes | - | Real classes rebuilt from historical data, used first in custom battles and by the AI when they fit (180 classes of 14 navies since 1.2.75, 94 more classes since 1.2.77) | stable since 1.2.48 |
 | Shippack designs | Not included | Included, with technologies unknown to DIP removed | stable since 1.2.47 |
 | Custom battles | Pregenerated step tries designs made for removed technologies | Historical classes first, the broken pregenerated step off by default | stable since 1.2.52 |
 
@@ -60,13 +60,13 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 | Fleet doctrine | Base game behaviour | Battle line first, destroyers once the lines are engaged, cruisers guard and pin; each navy and period has its own doctrine | stable since 1.2.54 |
 | Retreat and pursuit | Base game behaviour | A division that cannot escape fights; hopeless battleships withdraw under cover of cheaper ships; AI battleships stay in action when they cannot pierce the enemy line | stable since 1.2.0, extended to 1.2.70 |
 | Escort first | - | Convoy battles: escorts engaged before the transports | stable since 1.2.72 |
-| Division orders | - | Screen, Scout, Torpedo, Free action, Hunt, on a folding panel (Alt+1-6); Finish off - go for badly damaged enemies (Alt+7) | stable since 1.2.69; Finish off beta only (since 1.2.75-beta.6) |
+| Division orders | - | Screen, Scout, Torpedo, Free action, Hunt, on a folding panel (Alt+1-6); Finish off - go for badly damaged enemies (Alt+7) | stable since 1.2.69; Finish off since 1.2.75 |
 | Scouts | - | Head for smoke reported by the lookouts and close until the ship can be identified | stable since 1.2.72 |
 | Torpedo settings and targets | - | Run setting and class priorities for torpedoes of the player's divisions | stable since 1.2.72 |
 | Gun orders | - | Target priorities for main and secondary batteries of the player's divisions | stable since 1.2.73 |
 | Crews | DIP crew values | Much wider gap; surrender and panic by training | stable since 1.2.0 |
 | Prizes | Base game handling | Captured by the winner, with their design | stable since 1.2.24 |
-| Dispatches | - | Short reports above the ships; crews' voices | stable since 1.2.54 (voices since 1.2.74); in each navy's own language: beta only (1.2.75-beta.3) |
+| Dispatches | - | Short reports above the ships; crews' voices | stable since 1.2.54 (voices since 1.2.74); in each navy's own language since 1.2.75 |
 
 _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
@@ -103,14 +103,14 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
-| Carriers in battle | Carrier hulls without working air operations | Carriers launch, form up and land their air groups; torpedo bombers, dive bombers and fighters with historical air group sizes per navy and year | beta only (since 1.2.78-beta.8) |
-| Air combat | - | Fighters escort their wave, intercept attackers and run out of ammunition; flak by calibre, with the proximity fuze from its technology | beta only (since 1.2.78-beta.10) |
-| Bombs and aerial torpedoes | - | Historical bombs and torpedoes; hits damage hull and crew; hangar fires on carriers; torpedo runs can fail by torpedo technology | beta only (since 1.2.78-beta.11) |
-| Aircraft models | - | National types by year at true size and in national paint; carrier models of the main classes | beta only (since 1.2.78-beta.93) |
-| Carrier design | Not available | Own carrier designs with island, air group shown in the designer; ready historical carrier designs | beta only (since 1.2.78-beta.138) |
-| Carrier strikes | - | Strikes follow each new sighting of the enemy; every carrier launches; sinkings and hits are credited to the carrier | beta only (since 1.2.78-beta.361) |
-| Cost of carriers | Base game cost | 3 times the build cost, 5 times the upkeep | beta only (since 1.2.78-beta.165) |
-| Carriers on the map | - | Carrier strikes on enemy forces and ports within the air group's radius | beta only (since 1.2.78-beta.179) |
+| Carriers in battle | Carrier hulls without working air operations | Carriers launch, form up and land their air groups; torpedo bombers, dive bombers and fighters with historical air group sizes per navy and year | stable since 1.2.78 |
+| Air combat | - | Fighters escort their wave, intercept attackers and run out of ammunition; flak by calibre, with the proximity fuze from its technology | stable since 1.2.78 |
+| Bombs and aerial torpedoes | - | Historical bombs and torpedoes; hits damage hull and crew; hangar fires on carriers; torpedo runs can fail by torpedo technology | stable since 1.2.78 |
+| Aircraft models | - | National types by year at true size and in national paint; carrier models of the main classes | stable since 1.2.78 |
+| Carrier design | Not available | Own carrier designs with island, air group shown in the designer; ready historical carrier designs | stable since 1.2.78; hulls with models of their own for all carriers: beta only (since 1.2.79-beta.7) |
+| Carrier strikes | - | Strikes follow each new sighting of the enemy; every carrier launches; sinkings and hits are credited to the carrier | stable since 1.2.78 |
+| Cost of carriers | Base game cost | 3 times the build cost, 5 times the upkeep | stable since 1.2.78 |
+| Carriers on the map | - | Carrier strikes on enemy forces and ports within the air group's radius | stable since 1.2.78 |
 
 _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
@@ -118,8 +118,8 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
-| Submarines | Abstract campaign submarines only | A ship class of their own (SS) with six hulls and ready designs; historical submarine and anti-submarine data; attacks of enemy submarines on your ships can be fought as battles, in custom battles each side has a submarine | beta only, on by default since 1.2.79-beta.7 |
-| Mines | - | Minefields in the campaign, mine technologies (added to older saves), minelayers | beta only (since 1.2.78-beta.188) |
+| Submarines | Abstract campaign submarines only | A ship class of their own (SS) with six hulls and ready designs; historical submarine and anti-submarine data; attacks of enemy submarines on your ships can be fought as battles, in custom battles each side has a submarine | the ship class, its hulls and the campaign battles: beta only, on by default since 1.2.79-beta.7; stable since 1.2.78: a submarine for each side in custom battles from 1900 on, submarines in the campaign as an experiment, off by default |
+| Mines | - | Minefields in the campaign, mine technologies (added to older saves), minelayers | stable since 1.2.78 |
 
 _Reference: submarines Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 December 2026; mines Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308), 24 December 2026._
 
@@ -127,10 +127,10 @@ _Reference: submarines Iron Admiral 1.2.79-beta.7 (DIP_GG_Fixes 1.11.2315), 25 D
 
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
-| Layered armour | Several plates added together with a multiplier | Each plate resists on its own; a thin outer plate strips the cap of an AP shell; the fuze can burst the shell between plates | beta only (since 1.2.78-beta.265) |
-| Citadel | - | The citadel follows the length of the belt; the designer warns when the vitals are not covered | beta only (since 1.2.78-beta.289) |
-| Upper works | One value for all ships | Upper works armour by ship type; HE against turrets judged by the plate | beta only (since 1.2.78-beta.176) |
-| Capsizing | Base game | Battleships capsize more readily after heavy flooding | beta only (since 1.2.78-beta.169) |
+| Layered armour | Several plates added together with a multiplier | Each plate resists on its own; a thin outer plate strips the cap of an AP shell; the fuze can burst the shell between plates | stable since 1.2.78 |
+| Citadel | - | The citadel follows the length of the belt; the designer warns when the vitals are not covered | stable since 1.2.78 |
+| Upper works | One value for all ships | Upper works armour by ship type; HE against turrets judged by the plate | stable since 1.2.78 |
+| Capsizing | Base game | Battleships capsize more readily after heavy flooding | stable since 1.2.78 |
 
 _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
@@ -138,25 +138,25 @@ _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24
 
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
-| Orders | Base game panel | Orders as icons above the bottom bar, with division and squadron cards | beta only (since 1.2.78-beta.170) |
-| Weather | Base game weather | Weather by the latitude and season of the battle, from an atlas; storms, haze and sun breaks | beta only (since 1.2.78-beta.40) |
-| Sea | Base game sea | Ships ride the waves; spray and green water on the sides and upper works, by the force of the impact | beta only (since 1.2.78-beta.324) |
-| Ships | Base game look | Weathered steel, rust that grows with time at sea since the last port call, navy-specific paint; funnel smoke by engine, power, speed and wind | beta only (since 1.2.78-beta.312) |
-| Screenshots | - | Close-up and aircraft-view screenshots from the F10 panel | beta only (since 1.2.78-beta.277) |
+| Orders | Base game panel | Orders as icons above the bottom bar, with division and squadron cards | stable since 1.2.78 |
+| Weather | Base game weather | Weather by the latitude and season of the battle, from an atlas; storms, haze and sun breaks | stable since 1.2.78 |
+| Sea | Base game sea | Ships ride the waves when ship rocking is switched on (off by default); spray and green water on the sides and upper works, by the force of the impact | stable since 1.2.78 |
+| Ships | Base game look | Weathered steel, rust that grows with time at sea since the last port call, navy-specific paint; funnel smoke by engine, power, speed and wind | stable since 1.2.78 |
+| Screenshots | - | Close-up and aircraft-view screenshots from the F10 panel | stable since 1.2.78 |
 
 _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
-## Campaign additions in the beta
+## Campaign additions in 1.2.78
 
 | Area | DIP 1.3.5 | Iron Admiral | Status |
 |---|---|---|---|
-| Peace treaties | Wars often went on after peace | Peace treaties hold for 5 years; breaking one costs the breaker | beta only (since 1.2.78-beta.63) |
-| Diplomacy | DIP values | Alliances that last, a balance of power (nations take the weaker side), memory kept in the save; allies help a land offensive only when they are at war with the defender | beta only (since 1.2.78-beta.243) |
-| Naval treaties | - | Battleship limits and treaties, also for ships ordered abroad | beta only (since 1.2.78-beta.184) |
-| Ships built abroad | - | Foreign orders follow the buyer's treaty limits and are marked in the builder's fleet | beta only (since 1.2.78-beta.360) |
-| AI designs | Generated every turn | AI picks from a library of historical and community designs on its own hulls and research | beta only (since 1.2.78-beta.222) |
-| Task forces | Base game orders | Return to port, fleet operations, names; AI forces gather before they attack | beta only (since 1.2.78-beta.132) |
-| Bailouts | Base game | Every further bailout costs more naval prestige | beta only (since 1.2.78-beta.299) |
+| Peace treaties | Wars often went on after peace | Peace treaties hold for 5 years; breaking one costs the breaker | stable since 1.2.78 |
+| Diplomacy | DIP values | Alliances that last, a balance of power (nations take the weaker side), memory kept in the save; allies help a land offensive only when they are at war with the defender | stable since 1.2.78 |
+| Naval treaties | - | Battleship limits and treaties, also for ships ordered abroad | stable since 1.2.78 |
+| Ships built abroad | - | Foreign orders follow the buyer's treaty limits and are marked in the builder's fleet | stable since 1.2.78 |
+| AI designs | Generated every turn | AI picks from a library of historical and community designs on its own hulls and research | stable since 1.2.78 |
+| Task forces | Base game orders | Return to port, fleet operations, names; AI forces gather before they attack | stable since 1.2.78 |
+| Bailouts | Base game | Every further bailout costs more naval prestige | stable since 1.2.78 |
 
 _Reference: Iron Admiral 1.2.78.2 (DIP_GG_Fixes 1.11.2308) / stable 1.2.78.2, 24 December 2026._
 
