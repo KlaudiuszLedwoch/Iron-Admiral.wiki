@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 26 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.15. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 26 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.16. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16294,6 +16294,25 @@ NAPRAWY
 - Zmienione, jeszcze nie sprawdzone w grze: Okręt unieruchomiony jednym pociskiem traci prędkość w określonym czasie, zamiast płynąć dalej przez wiele minut.
 - Zmienione, jeszcze nie sprawdzone w grze: Kliknięcie prawym przyciskiem, które mod pomija, bo obracano kamerę, nie liczy się już jako rozkaz dla dywizji.
 - Pomoc (F1): dodane opisy tonażu inwazji, końca wojny, straconych transportów, min w bitwie i nadbudówki Carrier Island.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1745. IRON ADMIRAL 1.2.79-BETA.16 (DIP_GG_FIXES 1.11.2324) - WIADOMOŚCI KAMPANII, FLOTY A STOSUNKI, NAPRAWY - 2026-12-26
+--------------------------------------------------------------------------
+
+ZMIANY
+- Nowe, sprawdzone w grze tylko częściowo: Kliknięcie wiadomości na mapie kampanii otwiera okno z pełną treścią wszystkich wiadomości, które gra jeszcze trzyma, od najnowszej. Okno zostaje, dopóki go nie zamkniesz. Gra nie zapisuje ich dat, więc dat nie ma. W moim teście okno się otworzyło i je pokazało, ale samego kliknięcia myszą jeszcze nie sprawdziłem. Przełącznik NewsReader (F10, 645), domyślnie włączony.
+- Sprawdzone w grze: Okręty wojenne na tych samych wodach co okręty innego państwa co miesiąc zmieniają stosunki między nimi, a gra o tym informuje. Najczęściej je pogarszają, czasem poprawiają. To reguła samej gry, dotąd w tym modzie wyłączona. Działa tak samo dla gracza i komputera. W dwóch miesiącach testu stosunki żadnej pary państw nie zmieniły się o więcej niż 4 punkty. Przełącznik FleetTension (F10, 646), domyślnie włączony.
+- Sprawdzone w grze: Miesięczne saldo na mapie, w finansach i w raporcie skarbu uwzględnia handel paliwem z ostatniego miesiąca.
+- Sprawdzone w grze: Atak własnych okrętów podwodnych przebiega do okna wyniku i zamyka się bez błędów.
+- Zmienione, jeszcze nie sprawdzone w grze: Okręty podwodne nie dostają już odmowy wewnątrz czerwonego okręgu, gdy cel leży po drugiej stronie środka mapy, na przykład z Bałtyku na Atlantyk.
+- Zmienione, jeszcze nie sprawdzone w grze: Twój rozkaz dla własnego lotniskowca ma pierwszeństwo. Sam odchodzi od dział wroga tylko wtedy, gdy nie ma Twojego rozkazu.
+- Zmienione, jeszcze nie sprawdzone w grze: O poddaniu okrętu decyduje załoga, z którą zaczął bitwę. Okręt z niepełną załogą nie poddaje się już przed walką.
+- Zmienione, jeszcze nie sprawdzone w grze: Zbyt duże floty: opóźnienie dotyczy teraz każdego rozkazu, także we flotach komputera. Bitwy powyżej limitu będą inne w odbiorze.
+- Zmienione, jeszcze nie sprawdzone w grze: Klawisz T otwiera wybór celów.
+- Zmienione, jeszcze nie sprawdzone w grze: Ekran cen paliwa mówi, że nowy poziom ceny liczy się od następnego miesiąca.
+- Zmienione, jeszcze nie sprawdzone w grze: Kampania, której nie da się wczytać, bo zawiera państwa nieznane zainstalowanym danym, podaje teraz ich nazwy.
+- Sprostowanie do beta.15: limit 30 minut nasłuchu hydrofonami nie był sprawdzony w grze.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

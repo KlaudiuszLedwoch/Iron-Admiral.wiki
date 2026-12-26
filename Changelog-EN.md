@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 26 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.15. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 26 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.16. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16299,6 +16299,25 @@ REPAIRS
 - Changed, not tried in the game yet: A ship crippled by a single shell loses her speed in a known time instead of running on for many minutes.
 - Changed, not tried in the game yet: A right-click that the mod ignores because the camera was being turned no longer counts as an order to the division.
 - Help (F1): added the tonnage of an invasion, the end of a war, lost transports, mines in battle and the Carrier Island.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1745. IRON ADMIRAL 1.2.79-BETA.16 (DIP_GG_FIXES 1.11.2324) - CAMPAIGN MESSAGES, FLEETS AND RELATIONS, REPAIRS - 2026-12-26
+--------------------------------------------------------------------------
+
+CHANGES
+- New, partly tried in the game: Click a message on the campaign map to open a window with the full text of all messages the game still keeps, newest first. It stays open until you close it. The game keeps no dates for them, so none are shown. In my test the window opened and showed them, but I have not tried the mouse click itself. Switch NewsReader (F10, 645), on by default.
+- Tried in the game: Warships in the same waters as those of another nation now change relations between the two every month, and the game reports it. Mostly they get worse, sometimes better. The rule is the game's own and was switched off in this mod until now. It counts for you and for the computer alike. In my two test months no pair of nations changed by more than 4 points. Switch FleetTension (F10, 646), on by default.
+- Tried in the game: The monthly balance on the map, in Finances and in the treasury report now includes last month's fuel trade.
+- Tried in the game: An attack by your own submarines runs to its result window and closes without errors.
+- Changed, not tried in the game yet: Submarines are no longer refused a destination inside the red circle because it lies on the other side of the middle of the map, for example from the Baltic to the Atlantic.
+- Changed, not tried in the game yet: Your order to your own carrier comes first. She turns away from enemy guns by herself only when she has no order from you.
+- Changed, not tried in the game yet: Whether a ship strikes her colours is judged by the crew she had at the start of the battle. A ship that arrives with a reduced crew no longer gives up before the fight.
+- Changed, not tried in the game yet: Oversized fleets: the delay of orders now counts for every order and also for the computer's fleets. Battles above the limit will feel different.
+- Changed, not tried in the game yet: The T key opens the target selection.
+- Changed, not tried in the game yet: The fuel price screen says that a new price level counts from the next month.
+- Changed, not tried in the game yet: A campaign that cannot be loaded because it holds nations unknown to the installed data now names them.
+- Correction to beta.15: the limit of 30 minutes for listening with hydrophones has not been tried in the game.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

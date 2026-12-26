@@ -54,7 +54,7 @@ Use this when you already have MelonLoader 0.7.3 (0.6.6 also works), or the inst
 
 ## D. Updating
 
-- Current versions: stable **1.2.78.2**, beta **1.2.79-beta.15**. When both numbers are the same, there is no separate beta: the beta line has the same version.
+- Current versions: stable **1.2.78.2**, beta **1.2.79-beta.16**. When both numbers are the same, there is no separate beta: the beta line has the same version.
 - At the start of the game the mod asks GitHub for a new version (F10 155). A red button at the upper left of the main menu and on the campaign map shows it. The button downloads the new version at once; it is active after the next start of the game.
 - A window in the main menu, *The Ministry of Logs*, asks whether you want to send logs and your ship designs to the author. It comes at every start until you say yes. Yes also switches on beta versions and the instant update: new versions, betas included, then install themselves when the game starts. If you say no, nothing changes.
 - Each of these has its own switch in F10: 158 (logs), 637 (ship designs), 154 (*Beta updates*) and 227 (instant update). In a new installation all four are off, and you get stable versions only.
