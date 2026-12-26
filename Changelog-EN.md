@@ -1,6 +1,6 @@
 # Changelog (English)
 
-_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.14. The repository file is the source of truth._
+_Mirror of `CHANGELOG_EN.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 26 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.15. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16287,6 +16287,18 @@ REPAIRS
 - Changed, not tried in the game yet: When a division loses its leader while turning away from torpedoes, it returns to your last order.
 - Changed, not tried in the game yet: The ship designer now says that a carrier needs the Carrier Island (in Main Towers) instead of asking for a funnel.
 - Changed, not tried in the game yet: The clean-up when the designer opens can no longer remove a design when the list of designs could not be read. No such loss is known.
+
+A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1744. IRON ADMIRAL 1.2.79-BETA.15 (DIP_GG_FIXES 1.11.2323) - HYDROPHONES, LOST PORTS - 2026-12-26
+--------------------------------------------------------------------------
+
+REPAIRS
+- Tried in the game: Destroyers with hydrophones slow down to listen only within reach of the place where a submarine fired. When they have to turn away from torpedoes, they come back and listen again for a full 3 minutes, up to 30 minutes after the salvo.
+- New, partly tried in the game: A task force bound for a port that has fallen to another nation sails to the nearest port of its own. Before, the game put its ships into a random port of their nation, anywhere in the world. In my test the force took its new port and sailed on, but I have not seen it arrive there. Switch PortLostRedirect (F10, 607), on by default.
+- Changed, not tried in the game yet: A ship crippled by a single shell loses her speed in a known time instead of running on for many minutes.
+- Changed, not tried in the game yet: A right-click that the mod ignores because the camera was being turned no longer counts as an order to the division.
+- Help (F1): added the tonnage of an invasion, the end of a war, lost transports, mines in battle and the Carrier Island.
 
 A beta: please report anything odd, with the log (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------

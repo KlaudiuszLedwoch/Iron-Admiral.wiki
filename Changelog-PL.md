@@ -1,6 +1,6 @@
 # Changelog (polski)
 
-_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 25 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.14. The repository file is the source of truth._
+_Mirror of `CHANGELOG_PL.txt` from the [repository](https://github.com/KlaudiuszLedwoch/Iron-Admiral), 26 December 2026. Stable: 1.2.78.2, beta: 1.2.79-beta.15. The repository file is the source of truth._
 
 ```text
 ==========================================================================
@@ -16282,6 +16282,18 @@ NAPRAWY
 - Zmienione, jeszcze nie sprawdzone w grze: Gdy dywizja straci okręt prowadzący podczas uniku przed torpedami, wraca do Twojego ostatniego rozkazu.
 - Zmienione, jeszcze nie sprawdzone w grze: Projektant okrętów mówi teraz, że lotniskowiec potrzebuje nadbudówki Carrier Island (w Main Towers), zamiast żądać komina.
 - Zmienione, jeszcze nie sprawdzone w grze: Porządkowanie przy otwarciu projektanta nie może już usunąć projektu, gdy listy projektów nie udało się odczytać. Nie znam przypadku takiej straty.
+
+To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
+--------------------------------------------------------------------------
+1744. IRON ADMIRAL 1.2.79-BETA.15 (DIP_GG_FIXES 1.11.2323) - HYDROFONY, STRACONE PORTY - 2026-12-26
+--------------------------------------------------------------------------
+
+NAPRAWY
+- Sprawdzone w grze: Niszczyciele z hydrofonami zwalniają do nasłuchu tylko w zasięgu miejsca, z którego strzelał okręt podwodny. Gdy muszą uniknąć torped, wracają i znów nasłuchują pełne 3 minuty, najpóźniej 30 minut po salwie.
+- Nowe, sprawdzone w grze tylko częściowo: Zespół płynący do portu, który przeszedł do innego państwa, płynie do najbliższego własnego portu. Dotąd gra umieszczała jego okręty w losowym porcie ich państwa, gdziekolwiek na świecie. W moim teście zespół przyjął nowy port i popłynął dalej, ale nie widziałem jeszcze, jak do niego dociera. Przełącznik PortLostRedirect (F10, 607), domyślnie włączony.
+- Zmienione, jeszcze nie sprawdzone w grze: Okręt unieruchomiony jednym pociskiem traci prędkość w określonym czasie, zamiast płynąć dalej przez wiele minut.
+- Zmienione, jeszcze nie sprawdzone w grze: Kliknięcie prawym przyciskiem, które mod pomija, bo obracano kamerę, nie liczy się już jako rozkaz dla dywizji.
+- Pomoc (F1): dodane opisy tonażu inwazji, końca wojny, straconych transportów, min w bitwie i nadbudówki Carrier Island.
 
 To wersja beta: zgłoszenia błędów proszę przysyłać z logiem (F10, Ministry of Spanners, Create problem report).
 --------------------------------------------------------------------------
