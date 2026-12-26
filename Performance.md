@@ -1,6 +1,6 @@
 # Frame rate - what costs what
 
-_Reference: Iron Admiral 1.2.79-beta.15 (DIP_GG_Fixes 1.11.2323), 25 December 2026. The effect measurements below are from beta 419 (18 November 2026)._
+_Reference: Iron Admiral 1.2.79-beta.16 (DIP_GG_Fixes 1.11.2324), 25 December 2026. The effect measurements below are from beta 419 (18 November 2026)._
 
 ## Measured cost of the mod's effects
 
